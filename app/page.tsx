@@ -151,7 +151,7 @@ export default function Page() {
     <main className={`mission-site ${!booting ? 'is-ready' : ''}`} style={{ '--scroll': progress, '--drift': `${progress * 100}vw` } as React.CSSProperties}>
       <div className="scroll-progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
-      {booting && <div className="boot-screen" role="status"><div className="boot-inner"><p className="eyebrow">ST ALOYSIUS UNIVERSITY // SYSTEM 024-A</p><h1>INITIALIZING<br /><span>RESOENANCE</span></h1><div className="boot-lines"><p>ASTRO NAVIGATION <b>OK</b></p><p>EVENT DATABASE <b>OK</b></p><p>COMMUNICATION LINK <b>OK</b></p></div><div className="boot-progress"><i /><span>READY / 100%</span></div><button onClick={() => setBooting(false)}>SKIP INITIALIZATION ↗</button></div></div>}
+      {booting && <div className="boot-screen" role="status"><div className="boot-inner"><p className="eyebrow">SCHOOL OF ENGINEERING, ST ALOYSIUS DEEMED TO BE UNIVERSITY // SYSTEM 024-A</p><h1>INITIALIZING<br /><span>RESOENANCE</span></h1><div className="boot-lines"><p>ASTRO NAVIGATION <b>OK</b></p><p>EVENT DATABASE <b>OK</b></p><p>COMMUNICATION LINK <b>OK</b></p></div><div className="boot-progress"><i /><span>READY / 100%</span></div><button onClick={() => setBooting(false)}>SKIP INITIALIZATION ↗</button></div></div>}
 
       <header className="topbar"><nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav><Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic></header>
       <Magnetic><button type="button" className={`theme-toggle ${!booting ? 'visible' : ''}`} onClick={() => setTheme(isLightTheme ? 'dark' : 'light')} aria-label={`Switch to ${isLightTheme ? 'dark' : 'light'} theme`} aria-pressed={isLightTheme}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{isLightTheme ? <Moon size={10} strokeWidth={2.4} /> : <Sun size={10} strokeWidth={2.4} />}</span></span><span className="theme-toggle-label">{isLightTheme ? 'DARK' : 'LIGHT'}</span></button></Magnetic>
@@ -189,7 +189,7 @@ export default function Page() {
         <ArrowUp size={16} strokeWidth={2.25} />
         TOP
       </button>
-      <footer><span>RESOENANCE / 024-A</span><span>ST ALOYSIUS UNIVERSITY</span><span>ALL SIGNALS RESERVED © 2026</span></footer>
+      <footer><span>RESOENANCE / 024-A</span><span>School of Engineering, St Aloysius Deemed to be University</span><span>ALL SIGNALS RESERVED © 2026</span></footer>
     </main>
   )
 }

@@ -1,0 +1,9 @@
+# woah woah hacker, calm down, you're messing w the wrong person! >.<
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /judge/
+
+# To the bots out there:
+# 01000010 01100101 01100111 01101111 01101110 01100101

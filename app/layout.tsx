@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { Geist, Geist_Mono, Sora } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import LenisProvider from './lenis-provider'
+import { EasterEgg } from '@/components/EasterEgg'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var key='resoenance-theme';var stored=localStorage.getItem(key);var theme=stored==='light'||stored==='dark'?stored:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){}})();` }} />
       </head>
       <body className={`${geist.variable} ${geistMono.variable} ${sora.variable} antialiased`}>
+        <EasterEgg />
         <LenisProvider>{children}</LenisProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

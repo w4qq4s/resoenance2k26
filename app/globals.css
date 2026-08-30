@@ -279,3 +279,35 @@ html[data-theme='light'] .ambient-particles { opacity:.5; }
 @media (max-width:800px){ .orbital-field{inset:-10vh -55vw; opacity:.7}.field-marker{font-size:.48rem}.field-marker-1{left:38%}.field-marker-2{right:35%}.field-marker-3{left:43%}.field-marker-4{right:42%}.field-marker-5{right:42%} }
 @media (prefers-reduced-motion:reduce){ .back-to-top { transition:none } }
 @media (prefers-reduced-motion:reduce){.orbital-field,.field-ring,.field-marker{transform:none;transition:none}.field-signal{animation:none}.dot-pulse{animation:none}}
+
+/* Shooting Stars */
+.shooting-star {
+  position: absolute;
+  width: 300px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230,164,94,0.8), transparent);
+  animation: shooting-star-fall var(--dur) ease-in var(--delay) infinite;
+  opacity: 0;
+  transform-origin: left;
+  z-index: 1;
+}
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 25px 4px rgba(230,164,94,0.6);
+}
+@keyframes shooting-star-fall {
+  0% { transform: rotate(var(--angle)) translateX(-15vw); opacity: 0; }
+  5% { opacity: 0.8; }
+  25% { opacity: 0; transform: rotate(var(--angle)) translateX(110vw); }
+  100% { transform: rotate(var(--angle)) translateX(110vw); opacity: 0; }
+}
+html[data-theme='light'] .shooting-star { background: linear-gradient(90deg, rgba(102,116,124,0.6), transparent); }
+html[data-theme='light'] .shooting-star::before { box-shadow: 0 0 25px 4px rgba(102,116,124,0.4); }
+@media (prefers-reduced-motion:reduce){ .shooting-star { display:none; } }

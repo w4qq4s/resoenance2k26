@@ -52,6 +52,18 @@ export default function Page() {
     return Array.from({ length: 55 }, () => ({ x: r() * 100, y: r() * 100, s: 1 + r() * 2, d: r() * 6, t: 2 + r() * 4, b: r() > 0.82 }))
   }, [])
 
+  const shootingStars = useMemo(() => {
+    let s = 123
+    const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+    return Array.from({ length: 4 }, () => ({
+      top: -10 + r() * 40,
+      left: 10 + r() * 70,
+      delay: r() * 20, // Much longer delay between stars
+      dur: 4.5 + r() * 4, // Slower fall time (4.5s to 8.5s)
+      angle: 45 + r() * 25 // Sweeping angles (45 to 70 degrees)
+    }))
+  }, [])
+
   const onTitleMove = useCallback((e: React.MouseEvent<HTMLHeadingElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`)
@@ -101,6 +113,20 @@ export default function Page() {
     window.localStorage.setItem(themeStorageKey, theme)
   }, [theme])
 
+  useEffect(() => {
+    if (eventModal !== null) {
+      lenis?.stop()
+      document.body.style.overflow = 'hidden'
+    } else {
+      lenis?.start()
+      document.body.style.overflow = ''
+    }
+    return () => {
+      lenis?.start()
+      document.body.style.overflow = ''
+    }
+  }, [eventModal, lenis])
+
   const modalEvent = eventModal !== null ? events[eventModal] : null
   const goTo = (id: string) => {
     const target = `#${id.toLowerCase()}`
@@ -137,13 +163,13 @@ export default function Page() {
       </div>
 
       <div className="ambient-particles" aria-hidden="true">{Array.from({length:6}).map((_,i) => <i key={i} className={`particle particle-${i}`} />)}</div>
-      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow">SCHOOL OF ENGINEERING PRESENTS</p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>{heroTitle}</em></h1><p className="hero-sub">AN EXPERIENCE<br />BEYOND THE ORDINARY</p></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
+      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow">SCHOOL OF ENGINEERING PRESENTS</p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>{heroTitle}</em></h1><p className="hero-sub">AN EXPERIENCE<br />BEYOND THE ORDINARY</p></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
 
       <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b>{velocity}.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
 
       <section id="events" className="events scene" data-reveal><div className="section-heading"><p className="eyebrow">SCENE 02 / EVENT SYSTEM</p><h2>Find your<br /><em>orbit.</em></h2><p className="section-intro">Six frequencies. One event horizon. Select a signal to lock your coordinates.</p></div><div className="event-grid">{events.map((event, index) => <button key={event.code} className="event-card" onClick={() => setEventModal(index)}><span className="event-card-index">{event.code}</span><small>{event.category}</small><strong>{event.name}</strong><span className="event-card-time">{event.time}</span><span className="event-card-arrow">↗</span></button>)}</div></section>
 
-      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3><p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>02 — 04</p></div><div><span className="eyebrow">VENUE</span><p>Engineering Block</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">MISSION BRIEFING</span><ul><li>All participants must register before the event window opens.</li><li>Teams will be assigned a unique mission ID on arrival.</li><li>Equipment and materials will be provided on-site.</li><li>Judges&apos; decisions are final and binding.</li><li>Winners receive certificates and prizes at the closing ceremony.</li></ul></div><div className="event-window-section"><span className="eyebrow">REQUIREMENTS</span><ul><li>Valid college ID required for entry.</li><li>Arrive 15 minutes before the event window opens.</li><li>Bring your own laptop for technical events.</li></ul></div><div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
+      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" data-lenis-prevent="true" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3><p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>02 — 04</p></div><div><span className="eyebrow">VENUE</span><p>Engineering Block</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">MISSION BRIEFING</span><ul><li>All participants must register before the event window opens.</li><li>Teams will be assigned a unique mission ID on arrival.</li><li>Equipment and materials will be provided on-site.</li><li>Judges&apos; decisions are final and binding.</li><li>Winners receive certificates and prizes at the closing ceremony.</li></ul></div><div className="event-window-section"><span className="eyebrow">REQUIREMENTS</span><ul><li>Valid college ID required for entry.</li><li>Arrive 15 minutes before the event window opens.</li><li>Bring your own laptop for technical events.</li></ul></div><div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
 
       <section id="schedule" className="schedule scene" data-reveal><div className="section-label">SCENE 03 / MISSION DATA</div><div className="schedule-layout"><div><p className="eyebrow">TRANSMISSION RECEIVED</p><h2>Every moment<br /><em>matters.</em></h2><p className="section-intro">Your flight plan through Resoenance. Keep your eyes on the timeline.</p></div><div className="timeline" aria-label="Event schedule">{schedule.map((item) => <div className="timeline-row" key={item.time}><time>{item.time}</time><div><small>{item.type}</small><p>{item.title}</p></div><span className="timeline-dot" /></div>)}</div></div></section>
 

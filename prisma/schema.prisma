@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id              String            @id @default(cuid())
+  code            String            @unique
+  name            String
+  category        String
+  time            String
+  description     String
+  teamSizeMin     Int
+  teamSizeMax     Int
+  teams           Team[]
+  scoreCriteria   ScoreCriterion[]
+  judgeAssignments JudgeAssignment[]
+}
+
+model Team {
+  id               String        @id @default(cuid())
+  teamCode         String        @unique // e.g. EVT-01-042
+  teamName         String
+  eventId          String
+  event            Event         @relation(fields: [eventId], references: [id])
+  createdByJudgeId String?
+  createdByUser    User?         @relation("JudgeAddedTeams", fields: [createdByJudgeId], references: [id])
+  createdAt        DateTime      @default(now())
+  participants     Participant[]
+  scores           Score[]
+
+  @@unique([eventId, teamName]) // Prevent duplicate team names within the same event
+}
+
+model Participant {
+  id        String @id @default(cuid())
+  teamId    String
+  team      Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  phone     String
+  collegeId String
+}
+
+model User {
+  id              String            @id @default(cuid())
+  email           String            @unique
+  passwordHash    String
+  role            Role              @default(JUDGE)
+  judgeAssignments JudgeAssignment[]
+  teamsAdded      Team[]            @relation("JudgeAddedTeams")
+  scores          Score[]
+  createdAt       DateTime          @default(now())
+}
+
+enum Role {
+  ADMIN
+  JUDGE
+}
+
+model JudgeAssignment {
+  id      String @id @default(cuid())
+  judgeId String
+  eventId String
+  judge   User   @relation(fields: [judgeId], references: [id], onDelete: Cascade)
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([judgeId, eventId])
+}
+
+model ScoreCriterion {
+  id       String  @id @default(cuid())
+  eventId  String
+  event    Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  label    String  // e.g. "Innovation"
+  maxScore Int     @default(10)
+  scores   Score[]
+}
+
+model Score {
+  id          String         @id @default(cuid())
+  judgeId     String
+  judge       User           @relation(fields: [judgeId], references: [id])
+  teamId      String
+  team        Team           @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  criterionId String
+  criterion   ScoreCriterion @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+  value       Int
+
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([judgeId, teamId, criterionId]) // Block duplicate votes
+}

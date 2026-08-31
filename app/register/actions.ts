@@ -8,12 +8,14 @@ const participantSchema = z.object({
   email: z.string().email("Invalid email"),
   phone: z.string().min(10, "Valid phone number required"),
   collegeId: z.string().min(2, "College/University required"),
+  course: z.string().min(2, "Course/Stream required"),
+  year: z.string().min(1, "Year required"),
 })
 
 const registrationSchema = z.object({
   eventId: z.string().min(1, "Event is required"),
   teamName: z.string().min(2, "Team name is required"),
-  participants: z.array(participantSchema).min(2, "At least 2 participants required").max(4, "Maximum 4 participants allowed"),
+  participants: z.array(participantSchema).min(1, "At least 1 participant required").max(5, "Maximum 5 participants allowed"),
 })
 
 export async function submitRegistration(formData: z.infer<typeof registrationSchema>) {

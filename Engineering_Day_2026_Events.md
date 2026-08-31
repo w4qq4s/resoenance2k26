@@ -1,0 +1,165 @@
+# Engineering Day 2026 — Event Compendium
+
+---
+
+## 1. Business Battle
+*Presented by the Entrepreneurs' Club*
+
+**Description:** An interactive business simulation where teams are assigned fictional companies and management roles. Teams face progressively challenging business situations, make decisions under limited resources, respond to changing circumstances, and defend their strategies before judges.
+
+**Eligibility:** School, PUC, Diploma students
+
+**Team Size:** 2–4 participants
+
+**Roles:** Teams assign roles such as CEO, Finance, Operations, and Marketing among members.
+
+**Format:** Multiple rounds of increasing difficulty, followed by a final round. Teams are progressively eliminated based on scores.
+
+**Rules & Regulations:**
+- Each team is assigned a fictional company by the organizers.
+- Teams must analyse each situation, make a decision within the given time, and justify their strategy.
+- Decisions may create consequences affecting the team's company in later rounds.
+- Use of mobile phones, internet, AI tools, or external assistance is prohibited during active rounds.
+- Any malpractice or misconduct may result in immediate disqualification.
+- The judges' decision is final and binding.
+
+**Evaluation Rubric:**
+
+| Criteria | Weight | Assessment |
+|---|---|---|
+| Understanding the Situation | 15% | Identifies key problem, constraints, and priorities |
+| Decision Quality & Strategy | 20% | Logic, effectiveness, and strategic strength of the decision |
+| Creativity | 15% | Originality and innovative thinking |
+| Practicality & Feasibility | 15% | Realistic and implementable solution |
+| Resource Management | 10% | Effective use of money, time, and available resources |
+| Adaptability | 15% | Ability to respond to new information and consequences |
+| Presentation & Defence | 10% | Clarity, confidence, and ability to defend decisions |
+
+**Contact Persons:**
+- Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com
+- Chinmaya Krishna U — +91 97781 82976 — chinkris30@gmail.com
+
+---
+
+## 2. Inter-College Gaming Competition
+
+**Description:** A competitive mobile gaming tournament featuring two titles: Call of Duty: Mobile (CODM) and BGMI.
+
+### Call of Duty: Mobile (CODM)
+- **Team Size:** 5 players (no substitution once the competition begins)
+- **Game Modes:** Team Deathmatch, Hardpoint, Search & Destroy
+- **Requirements:** Official, unmodified version of CODM only
+- **Prohibited:** Mod APKs, hacked/modified clients, cheats, or unauthorized software — leads to direct disqualification
+
+### BGMI
+- **Team Size:** 4 players (no substitution once the competition begins)
+- **Game Mode:** Team Deathmatch
+- **Requirements:** Official, unmodified version of BGMI only
+- **Prohibited:** Mod APKs, hacked/modified clients, cheats, or unauthorized software — leads to direct disqualification
+
+**General Rule:** All participants must maintain fair play and proper conduct throughout the competition. The Tournament Officials' decision on any rule violation is final.
+
+---
+
+## 3. Load Till It Folds
+*Theme: "Strength Has a Limit — Find Yours"*
+
+**Description:** A bridge-building and load-testing engineering challenge where teams design and construct a bridge model to be evaluated on innovation, strength, and design.
+
+**Team Size:** Minimum 1, maximum 4 members per team (one bridge model per team)
+
+**Materials Provided:** Popsicle sticks and thin cylindrical wooden sticks (if needed). Participants may bring additional materials.
+
+**Material Restrictions:**
+- Allowed: various woods, paper, cardboard, newspaper, foam, rubber, string, thread, and other non-metallic materials
+- Prohibited: metal/metallic structural materials, including aluminium, steel, iron, copper, and metal wires/rods
+- Any unlisted material requires organizer approval
+
+**Innovation Encouraged:**
+- Earthquake-resistant design
+- Corrosion-resistant material selection
+- Lightweight construction
+- Solar-powered lighting
+- Sustainable/recycled materials
+- Other creative engineering solutions (must be demonstrated in the bridge and explained in the poster/presentation)
+
+**Evaluation Criteria:** Innovation, structural performance, creativity, material selection, and presentation
+
+**General Rules:**
+- Bridges must be constructed within the specified competition time.
+- The final structure must comply with organizer-specified dimensions and construction requirements.
+- Organizers reserve the right to reject any material or design considered unsafe or unfair.
+- Rule violations may result in disqualification.
+
+**Contact Person:** Mohammed Safaf — safafibm@gmail.com — 6363870898
+
+---
+
+## 4. Event Horizon — Scientific Exhibition
+*Theme: "Interstellar: Beyond the Known"*
+
+**Description:** A scientific and engineering exhibition where teams present a project or working model demonstrating scientific knowledge, innovation, and practical application.
+
+**Eligibility:** PUC & Diploma students
+
+**Team Size:** 2–4 members
+
+**Requirements:**
+- One scientific/engineering project or working model per team
+- Participants must be able to explain and demonstrate their project to judges
+- Teams must bring all required materials/equipment unless otherwise specified
+
+**Rules & Regulations:**
+- Plagiarism or copied projects without significant original contribution are not allowed.
+- Hazardous materials, explosives, weapons, and unsafe demonstrations are strictly prohibited.
+- Participants must follow the allotted setup and presentation time.
+- Judges' decision is final and binding.
+
+**Contact Person:** Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com
+
+---
+
+## 5. KartKraft (Build a Car)
+*"Craft Your Kart, Conquer the Track"*
+
+**Description:** A build-and-race challenge where teams design and fabricate a remote-controlled kart to navigate an obstacle course.
+
+**Specifications:**
+- **Base Material:** Any — must be self-fabricated; no pre-built RC chassis kits
+- **Maximum Dimensions:** 25 cm (L) × 20 cm (W) × 15 cm (H)
+- **Control Type:** RF or Bluetooth module (team's choice)
+- **Power:** Battery powered only, up to 12V
+
+**Challenge:** Clear all obstacles without incurring penalties.
+
+**Student Coordinators:**
+- Henson Pinto — 8971704535
+- Kenneth D'souza — 6360048503
+
+---
+
+## 6. MindForge — Engineering Day Quiz Event
+*Presented by MindQuest*
+
+**Description:** An engineering-themed quiz event covering topics related to engineering, technology, and innovation.
+
+**Eligibility:** Open to PU and Diploma students
+
+**Team Size:** Exactly 2 participants per team
+
+**Requirements:** Participants must carry a valid college/ID card and report at the venue 15–30 minutes before the event.
+
+**General Rules:**
+- Use of mobile phones, smartwatches, internet, books, notes, or any external assistance is strictly prohibited.
+- Participants must follow instructions from the Quizmaster and coordinators.
+- Any cheating or unfair assistance results in disqualification.
+
+**Scoring:**
+- Correct answers are awarded marks as specified for each round.
+- Negative marking, if applicable, will be announced before the respective round.
+- Ties are resolved with a tie-breaker round.
+
+**Conduct:**
+- Participants must maintain discipline and sportsmanship throughout.
+- The Quizmaster's decision is final and binding.
+- Failure to follow rules may result in disqualification.

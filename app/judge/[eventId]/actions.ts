@@ -45,6 +45,14 @@ export async function submitScore(data: {
     })
   }
 
+  await db.auditLog.create({
+    data: {
+      userId: session.user.id,
+      action: 'JUDGE_SCORE',
+      details: `Submitted/Updated scores for team ${data.teamId} in event ${data.eventId}`
+    }
+  })
+
   revalidatePath(`/judge/${data.eventId}`)
   return { success: true }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -11,15 +11,19 @@ const participantSchema = z.object({
   email: z.string().email("Invalid email"),
   phone: z.string().min(10, "Valid phone number required"),
   collegeId: z.string().min(2, "College/University required"),
+  course: z.string().min(2, "Course/Stream required"),
+  year: z.string().min(1, "Year required"),
 })
 
 const registrationSchema = z.object({
   eventId: z.string().min(1, "Event is required"),
   teamName: z.string().min(2, "Team name is required"),
-  participants: z.array(participantSchema).min(2, "At least 2 participants required").max(4, "Maximum 4 participants allowed"),
+  participants: z.array(participantSchema).min(1, "At least 1 participant required").max(5, "Maximum 5 participants allowed"),
 })
 
 type FormValues = z.infer<typeof registrationSchema>
+
+const emptyParticipant = () => ({ name: "", email: "", phone: "", collegeId: "", course: "", year: "" })
 
 export default function RegisterForm({ events }: { events: any[] }) {
   const [loading, setLoading] = useState(false)
@@ -31,20 +35,38 @@ export default function RegisterForm({ events }: { events: any[] }) {
     defaultValues: {
       eventId: events[0]?.id || "",
       teamName: "",
-      participants: [
-        { name: "", email: "", phone: "", collegeId: "" },
-        { name: "", email: "", phone: "", collegeId: "" },
-      ]
+      participants: [emptyParticipant()]
     }
   })
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, replace } = useFieldArray({
     name: "participants",
     control
   })
 
   const selectedEventId = watch("eventId")
   const selectedEvent = events.find(e => e.id === selectedEventId)
+  const minMembers = selectedEvent?.teamSizeMin ?? 1
+  const maxMembers = selectedEvent?.teamSizeMax ?? 5
+  const isLocked = minMembers === maxMembers
+
+  // When the event changes, enforce the new event's team size constraints
+  useEffect(() => {
+    if (!selectedEvent) return
+
+    const currentCount = fields.length
+
+    if (currentCount < selectedEvent.teamSizeMin) {
+      // Need to add more participants to meet minimum
+      const newParticipants = Array.from({ length: selectedEvent.teamSizeMin }, () => emptyParticipant())
+      replace(newParticipants)
+    } else if (currentCount > selectedEvent.teamSizeMax) {
+      // Need to trim excess participants
+      const newParticipants = Array.from({ length: selectedEvent.teamSizeMax }, () => emptyParticipant())
+      replace(newParticipants)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedEventId])
   
   const onSubmit = async (data: FormValues) => {
     setLoading(true)
@@ -87,7 +109,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
               className="w-full bg-background/50 border border-line p-4 text-foreground focus:border-gold outline-none transition-colors appearance-none"
             >
               {events.map(e => (
-                <option key={e.id} value={e.id}>{e.name} ({e.teamSizeMin}-{e.teamSizeMax} members)</option>
+                <option key={e.id} value={e.id}>{e.name} ({e.teamSizeMin === e.teamSizeMax ? `${e.teamSizeMin} members` : `${e.teamSizeMin}-${e.teamSizeMax} members`})</option>
               ))}
             </select>
             <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gold">▼</div>
@@ -116,11 +138,16 @@ export default function RegisterForm({ events }: { events: any[] }) {
         <div className="flex justify-between items-end mb-8">
           <div>
             <h2 className="text-xl md:text-2xl text-foreground font-light tracking-wide">Participants <span className="text-gold">({fields.length})</span></h2>
+            {isLocked && (
+              <p className="text-[10px] text-gold/70 tracking-widest uppercase mt-1">
+                LOCKED — THIS EVENT REQUIRES EXACTLY {minMembers} {minMembers === 1 ? 'MEMBER' : 'MEMBERS'}
+              </p>
+            )}
           </div>
-          {selectedEvent && fields.length < selectedEvent.teamSizeMax && (
+          {!isLocked && fields.length < maxMembers && (
             <button 
               type="button" 
-              onClick={() => append({ name: "", email: "", phone: "", collegeId: "" })}
+              onClick={() => append(emptyParticipant())}
               className="text-[10px] tracking-widest border border-line px-4 py-2 hover:border-gold hover:text-gold transition-colors flex items-center gap-2"
             >
               <span className="text-gold">+</span> ADD MEMBER
@@ -137,7 +164,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
                 <h4 className="text-muted text-[10px] tracking-widest flex items-center gap-2">
                   <span className="text-gold">0{index + 1}</span> // MEMBER {index === 0 && "(LEADER)"}
                 </h4>
-                {index >= (selectedEvent?.teamSizeMin || 2) && (
+                {!isLocked && index >= minMembers && (
                   <button 
                     type="button" 
                     onClick={() => remove(index)}
@@ -148,11 +175,13 @@ export default function RegisterForm({ events }: { events: any[] }) {
                 )}
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <input {...register(`participants.${index}.name`)} placeholder="Full Name" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
                 <input {...register(`participants.${index}.email`)} type="email" placeholder="Email Address" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
                 <input {...register(`participants.${index}.phone`)} placeholder="Phone Number" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
                 <input {...register(`participants.${index}.collegeId`)} placeholder="College / University" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
+                <input {...register(`participants.${index}.course`)} placeholder="Course / Stream (e.g. CS)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
+                <input {...register(`participants.${index}.year`)} placeholder="Year (e.g. 1st Year)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
               </div>
               {errors.participants?.[index] && (
                 <div className="text-red-400 text-[10px] tracking-widest uppercase mt-4 border border-red-500/20 bg-red-500/5 p-2">Error: Please fill all fields correctly.</div>

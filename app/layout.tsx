@@ -13,7 +13,6 @@ const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
 export const metadata: Metadata = {
   title: 'Resoenance — School of Engineering',
   description: 'An experience beyond the ordinary. Enter the Event Horizon at School of Engineering.',
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {

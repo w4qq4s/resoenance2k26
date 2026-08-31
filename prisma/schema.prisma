@@ -44,6 +44,8 @@ model Participant {
   email     String
   phone     String
   collegeId String
+  course    String @default("")
+  year      String @default("")
 }
 
 model User {
@@ -54,6 +56,7 @@ model User {
   judgeAssignments JudgeAssignment[]
   teamsAdded      Team[]            @relation("JudgeAddedTeams")
   scores          Score[]
+  auditLogs       AuditLog[]
   createdAt       DateTime          @default(now())
 }
 
@@ -84,7 +87,7 @@ model ScoreCriterion {
 model Score {
   id          String         @id @default(cuid())
   judgeId     String
-  judge       User           @relation(fields: [judgeId], references: [id])
+  judge       User           @relation(fields: [judgeId], references: [id], onDelete: Cascade)
   teamId      String
   team        Team           @relation(fields: [teamId], references: [id], onDelete: Cascade)
   criterionId String
@@ -95,4 +98,13 @@ model Score {
   updatedAt   DateTime       @updatedAt
 
   @@unique([judgeId, teamId, criterionId]) // Block duplicate votes
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String
+  details   String
+  createdAt DateTime @default(now())
 }

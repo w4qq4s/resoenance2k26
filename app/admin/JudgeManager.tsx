@@ -1,23 +1,25 @@
 'use client'
 
 import { useState } from 'react'
-import { createJudge, assignJudgeToEvent, revokeJudgeAssignment } from './actions'
+import { createUserAccount, assignJudgeToEvent, revokeJudgeAssignment, deleteJudge } from './actions'
 
 export default function JudgeManager({ judges, events }: { judges: any[], events: any[] }) {
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState<string | boolean>(false)
   const [error, setError] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [role, setRole] = useState<'ADMIN' | 'JUDGE'>('JUDGE')
 
   const handleCreateJudge = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError('')
-    const res = await createJudge({ email, passwordRaw: password })
+    const res = await createUserAccount({ email, passwordRaw: password, role })
     if (res.error) setError(res.error)
     else {
       setEmail('')
       setPassword('')
+      setRole('JUDGE')
     }
     setLoading(false)
   }
@@ -30,11 +32,20 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
     await revokeJudgeAssignment({ userId, eventId })
   }
 
+  const handleDelete = async (userId: string) => {
+    if (!confirm('Are you sure you want to delete this judge account? All their scores will be permanently lost.')) return
+    
+    setLoading(userId)
+    const res = await deleteJudge({ userId })
+    if (res?.error) setError(res.error)
+    setLoading(false)
+  }
+
   return (
     <div className="space-y-12">
       <section className="bg-surface border border-line p-6 shadow-2xl">
         <h2 className="text-xl text-gold mb-6 tracking-widest uppercase">Create Judge Account</h2>
-        {error && <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-3 mb-4 text-xs">{error}</div>}
+        {error && typeof error === 'string' && <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-3 mb-4 text-xs">{error}</div>}
         <form onSubmit={handleCreateJudge} className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 space-y-2 w-full">
             <label className="text-[10px] text-muted tracking-widest uppercase">Email Address</label>
@@ -56,12 +67,23 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
               className="w-full bg-background border border-line p-3 focus:border-gold outline-none transition-colors"
             />
           </div>
+          <div className="flex-1 space-y-2 w-full max-w-[150px]">
+            <label className="text-[10px] text-muted tracking-widest uppercase">Role</label>
+            <select 
+              value={role} 
+              onChange={e => setRole(e.target.value as any)} 
+              className="w-full bg-background border border-line p-3 focus:border-gold outline-none transition-colors"
+            >
+              <option value="JUDGE">JUDGE</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
           <button 
             type="submit" 
-            disabled={loading}
+            disabled={loading === true}
             className="bg-gold/10 text-gold border border-gold p-3 uppercase text-xs tracking-widest hover:bg-gold hover:text-black transition-colors disabled:opacity-50 w-full md:w-auto h-[46px]"
           >
-            {loading ? '...' : 'PROVISION ACCOUNT'}
+            {loading === true ? '...' : 'PROVISION ACCOUNT'}
           </button>
         </form>
       </section>
@@ -71,12 +93,23 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {judges.map(judge => (
             <div key={judge.id} className="border border-line bg-surface/80 p-6 flex flex-col">
-              <div className="flex items-center gap-3 mb-4 border-b border-line pb-4">
-                <div className="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center text-gold border border-gold/30">J</div>
-                <div>
-                  <h3 className="text-foreground tracking-wide">{judge.email}</h3>
-                  <p className="text-[10px] text-muted tracking-widest uppercase mt-1">ID: {judge.id.substring(0,8)}</p>
+              <div className="flex items-start justify-between mb-4 border-b border-line pb-4">
+                <div className="flex items-center gap-3">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${judge.role === 'ADMIN' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 'bg-gold/20 text-gold border-gold/30'}`}>
+                    {judge.role === 'ADMIN' ? 'A' : 'J'}
+                  </div>
+                  <div>
+                    <h3 className="text-foreground tracking-wide">{judge.email}</h3>
+                    <p className="text-[10px] text-muted tracking-widest uppercase mt-1">ID: {judge.id.substring(0,8)} • {judge.role}</p>
+                  </div>
                 </div>
+                <button 
+                  onClick={() => handleDelete(judge.id)}
+                  disabled={loading === judge.id}
+                  className="text-[10px] text-red-400/70 hover:text-red-400 transition-colors uppercase tracking-widest"
+                >
+                  {loading === judge.id ? '...' : 'DELETE ACCOUNT'}
+                </button>
               </div>
 
               <div className="flex-1 space-y-4">

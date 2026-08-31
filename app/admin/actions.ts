@@ -11,10 +11,22 @@ async function checkAdmin() {
   if (!session || session.user.role !== 'ADMIN') {
     throw new Error('Unauthorized')
   }
+  return session.user.id
 }
 
-export async function createJudge(data: { email: string, passwordRaw: string }) {
-  await checkAdmin()
+async function logAdminAction(userId: string, action: string, details: string) {
+  await db.auditLog.create({
+    data: {
+      userId,
+      action,
+      details
+    }
+  })
+}
+
+// Added role parameter to support multi-admin
+export async function createUserAccount(data: { email: string, passwordRaw: string, role: 'ADMIN' | 'JUDGE' }) {
+  const adminId = await checkAdmin()
   
   const existing = await db.user.findUnique({ where: { email: data.email } })
   if (existing) {
@@ -27,16 +39,18 @@ export async function createJudge(data: { email: string, passwordRaw: string }) 
     data: {
       email: data.email,
       passwordHash,
-      role: 'JUDGE'
+      role: data.role
     }
   })
+
+  await logAdminAction(adminId, 'CREATE_ACCOUNT', `Created ${data.role} account: ${data.email}`)
 
   revalidatePath('/admin')
   return { success: true }
 }
 
 export async function assignJudgeToEvent(data: { userId: string, eventId: string }) {
-  await checkAdmin()
+  const adminId = await checkAdmin()
 
   const existing = await db.judgeAssignment.findUnique({
     where: {
@@ -58,12 +72,14 @@ export async function assignJudgeToEvent(data: { userId: string, eventId: string
     }
   })
 
+  await logAdminAction(adminId, 'ASSIGN_JUDGE', `Assigned judge ${data.userId} to event ${data.eventId}`)
+
   revalidatePath('/admin')
   return { success: true }
 }
 
 export async function revokeJudgeAssignment(data: { userId: string, eventId: string }) {
-  await checkAdmin()
+  const adminId = await checkAdmin()
 
   await db.judgeAssignment.delete({
     where: {
@@ -74,6 +90,145 @@ export async function revokeJudgeAssignment(data: { userId: string, eventId: str
     }
   })
 
+  await logAdminAction(adminId, 'REVOKE_JUDGE', `Revoked judge ${data.userId} from event ${data.eventId}`)
+
   revalidatePath('/admin')
+  return { success: true }
+}
+
+export async function addScoreCriterion(data: { eventId: string, label: string, maxScore: number }) {
+  const adminId = await checkAdmin()
+
+  if (!data.label.trim()) {
+    return { error: 'Criterion label is required' }
+  }
+
+  if (data.maxScore < 1 || data.maxScore > 100) {
+    return { error: 'Max score must be between 1 and 100' }
+  }
+
+  await db.scoreCriterion.create({
+    data: {
+      eventId: data.eventId,
+      label: data.label.trim(),
+      maxScore: data.maxScore,
+    }
+  })
+
+  await logAdminAction(adminId, 'ADD_CRITERION', `Added criterion "${data.label}" to event ${data.eventId}`)
+
+  revalidatePath('/admin')
+  return { success: true }
+}
+
+export async function deleteScoreCriterion(data: { criterionId: string }) {
+  const adminId = await checkAdmin()
+
+  await db.scoreCriterion.delete({
+    where: { id: data.criterionId }
+  })
+
+  await logAdminAction(adminId, 'DELETE_CRITERION', `Deleted criterion ${data.criterionId}`)
+
+  revalidatePath('/admin')
+  return { success: true }
+}
+
+export async function deleteJudge(data: { userId: string }) {
+  const adminId = await checkAdmin()
+
+  // Prevent deleting admins just in case
+  const user = await db.user.findUnique({ where: { id: data.userId } })
+  if (!user || user.role === 'ADMIN') {
+    return { error: 'Cannot delete an Admin account' }
+  }
+
+  await db.user.delete({
+    where: { id: data.userId }
+  })
+
+  await logAdminAction(adminId, 'DELETE_ACCOUNT', `Deleted JUDGE account: ${user.email}`)
+
+  revalidatePath('/admin')
+  return { success: true }
+}
+
+export async function deleteTeam(data: { teamId: string }) {
+  const adminId = await checkAdmin()
+  const team = await db.team.findUnique({ where: { id: data.teamId }})
+  
+  await db.team.delete({ where: { id: data.teamId } })
+  
+  if (team) {
+    await logAdminAction(adminId, 'DELETE_TEAM', `Deleted team: ${team.teamName} (${team.teamCode})`)
+  }
+  
+  revalidatePath('/admin/teams')
+  return { success: true }
+}
+
+export async function removeParticipant(data: { participantId: string }) {
+  const adminId = await checkAdmin()
+  const participant = await db.participant.findUnique({ where: { id: data.participantId }})
+  
+  await db.participant.delete({ where: { id: data.participantId } })
+  
+  if (participant) {
+    await logAdminAction(adminId, 'REMOVE_PARTICIPANT', `Removed participant: ${participant.name} from team ${participant.teamId}`)
+  }
+  
+  revalidatePath('/admin/teams')
+  return { success: true }
+}
+
+export async function addParticipant(data: { teamId: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string }) {
+  const adminId = await checkAdmin()
+  await db.participant.create({
+    data: {
+      teamId: data.teamId,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      collegeId: data.collegeId,
+      course: data.course,
+      year: data.year
+    }
+  })
+  
+  await logAdminAction(adminId, 'ADD_PARTICIPANT', `Added participant ${data.name} to team ${data.teamId}`)
+  
+  revalidatePath('/admin/teams')
+  return { success: true }
+}
+
+export async function adminCreateTeam(data: { eventId: string, teamName: string, participants: any[] }) {
+  const adminId = await checkAdmin()
+  
+  const event = await db.event.findUnique({ where: { id: data.eventId } })
+  if (!event) return { error: 'Event not found' }
+
+  const existingTeam = await db.team.findUnique({
+    where: { eventId_teamName: { eventId: data.eventId, teamName: data.teamName } }
+  })
+  if (existingTeam) return { error: 'Team name already exists in this event' }
+
+  // Generate team code
+  const existingTeamsCount = await db.team.count({ where: { eventId: data.eventId } })
+  const teamCode = `${event.code}-${String(existingTeamsCount + 1).padStart(3, '0')}`
+
+  await db.team.create({
+    data: {
+      eventId: data.eventId,
+      teamName: data.teamName,
+      teamCode,
+      participants: {
+        create: data.participants
+      }
+    }
+  })
+  
+  await logAdminAction(adminId, 'CREATE_TEAM', `Created team ${data.teamName} for event ${event.code}`)
+  
+  revalidatePath('/admin/teams')
   return { success: true }
 }

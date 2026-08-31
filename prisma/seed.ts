@@ -7,40 +7,20 @@ async function main() {
   console.log('Seeding events...')
 
   const events = [
-    { code: 'EVT-01', name: 'Ideathon', category: 'TECHNICAL', time: '10:00 — 13:00', description: 'Turn bold ideas into solutions for problems that matter.', teamSizeMin: 2, teamSizeMax: 4 },
-    { code: 'EVT-02', name: 'RC Car', category: 'GAMING', time: '11:00 — 15:00', description: 'Take control. Navigate the course. Outrun the competition.', teamSizeMin: 2, teamSizeMax: 4 },
-    { code: 'EVT-03', name: 'Treasure Hunt', category: 'ADVENTURE', time: '12:00 — 16:00', description: 'Follow the clues, decode the signals, and find what lies beyond.', teamSizeMin: 2, teamSizeMax: 4 },
-    { code: 'EVT-04', name: 'Scientific Exhibition', category: 'SCIENCE', time: '10:00 — 17:00', description: 'Explore discoveries, experiments, and ideas shaping our future.', teamSizeMin: 2, teamSizeMax: 4 },
-    { code: 'EVT-05', name: 'Bridge Design — SDG', category: 'ENGINEERING', time: '13:00 — 17:00', description: 'Design, engineer, and build a bridge towards a sustainable future.', teamSizeMin: 2, teamSizeMax: 4 },
-    { code: 'EVT-06', name: 'Business Battle', category: 'ENTREPRENEURSHIP', time: '15:00 — 18:00', description: 'Think like an entrepreneur. Pitch your vision. Defy the market.', teamSizeMin: 2, teamSizeMax: 4 },
+    { code: 'EVT-01', name: 'Business Battle', category: 'ENTREPRENEURSHIP', time: '15:00 — 18:00', description: 'An interactive business simulation. Lead a fictional company through escalating challenges — make decisions under pressure, manage limited resources, and defend your strategy before judges.', teamSizeMin: 2, teamSizeMax: 5 },
+    { code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: '11:00 — 15:00', description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.', teamSizeMin: 4, teamSizeMax: 5 },
+    { code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '13:00 — 17:00', description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.', teamSizeMin: 1, teamSizeMax: 5 },
+    { code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: '10:00 — 17:00', description: 'Present a scientific or engineering project — a working model that demonstrates real knowledge, innovation, and practical application.', teamSizeMin: 2, teamSizeMax: 5 },
+    { code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: '11:00 — 16:00', description: 'Build a remote-controlled kart from scratch and race it through an obstacle course. No pre-built chassis — fabricate everything yourself.', teamSizeMin: 1, teamSizeMax: 5 },
+    { code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: '10:00 — 13:00', description: 'An engineering-themed quiz covering technology, innovation, and everything in between. Two minds per team. No devices, no notes — just what you know.', teamSizeMin: 2, teamSizeMax: 2 },
   ]
 
   for (const event of events) {
-    const createdEvent = await prisma.event.upsert({
+    await prisma.event.upsert({
       where: { code: event.code },
       update: event,
       create: event,
     })
-
-    // Seed default score criteria for each event
-    const defaultCriteria = ['Innovation', 'Execution', 'Presentation']
-    for (const label of defaultCriteria) {
-      // We don't use upsert here because there's no unique constraint on (eventId, label)
-      // Instead, we check if it exists first
-      const existing = await prisma.scoreCriterion.findFirst({
-        where: { eventId: createdEvent.id, label }
-      })
-      
-      if (!existing) {
-        await prisma.scoreCriterion.create({
-          data: {
-            eventId: createdEvent.id,
-            label,
-            maxScore: 10
-          }
-        })
-      }
-    }
   }
 
   // Seed default admin user
@@ -53,7 +33,9 @@ async function main() {
     
     await prisma.user.upsert({
       where: { email: adminEmail },
-      update: {},
+      update: {
+        passwordHash: adminPassword,
+      },
       create: {
         email: adminEmail,
         passwordHash: adminPassword,

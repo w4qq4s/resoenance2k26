@@ -4,6 +4,8 @@ import { redirect } from "next/navigation"
 import { db } from "@/lib/db"
 import Link from "next/link"
 import ScoringForm from "./ScoringForm"
+import ExportControls from "./ExportControls"
+import ThemeToggle from "@/components/ThemeToggle"
 
 export default async function EventScoringPage({ params }: { params: Promise<{ eventId: string }> }) {
   const session = await getServerSession(authOptions)
@@ -148,7 +150,10 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
                       <div className="w-2 h-2 bg-gold animate-pulse rounded-full" />
                       <h2 className="text-[10px] text-gold tracking-widest uppercase font-bold">Live Standings</h2>
                     </div>
-                    <span className="text-[10px] text-muted tracking-widest uppercase">{totalJudges} Judges</span>
+                    <div className="flex items-center gap-3">
+                      <span className="text-[10px] text-muted tracking-widest uppercase">{totalJudges} Judges</span>
+                      <ExportControls eventName={event.name} totalJudges={totalJudges} data={leaderboard} />
+                    </div>
                   </div>
 
                   <table className="w-full text-left text-xs">
@@ -198,6 +203,7 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
 
         </div>
       </main>
+      <ThemeToggle visible={true} />
     </div>
   )
 }

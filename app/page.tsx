@@ -1,7 +1,8 @@
 'use client'
 
-import { ArrowUp, Moon, Sun } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import { useLenis } from 'lenis/react'
+import ThemeToggle from '@/components/ThemeToggle'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Magnetic } from '../components/Magnetic'
@@ -124,8 +125,6 @@ const schedule: ScheduleItem[] = [
 
 const navItems = ['MISSION', 'EVENTS', 'SCHEDULE', 'VENUE', 'SPONSORS']
 const heroTitle = 'RESOENANCE'
-const themeStorageKey = 'resoenance-theme'
-type Theme = 'dark' | 'light'
 
 export default function Page() {
   const [booting, setBooting] = useState(true)
@@ -134,7 +133,6 @@ export default function Page() {
   const [activeSection, setActiveSection] = useState('MISSION')
   const [progress, setProgress] = useState(0)
   const [pointer, setPointer] = useState({ x: 50, y: 50 })
-  const [theme, setTheme] = useState<Theme | null>(null)
   const lenis = useLenis()
 
   const starfield = useMemo(() => {
@@ -162,21 +160,6 @@ export default function Page() {
   }, [])
 
   useEffect(() => {
-    const root = document.documentElement
-    const storedTheme = window.localStorage.getItem(themeStorageKey)
-    const systemTheme: Theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-    const initialTheme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : (root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : systemTheme)
-    // The inline script in layout.tsx already applied this theme to <html> before hydration,
-    // so we only need to sync React state here — writing it again would cause a flash.
-    setTheme(initialTheme)
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)')
-    const onSystemThemeChange = (event: MediaQueryListEvent) => {
-      if (window.localStorage.getItem(themeStorageKey)) return // respect explicit user choice
-      setTheme(event.matches ? 'light' : 'dark')
-    }
-    mediaQuery.addEventListener('change', onSystemThemeChange)
-
     const timer = window.setTimeout(() => setBooting(false), 2100)
     const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.12 })
     document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
@@ -194,15 +177,8 @@ export default function Page() {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pointermove', onPointer, { passive: true })
-    return () => { window.clearTimeout(timer); revealObserver.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onPointer); mediaQuery.removeEventListener('change', onSystemThemeChange) }
+    return () => { window.clearTimeout(timer); revealObserver.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onPointer); }
   }, [])
-
-  useEffect(() => {
-    if (theme === null) return // initial resolution effect hasn't run yet; avoid overwriting the pre-hydration theme
-    document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
-    window.localStorage.setItem(themeStorageKey, theme)
-  }, [theme])
 
   useEffect(() => {
     if (eventModal !== null) {
@@ -236,7 +212,6 @@ export default function Page() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const showBackToTop = progress > 0.18
-  const isLightTheme = theme === 'light'
 
   return (
     <main className={`mission-site ${!booting ? 'is-ready' : ''}`} style={{ '--scroll': progress, '--drift': `${progress * 100}vw` } as React.CSSProperties}>
@@ -248,11 +223,19 @@ export default function Page() {
         <Magnetic>
           <a href="#" className="flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity">
             <Image 
-              src={isLightTheme ? "/aloysius_logo.png" : "/aloysius_logo_dark.png"} 
+              src="/aloysius_logo_dark.png" 
               alt="St Aloysius Logo" 
-              width={160} 
-              height={48} 
-              className="h-10 w-auto object-contain"
+              width={320} 
+              height={96} 
+              className="h-16 md:h-24 w-auto object-contain dark-logo"
+              priority
+            />
+            <Image 
+              src="/aloysius_logo.png" 
+              alt="St Aloysius Logo" 
+              width={320} 
+              height={96} 
+              className="h-16 md:h-24 w-auto object-contain light-logo"
               priority
             />
           </a>
@@ -260,7 +243,7 @@ export default function Page() {
         <nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav>
         <Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic>
       </header>
-      <Magnetic><button type="button" className={`theme-toggle ${!booting ? 'visible' : ''}`} onClick={() => setTheme(isLightTheme ? 'dark' : 'light')} aria-label={`Switch to ${isLightTheme ? 'dark' : 'light'} theme`} aria-pressed={isLightTheme}><span className="theme-toggle-track"><span className="theme-toggle-thumb">{isLightTheme ? <Moon size={10} strokeWidth={2.4} /> : <Sun size={10} strokeWidth={2.4} />}</span></span><span className="theme-toggle-label">{isLightTheme ? 'DARK' : 'LIGHT'}</span></button></Magnetic>
+      <Magnetic><ThemeToggle visible={!booting} /></Magnetic>
       <div className="side-rail" aria-hidden="true"><span>MISSION CONTROL / LIVE</span><span>SCROLL TO TRAVERSE</span><span>{String(Math.round(progress * 100)).padStart(2, '0')}%</span></div>
       <div className="orbital-field" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">
         <div className="field-ring field-ring-a" /><div className="field-ring field-ring-b" /><div className="field-ring field-ring-c" />
@@ -269,7 +252,7 @@ export default function Page() {
       </div>
 
       <div className="ambient-particles" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => <i key={i} className={`particle particle-${i}`} />)}</div>
-      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow !text-[0.85rem] md:!text-[1rem] !tracking-[0.2em] mb-4 text-gold/90 font-semibold drop-shadow-md">SCHOOL OF ENGINEERING PRESENTS</p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>{heroTitle}</em></h1><p className="hero-sub">AN EXPERIENCE<br />BEYOND THE ORDINARY</p></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
+      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow !text-[0.85rem] md:!text-[1rem] !tracking-[0.2em] mb-4 text-gold/90 font-semibold drop-shadow-md">SCHOOL OF ENGINEERING PRESENTS</p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1><p className="hero-sub">AN EXPERIENCE<br />BEYOND THE ORDINARY</p></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
 
       <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b>{velocity}.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
 

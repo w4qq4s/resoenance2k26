@@ -25,12 +25,33 @@ export default function AuditLogViewer({ logs }: { logs: any[] }) {
     })
   }, [logs, search, filterAction])
 
+  const handleExport = (type: 'csv' | 'pdf') => {
+    const headers = ['Date', 'User', 'Action', 'Details']
+    const data = filteredLogs.map(log => [
+      new Date(log.createdAt).toLocaleString(),
+      log.user.email,
+      log.action,
+      log.details
+    ])
+
+    const filename = `System_Audit_Logs_${new Date().toISOString().split('T')[0]}`
+    if (type === 'csv') {
+      import('@/lib/exportUtils').then(m => m.exportToCSV(filename, headers, data))
+    } else {
+      import('@/lib/exportUtils').then(m => m.exportToPDF(filename, 'System Audit Logs', headers, data))
+    }
+  }
+
   return (
     <div className="bg-surface/80 border border-line shadow-2xl p-6">
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-6 pb-4 border-b border-line">
         <div>
           <h2 className="text-xl text-gold tracking-widest uppercase">System Audit Log</h2>
-          <p className="text-[10px] text-muted tracking-widest mt-1">Immutable record of high-privilege actions</p>
+          <p className="text-[10px] text-muted tracking-widest mt-1 mb-3">Immutable record of high-privilege actions</p>
+          <div className="flex gap-2">
+            <button onClick={() => handleExport('csv')} className="text-[9px] text-gold border border-gold/30 px-3 py-1 hover:bg-gold hover:text-black transition-colors uppercase tracking-widest">CSV</button>
+            <button onClick={() => handleExport('pdf')} className="text-[9px] text-gold border border-gold/30 px-3 py-1 hover:bg-gold hover:text-black transition-colors uppercase tracking-widest">PDF</button>
+          </div>
         </div>
         
         <div className="flex flex-col sm:flex-row gap-3">

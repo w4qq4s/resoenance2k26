@@ -1,5 +1,6 @@
 import { db } from '@/lib/db'
 import TeamManager from './TeamManager'
+import ExportParticipants from './ExportParticipants'
 
 export default async function AdminTeams() {
   const events = await db.event.findMany({
@@ -21,6 +22,7 @@ export default async function AdminTeams() {
           Registered <span className="text-gold">Teams</span>
         </h1>
         <p className="text-muted font-mono text-sm tracking-wide">Global database of all registered mission personnel.</p>
+        <ExportParticipants events={events as any} />
       </div>
 
       <TeamManager events={events as any} />

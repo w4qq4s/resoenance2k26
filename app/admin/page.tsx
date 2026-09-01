@@ -2,6 +2,7 @@ import { db } from '@/lib/db'
 import JudgeManager from './JudgeManager'
 import CriteriaManager from './CriteriaManager'
 import AuditLogViewer from './AuditLogViewer'
+import AdminExportControls from './AdminExportControls'
 
 export default async function AdminDashboard() {
   const judges = await db.user.findMany({
@@ -15,7 +16,13 @@ export default async function AdminDashboard() {
 
   const events = await db.event.findMany({
     include: {
-      scoreCriteria: true
+      scoreCriteria: true,
+      teams: {
+        include: {
+          scores: true
+        }
+      },
+      judgeAssignments: true
     },
     orderBy: { time: 'asc' }
   })
@@ -35,6 +42,10 @@ export default async function AdminDashboard() {
           System <span className="text-gold">Admin</span>
         </h1>
         <p className="text-muted font-mono text-sm tracking-wide">Manage mission parameters, credentials, and track telemetry.</p>
+      </div>
+
+      <div className="space-y-4 pt-4 pb-8">
+        <AdminExportControls events={events as any} />
       </div>
 
       <div className="space-y-4">

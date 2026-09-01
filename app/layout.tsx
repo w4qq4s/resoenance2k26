@@ -5,6 +5,7 @@ import LenisProvider from './lenis-provider'
 import { EasterEgg } from '@/components/EasterEgg'
 import 'lenis/dist/lenis.css'
 import './globals.css'
+import "@uploadthing/react/styles.css"
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono-face' })

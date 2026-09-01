@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam } from '../actions'
 
 type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string }
-type Team = { id: string, teamCode: string, teamName: string, participants: Participant[] }
+type Team = { id: string, teamCode: string, teamName: string, transactionId: string, paymentScreenshot: string, participants: Participant[] }
 type Event = { id: string, code: string, name: string, teamSizeMin: number, teamSizeMax: number, teams: Team[] }
 
 export default function TeamManager({ events }: { events: Event[] }) {
@@ -151,7 +151,17 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h3 className="text-foreground tracking-widest uppercase text-sm font-bold">{team.teamName}</h3>
-                      <p className="text-[10px] text-muted tracking-widest mt-1">CODE: <span className="text-gold">{team.teamCode}</span></p>
+                      <div className="flex items-center gap-4 mt-1 text-[10px] tracking-widest">
+                        <p className="text-muted">CODE: <span className="text-gold">{team.teamCode}</span></p>
+                        {team.transactionId && team.transactionId !== "ADMIN_CREATED" && (
+                          <p className="text-muted">TXN: <span className="text-gold">{team.transactionId}</span></p>
+                        )}
+                        {team.paymentScreenshot && (
+                          <a href={team.paymentScreenshot} target="_blank" rel="noreferrer" className="text-gold/80 hover:text-gold border border-gold/30 px-2 py-0.5 rounded-sm transition-colors">
+                            VIEW PROOF ↗
+                          </a>
+                        )}
+                      </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-muted tracking-widest bg-surface px-2 py-1 border border-line uppercase">

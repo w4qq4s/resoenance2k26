@@ -16,6 +16,8 @@ const registrationSchema = z.object({
   eventId: z.string().min(1, "Event is required"),
   teamName: z.string().min(2, "Team name is required"),
   participants: z.array(participantSchema).min(1, "At least 1 participant required").max(5, "Maximum 5 participants allowed"),
+  transactionId: z.string().min(1, "Transaction ID is required"),
+  paymentScreenshot: z.string().min(1, "Payment screenshot is required")
 })
 
 export async function submitRegistration(formData: z.infer<typeof registrationSchema>) {
@@ -56,6 +58,8 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
         eventId: event.id,
         teamName: validatedData.teamName,
         teamCode,
+        transactionId: validatedData.transactionId,
+        paymentScreenshot: validatedData.paymentScreenshot,
         participants: {
           create: validatedData.participants
         }

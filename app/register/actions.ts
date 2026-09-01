@@ -65,6 +65,6 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
     return { success: true, teamCode: team.teamCode }
   } catch (error: any) {
     console.error("Registration error:", error)
-    return { error: error.message || "Failed to register team" }
+    return { error: "Failed to register team. Please try again or contact support if the issue persists." }
   }
 }

@@ -38,7 +38,7 @@ export function exportToCSV(filename: string, headers: string[], data: (string |
  * @param data Array of row arrays (matching headers)
  */
 export function exportToPDF(filename: string, title: string, headers: string[], data: (string | number)[][]) {
-  const doc = new jsPDF();
+  const doc = new jsPDF({ orientation: 'landscape' });
   
   // Add Title
   doc.setFontSize(18);

@@ -72,7 +72,12 @@ export async function assignJudgeToEvent(data: { userId: string, eventId: string
     }
   })
 
-  await logAdminAction(adminId, 'ASSIGN_JUDGE', `Assigned judge ${data.userId} to event ${data.eventId}`)
+  const judge = await db.user.findUnique({ where: { id: data.userId } })
+  const event = await db.event.findUnique({ where: { id: data.eventId } })
+  const judgeName = judge?.email || data.userId
+  const eventName = event?.name || data.eventId
+
+  await logAdminAction(adminId, 'ASSIGN_JUDGE', `Assigned judge ${judgeName} to event ${eventName}`)
 
   revalidatePath('/admin')
   return { success: true }
@@ -90,7 +95,12 @@ export async function revokeJudgeAssignment(data: { userId: string, eventId: str
     }
   })
 
-  await logAdminAction(adminId, 'REVOKE_JUDGE', `Revoked judge ${data.userId} from event ${data.eventId}`)
+  const judge = await db.user.findUnique({ where: { id: data.userId } })
+  const event = await db.event.findUnique({ where: { id: data.eventId } })
+  const judgeName = judge?.email || data.userId
+  const eventName = event?.name || data.eventId
+
+  await logAdminAction(adminId, 'REVOKE_JUDGE', `Revoked judge ${judgeName} from event ${eventName}`)
 
   revalidatePath('/admin')
   return { success: true }

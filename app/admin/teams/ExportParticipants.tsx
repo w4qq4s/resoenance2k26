@@ -8,14 +8,14 @@ type Event = { id: string, code: string, name: string, teamSizeMin: number, team
 
 export default function ExportParticipants({ events }: { events: Event[] }) {
   const handleExport = (type: 'csv' | 'pdf') => {
-    const headers = ['Event Code', 'Team Name', 'Team Code', 'Participant Name', 'Email', 'Phone', 'College ID', 'Stream', 'Year']
+    const headers = ['Event Name', 'Team Name', 'Team Code', 'Participant Name', 'Email', 'Phone', 'College ID', 'Stream', 'Year']
     const data: (string | number)[][] = []
     
     events.forEach(event => {
       event.teams.forEach(team => {
         team.participants.forEach(p => {
           data.push([
-            event.code,
+            event.name,
             team.teamName,
             team.teamCode,
             p.name,

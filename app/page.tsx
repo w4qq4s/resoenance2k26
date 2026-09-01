@@ -227,7 +227,7 @@ export default function Page() {
               alt="St Aloysius Logo" 
               width={320} 
               height={96} 
-              className="h-16 md:h-24 w-auto object-contain dark-logo"
+              className="h-14 md:h-20 w-auto object-contain dark-logo"
               priority
             />
             <Image 
@@ -235,7 +235,7 @@ export default function Page() {
               alt="St Aloysius Logo" 
               width={320} 
               height={96} 
-              className="h-16 md:h-24 w-auto object-contain light-logo"
+              className="h-14 md:h-20 w-auto object-contain light-logo"
               priority
             />
           </a>

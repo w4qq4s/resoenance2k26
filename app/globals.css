@@ -11,7 +11,8 @@ html[data-theme='light'] .starfield .star { background:#7b8188; }
 html[data-theme='light'] .starfield .star-bright { background:#606870; opacity:.45; box-shadow:none; }
 html[data-theme='light'] .starfield::after { background:radial-gradient(circle 220px at var(--pointer-x) var(--pointer-y), rgba(139,107,70,.08), transparent 70%); }
 html[data-theme='light'] .hero-grid { opacity:.1; background:linear-gradient(90deg,transparent 49.9%,#aeb3b9 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,#aeb3b9 50%,transparent 50.1%); }
-html[data-theme='light'] .hero-title em { color:#3d2e14; text-shadow:0 0 20px rgba(61,46,20,.22), 0 0 60px rgba(61,46,20,.08); }
+html[data-theme='light'] .hero-title em { background: linear-gradient(90deg, #33281B, #1C1C1C, #25211D, #5A4428); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+html[data-theme='light'] .hero-title em::before, html[data-theme='light'] .hero-title em::after, html[data-theme='light'] .hero-title span { -webkit-text-fill-color: initial; }
 html[data-theme='light'] .hero-title em::before { color:#c4a67a; opacity:.22; }
 html[data-theme='light'] .hero-title:hover em { text-shadow:0 0 30px rgba(61,46,20,.35), 0 0 80px rgba(139,107,70,.18); }
 html[data-theme='light'] .hero-title:hover em::before { color:#6eafff; opacity:.3; }

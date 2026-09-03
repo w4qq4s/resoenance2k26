@@ -2,7 +2,6 @@
 
 import { ArrowUp } from 'lucide-react'
 import { useLenis } from 'lenis/react'
-import ThemeToggle from '@/components/ThemeToggle'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Magnetic } from '../components/Magnetic'
@@ -241,7 +240,6 @@ export default function Page() {
         <nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav>
         <Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic>
       </header>
-      <Magnetic><ThemeToggle visible={!booting} /></Magnetic>
       <div className="side-rail" aria-hidden="true"><span>MISSION CONTROL / LIVE</span><span>SCROLL TO TRAVERSE</span><span>{String(Math.round(progress * 100)).padStart(2, '0')}%</span></div>
       <div className="orbital-field" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">
         <div className="field-ring field-ring-a" /><div className="field-ring field-ring-b" /><div className="field-ring field-ring-c" />

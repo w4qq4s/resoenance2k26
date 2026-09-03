@@ -3,7 +3,6 @@ import { authOptions } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { db } from "@/lib/db"
 import Link from "next/link"
-import ThemeToggle from "@/components/ThemeToggle"
 
 export default async function JudgeDashboard() {
   const session = await getServerSession(authOptions)
@@ -73,7 +72,6 @@ export default async function JudgeDashboard() {
 
         </div>
       </main>
-      <ThemeToggle visible={true} />
     </div>
   )
 }

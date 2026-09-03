@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Sora } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import LenisProvider from './lenis-provider'
 import { EasterEgg } from '@/components/EasterEgg'
+import GlobalThemeToggle from '@/components/GlobalThemeToggle'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 import "@uploadthing/react/styles.css"
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${geist.variable} ${geistMono.variable} ${sora.variable} antialiased`}>
         <EasterEgg />
         <LenisProvider>{children}</LenisProvider>
+        <GlobalThemeToggle />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

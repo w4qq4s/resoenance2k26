@@ -5,7 +5,6 @@ import { db } from "@/lib/db"
 import Link from "next/link"
 import ScoringForm from "./ScoringForm"
 import ExportControls from "./ExportControls"
-import ThemeToggle from "@/components/ThemeToggle"
 
 export default async function EventScoringPage({ params }: { params: Promise<{ eventId: string }> }) {
   const session = await getServerSession(authOptions)
@@ -203,7 +202,6 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
 
         </div>
       </main>
-      <ThemeToggle visible={true} />
     </div>
   )
 }

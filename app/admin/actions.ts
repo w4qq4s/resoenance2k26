@@ -242,3 +242,34 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
   revalidatePath('/admin/teams')
   return { success: true }
 }
+
+export async function fetchEventLeaderboards() {
+  await checkAdmin()
+  const events = await db.event.findMany({
+    include: {
+      teams: {
+        include: {
+          scores: true
+        }
+      },
+      judgeAssignments: true
+    },
+    orderBy: { time: 'asc' }
+  })
+  return events
+}
+
+export async function fetchEventParticipants() {
+  await checkAdmin()
+  const events = await db.event.findMany({
+    include: {
+      teams: {
+        include: {
+          participants: true
+        }
+      }
+    },
+    orderBy: { time: 'asc' }
+  })
+  return events
+}

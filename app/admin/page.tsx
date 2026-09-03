@@ -17,11 +17,6 @@ export default async function AdminDashboard() {
   const events = await db.event.findMany({
     include: {
       scoreCriteria: true,
-      teams: {
-        include: {
-          scores: true
-        }
-      },
       judgeAssignments: true
     },
     orderBy: { time: 'asc' }
@@ -32,7 +27,7 @@ export default async function AdminDashboard() {
       user: { select: { email: true } }
     },
     orderBy: { createdAt: 'desc' },
-    take: 500
+    take: 50
   })
 
   return (

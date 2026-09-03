@@ -8,34 +8,36 @@ datasource db {
 }
 
 model Event {
-  id              String            @id @default(cuid())
-  code            String            @unique
-  name            String
-  category        String
-  time            String
-  description     String
-  teamSizeMin     Int
-  teamSizeMax     Int
-  teams           Team[]
-  scoreCriteria   ScoreCriterion[]
+  id               String            @id @default(cuid())
+  code             String            @unique
+  name             String
+  category         String
+  time             String
+  description      String
+  teamSizeMin      Int
+  teamSizeMax      Int
+  teams            Team[]
+  scoreCriteria    ScoreCriterion[]
   judgeAssignments JudgeAssignment[]
 }
 
 model Team {
-  id               String        @id @default(cuid())
-  teamCode         String        @unique // e.g. EVT-01-042
-  teamName         String
-  eventId          String
-  event            Event         @relation(fields: [eventId], references: [id])
-  createdByJudgeId String?
-  createdByUser    User?         @relation("JudgeAddedTeams", fields: [createdByJudgeId], references: [id])
-  createdAt        DateTime      @default(now())
-  participants     Participant[]
-  scores           Score[]
-  transactionId    String        @default("")
+  id                String        @id @default(cuid())
+  teamCode          String        @unique // e.g. EVT-01-042
+  teamName          String
+  eventId           String
+  event             Event         @relation(fields: [eventId], references: [id])
+  createdByJudgeId  String?
+  createdByUser     User?         @relation("JudgeAddedTeams", fields: [createdByJudgeId], references: [id])
+  createdAt         DateTime      @default(now())
+  participants      Participant[]
+  scores            Score[]
+  transactionId     String        @default("")
   paymentScreenshot String        @default("")
 
   @@unique([eventId, teamName]) // Prevent duplicate team names within the same event
+  @@index([eventId])
+  @@index([createdByJudgeId])
 }
 
 model Participant {
@@ -48,18 +50,20 @@ model Participant {
   collegeId String
   course    String @default("")
   year      String @default("")
+
+  @@index([teamId])
 }
 
 model User {
-  id              String            @id @default(cuid())
-  email           String            @unique
-  passwordHash    String
-  role            Role              @default(JUDGE)
+  id               String            @id @default(cuid())
+  email            String            @unique
+  passwordHash     String
+  role             Role              @default(JUDGE)
   judgeAssignments JudgeAssignment[]
-  teamsAdded      Team[]            @relation("JudgeAddedTeams")
-  scores          Score[]
-  auditLogs       AuditLog[]
-  createdAt       DateTime          @default(now())
+  teamsAdded       Team[]            @relation("JudgeAddedTeams")
+  scores           Score[]
+  auditLogs        AuditLog[]
+  createdAt        DateTime          @default(now())
 }
 
 enum Role {
@@ -75,15 +79,19 @@ model JudgeAssignment {
   event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@unique([judgeId, eventId])
+  @@index([judgeId])
+  @@index([eventId])
 }
 
 model ScoreCriterion {
   id       String  @id @default(cuid())
   eventId  String
   event    Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  label    String  // e.g. "Innovation"
+  label    String // e.g. "Innovation"
   maxScore Int     @default(10)
   scores   Score[]
+
+  @@index([eventId])
 }
 
 model Score {
@@ -96,10 +104,13 @@ model Score {
   criterion   ScoreCriterion @relation(fields: [criterionId], references: [id], onDelete: Cascade)
   value       Int
 
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([judgeId, teamId, criterionId]) // Block duplicate votes
+  @@index([judgeId])
+  @@index([teamId])
+  @@index([criterionId])
 }
 
 model AuditLog {
@@ -109,4 +120,6 @@ model AuditLog {
   action    String
   details   String
   createdAt DateTime @default(now())
+
+  @@index([userId])
 }

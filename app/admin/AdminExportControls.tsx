@@ -1,14 +1,24 @@
 'use client'
 
+import { useState } from 'react'
 import { exportToCSV, exportToPDF } from '@/lib/exportUtils'
+import { fetchEventLeaderboards } from './actions'
 
 type Score = { value: number, judgeId: string }
 type Team = { id: string, teamName: string, teamCode: string, scores: Score[] }
 type Event = { id: string, code: string, name: string, teams: Team[], judgeAssignments: any[] }
 
 export default function AdminExportControls({ events }: { events: Event[] }) {
-  const handleExport = (type: 'csv' | 'pdf', event: Event) => {
-    const totalJudges = event.judgeAssignments.length
+  const [isExporting, setIsExporting] = useState(false)
+
+  const handleExport = async (type: 'csv' | 'pdf', event: Event) => {
+    setIsExporting(true)
+    try {
+      const allEventsData = await fetchEventLeaderboards()
+      const eventData = allEventsData.find(e => e.id === event.id)
+      if (!eventData) return
+
+      const totalJudges = eventData.judgeAssignments.length
     const headers = ['Rank', 'Team Code', 'Team Name', 'Cumulative Score', 'Judges Scored']
     
     // Calculate cumulative score and rank
@@ -32,24 +42,30 @@ export default function AdminExportControls({ events }: { events: Event[] }) {
     } else {
       exportToPDF(filename, `${event.name} - Final Results`, headers, data)
     }
+    } finally {
+      setIsExporting(false)
+    }
   }
 
-  const exportAll = (type: 'csv' | 'pdf') => {
-    const headers = ['Event Code', 'Event Name', 'Rank', 'Team Code', 'Team Name', 'Cumulative Score', 'Judges Scored']
-    const data: (string|number)[][] = []
+  const exportAll = async (type: 'csv' | 'pdf') => {
+    setIsExporting(true)
+    try {
+      const allEventsData = await fetchEventLeaderboards()
+      const headers = ['Event Code', 'Event Name', 'Rank', 'Team Code', 'Team Name', 'Cumulative Score', 'Judges Scored']
+      const data: (string|number)[][] = []
 
-    events.forEach(event => {
-      const totalJudges = event.judgeAssignments.length
-      const leaderboard = event.teams.map(team => {
-        const cumulativeScore = team.scores.reduce((sum, s) => sum + s.value, 0)
-        const judgesScored = new Set(team.scores.map(s => s.judgeId)).size
+      allEventsData.forEach(eventData => {
+        const totalJudges = eventData.judgeAssignments.length
+      const leaderboard = eventData.teams.map((team: any) => {
+        const cumulativeScore = team.scores.reduce((sum: number, s: any) => sum + s.value, 0)
+        const judgesScored = new Set(team.scores.map((s: any) => s.judgeId)).size
         return { ...team, cumulativeScore, judgesScored }
-      }).sort((a, b) => b.cumulativeScore - a.cumulativeScore)
+      }).sort((a: any, b: any) => b.cumulativeScore - a.cumulativeScore)
 
-      leaderboard.forEach((t, i) => {
+      leaderboard.forEach((t: any, i: number) => {
         data.push([
-          event.code,
-          event.name,
+          eventData.code,
+          eventData.name,
           i + 1,
           t.teamCode,
           t.teamName,
@@ -65,10 +81,18 @@ export default function AdminExportControls({ events }: { events: Event[] }) {
     } else {
       exportToPDF(filename, 'Resoenance - Global Event Results', headers, data)
     }
+    } finally {
+      setIsExporting(false)
+    }
   }
 
   return (
-    <div className="bg-surface border border-line p-6">
+    <div className="bg-surface border border-line p-6 relative">
+      {isExporting && (
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10 flex items-center justify-center">
+          <span className="text-gold tracking-widest uppercase text-xs animate-pulse">Processing Data...</span>
+        </div>
+      )}
       <h3 className="text-sm font-mono text-foreground tracking-widest uppercase mb-4">Export Final Leaderboards</h3>
       
       <div className="flex flex-wrap gap-4 mb-6">

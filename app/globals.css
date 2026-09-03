@@ -732,7 +732,7 @@ html[data-theme='light'] .noise-overlay {
 }
 
 .hero-title em {
-  transition: filter .25s ease;
+  transition: none;
 }
 
 .hero-title:hover em {
@@ -746,7 +746,7 @@ html[data-theme='light'] .noise-overlay {
   filter: none;
   mix-blend-mode: screen;
   clip-path: circle(20% at var(--mx) var(--my));
-  animation: glitch-offset-l .25s steps(3) infinite;
+  animation: glitch-offset-l 0.1s steps(3) infinite;
 }
 
 .hero-title:hover em::after {
@@ -759,7 +759,7 @@ html[data-theme='light'] .noise-overlay {
   -webkit-text-fill-color: currentColor;
   mix-blend-mode: screen;
   clip-path: circle(16% at var(--mx) var(--my));
-  animation: glitch-offset-r .3s steps(4) infinite;
+  animation: glitch-offset-r 0.12s steps(4) infinite;
 }
 
 @keyframes glitch-offset-l {

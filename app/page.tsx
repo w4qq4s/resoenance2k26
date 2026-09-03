@@ -3,7 +3,7 @@
 import { ArrowUp } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { Magnetic } from '../components/Magnetic'
 import Image from 'next/image'
 
@@ -128,10 +128,13 @@ const heroTitle = 'RESOENANCE'
 export default function Page() {
   const [booting, setBooting] = useState(true)
   const [eventModal, setEventModal] = useState<number | null>(null)
-  const [velocity, setVelocity] = useState(0)
   const [activeSection, setActiveSection] = useState('MISSION')
-  const [progress, setProgress] = useState(0)
-  const [pointer, setPointer] = useState({ x: 50, y: 50 })
+  
+  const mainRef = useRef<HTMLElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+  const velocityRef = useRef<HTMLElement>(null)
+  const backToTopRef = useRef<HTMLButtonElement>(null)
+  
   const lenis = useLenis()
 
   const starfield = useMemo(() => {
@@ -164,15 +167,34 @@ export default function Page() {
     document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max ? window.scrollY / max : 0)
-      setVelocity(Math.min(99, Math.round(window.scrollY / 72)))
+      const scrollProgress = max ? window.scrollY / max : 0
+      const currentVelocity = Math.min(99, Math.round(window.scrollY / 72))
+      
+      if (mainRef.current) {
+        mainRef.current.style.setProperty('--scroll', scrollProgress.toString())
+        mainRef.current.style.setProperty('--drift', `${scrollProgress * 100}vw`)
+      }
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${scrollProgress})`
+      }
+      if (velocityRef.current) {
+        velocityRef.current.textContent = `${currentVelocity}.42 KM/S`
+      }
+      if (backToTopRef.current) {
+        if (scrollProgress > 0.18) backToTopRef.current.classList.add('visible')
+        else backToTopRef.current.classList.remove('visible')
+      }
+
       const sections = navItems.map((item) => document.getElementById(item.toLowerCase()))
       const current = sections.reduce((found, section) => section && section.getBoundingClientRect().top < 180 ? section.id : found, 'mission')
       setActiveSection(current.toUpperCase())
     }
     onScroll()
     const onPointer = (event: PointerEvent) => {
-      setPointer({ x: (event.clientX / window.innerWidth) * 100, y: (event.clientY / window.innerHeight) * 100 })
+      if (mainRef.current) {
+        mainRef.current.style.setProperty('--pointer-x', `${(event.clientX / window.innerWidth) * 100}%`)
+        mainRef.current.style.setProperty('--pointer-y', `${(event.clientY / window.innerHeight) * 100}%`)
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pointermove', onPointer, { passive: true })
@@ -210,11 +232,9 @@ export default function Page() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-  const showBackToTop = progress > 0.18
-
   return (
-    <main className={`mission-site ${!booting ? 'is-ready' : ''}`} style={{ '--scroll': progress, '--drift': `${progress * 100}vw` } as React.CSSProperties}>
-      <div className="scroll-progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+    <main ref={mainRef} className={`mission-site ${!booting ? 'is-ready' : ''}`} style={{ '--pointer-x': '50%', '--pointer-y': '50%' } as React.CSSProperties}>
+      <div ref={progressBarRef} className="scroll-progress-bar" aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
       {booting && <div className="boot-screen" role="status"><div className="boot-inner"><p className="eyebrow">SCHOOL OF ENGINEERING, ST ALOYSIUS DEEMED TO BE UNIVERSITY // SYSTEM 024-A</p><h1>INITIALIZING<br /><span>RESOENANCE</span></h1><div className="boot-lines"><p>ASTRO NAVIGATION <b>OK</b></p><p>EVENT DATABASE <b>OK</b></p><p>COMMUNICATION LINK <b>OK</b></p></div><div className="boot-progress"><i /><span>READY / 100%</span></div><button onClick={() => setBooting(false)}>SKIP INITIALIZATION ↗</button></div></div>}
 
@@ -240,17 +260,17 @@ export default function Page() {
         <nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav>
         <Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic>
       </header>
-      <div className="side-rail" aria-hidden="true"><span>MISSION CONTROL / LIVE</span><span>SCROLL TO TRAVERSE</span><span>{String(Math.round(progress * 100)).padStart(2, '0')}%</span></div>
-      <div className="orbital-field" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">
+      <div className="side-rail" aria-hidden="true"><span>MISSION CONTROL / LIVE</span><span>SCROLL TO TRAVERSE</span><span></span></div>
+      <div className="orbital-field" aria-hidden="true">
         <div className="field-ring field-ring-a" /><div className="field-ring field-ring-b" /><div className="field-ring field-ring-c" />
         {navItems.map((item, index) => <button key={item} className={`field-marker field-marker-${index} ${activeSection === item ? 'active' : ''}`} onClick={() => goTo(item)} tabIndex={-1}><span /><b>{String(index + 1).padStart(2, '0')}</b></button>)}
         <i className="field-signal signal-one" /><i className="field-signal signal-two" /><i className="field-signal signal-three" />
       </div>
 
       <div className="ambient-particles" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => <i key={i} className={`particle particle-${i}`} />)}</div>
-      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" style={{ '--pointer-x': `${pointer.x}%`, '--pointer-y': `${pointer.y}%` } as React.CSSProperties} aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)'}}><span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em'}}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em'}}>✦</span></p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
+      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)'}}><span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em'}}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em'}}>✦</span></p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
 
-      <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b>{velocity}.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
+      <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b ref={velocityRef}>0.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
 
       <section id="events" className="events scene" data-reveal><div className="section-heading"><p className="eyebrow">SCENE 02 / EVENT SYSTEM</p><h2>Find your <em>orbit.</em></h2><p className="section-intro">Six frequencies. One event horizon. Select a signal to lock your coordinates.</p></div><div className="event-grid">{events.map((event, index) => <button key={event.code} className="event-card" onClick={() => setEventModal(index)}><span className="event-card-index">{event.code}</span><small>{event.category}</small><strong>{event.name}</strong><span className="event-card-time">{event.time}</span><span className="event-card-arrow">↗</span></button>)}</div></section>
 
@@ -266,8 +286,9 @@ export default function Page() {
 
       <section id="register" className="register scene" data-reveal><div className="black-hole" aria-hidden="true"><div className="accretion" /><div className="singularity" /></div><div className="register-copy"><p className="eyebrow">FINAL TRANSMISSION / 0008</p><h2>See you<br />at the <em>event.</em></h2><p>The coordinates are set. Your seat in the future is waiting.</p><Magnetic><Link href="/register" className="cta">INITIATE REGISTRATION <span>↗</span></Link></Magnetic></div></section>
       <button
+        ref={backToTopRef}
         type="button"
-        className={`back-to-top ${showBackToTop ? 'visible' : ''}`}
+        className="back-to-top"
         onClick={scrollToTop}
         aria-label="Back to top"
       >

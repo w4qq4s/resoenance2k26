@@ -1,9 +1,8 @@
 'use client'
-import React, { useRef, useState } from 'react'
+import React, { useRef } from 'react'
 
 export function Magnetic({ children }: { children: React.ReactElement }) {
   const ref = useRef<HTMLElement>(null)
-  const [position, setPosition] = useState({ x: 0, y: 0 })
 
   const handleMouse = (e: React.MouseEvent<HTMLElement>) => {
     if (!ref.current) return
@@ -11,12 +10,14 @@ export function Magnetic({ children }: { children: React.ReactElement }) {
     const { height, width, left, top } = ref.current.getBoundingClientRect()
     const middleX = clientX - (left + width / 2)
     const middleY = clientY - (top + height / 2)
-    
-    setPosition({ x: middleX * 0.2, y: middleY * 0.2 })
+    ref.current.style.transform = `translate(${middleX * 0.2}px, ${middleY * 0.2}px)`
+    ref.current.style.transition = 'transform 0.1s ease-out'
   }
 
   const reset = () => {
-    setPosition({ x: 0, y: 0 })
+    if (!ref.current) return
+    ref.current.style.transform = `translate(0px, 0px)`
+    ref.current.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)'
   }
 
   return React.cloneElement(children, {
@@ -31,8 +32,7 @@ export function Magnetic({ children }: { children: React.ReactElement }) {
     },
     style: {
       ...children.props.style,
-      transform: `translate(${position.x}px, ${position.y}px)`,
-      transition: position.x === 0 && position.y === 0 ? 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)' : 'transform 0.1s ease-out',
+      transition: 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
     }
   })
 }

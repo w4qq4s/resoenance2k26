@@ -1,109 +1,104 @@
-# Resoenance — School of Engineering Fest
+# Resoenance Core Platform
 
-A highly interactive, sci-fi and space-themed web application built for **Resoenance**, the School of Engineering's premier technical festival. This platform manages the entire lifecycle of the event, from participant registration to live judging and real-time leaderboards.
+A full-stack Next.js application built to manage the Resoenance technical festival. This repository contains the frontend client, backend API routes, and database schema necessary for team registration, role-based access control, and real-time event scoring.
 
-## ✦ Features & Workflows
+## ✦ System Architecture
 
-### 1. Immersive Landing Experience
-- **Sci-Fi Aesthetic**: A dark-mode-first, space-themed design featuring starfields, orbital navigation rings, scanlines, and boot-up sequences.
-- **Smooth Scrolling**: Powered by Lenis for buttery-smooth parallax effects and scroll choreography.
-- **Dynamic Theming**: Global dark/light theme toggle, seamlessly integrated across all pages with persistence.
+- **Framework**: Next.js 14+ (App Router)
+- **Language**: TypeScript
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Authentication**: NextAuth.js (Credentials Provider with `bcryptjs`)
+- **File Storage**: UploadThing (used for transaction screenshots)
+- **Styling**: Tailwind CSS + shadcn/ui + custom CSS modules
+- **Animations**: Lenis (Smooth Scroll) + native CSS animations
 
-### 2. Participant Registration System
-- **Event Selection**: Users can browse through various events (e.g., Business Battle, KartKraft, Event Horizon) and view their rules, eligibility, and schedules.
-- **Team Registration**: Dynamic multi-step registration forms for teams.
-- **Payment Verification**: Integrated with **UploadThing** to securely upload and store payment screenshots.
+## ✦ Project Structure
 
-### 3. Administrator Dashboard
-- **Role-Based Access**: Secured via NextAuth, allowing only users with the `ADMIN` role to access the core system.
-- **Judge Management**: Admins can onboard judges, create accounts, and assign them to specific events.
-- **Team Management**: Admins can view all registered teams, verify their payment screenshots, and manage event rosters.
+- `app/` - Next.js App Router root.
+  - `admin/` - Protected routes for `ADMIN` role. Manages judges, teams, and overall event oversight.
+  - `judge/` - Protected routes for `JUDGE` role. Contains the event scoring terminal and dynamic evaluation forms.
+  - `register/` - Public-facing multi-step registration flow.
+  - `api/` - Next.js API routes (NextAuth, UploadThing webhooks/core).
+- `components/` - Reusable React components (UI elements, `GlobalThemeToggle`, `Magnetic`).
+- `lib/` - Core utilities, including the Prisma client singleton (`db.ts`), NextAuth configuration (`auth.ts`), and export utilities.
+- `prisma/` - Database schema (`schema.prisma`) and seed scripts.
 
-### 4. Real-time Judging Terminal
-- **Judge Portal**: A dedicated, terminal-themed dashboard for judges to view their assigned events.
-- **Dynamic Scoring**: Evaluation is based on event-specific dynamic criteria (e.g., Innovation, Presentation) defined in the database.
-- **Score Aggregation**: Cumulative scoring system that aggregates scores from multiple judges in real-time.
-- **Live Standings**: A real-time leaderboard showing team rankings based on cumulative scores.
-- **Data Export**: Ability to export the final leaderboards and scoring data (supports CSV/PDF export).
+## ✦ Core Data Models
 
----
+The system relies on a relational PostgreSQL schema defined in `prisma/schema.prisma`.
 
-## ✦ Technology Stack
+- **`Event`**: The core entity. Contains metadata (code, min/max team size) and relations to assigned judges, registered teams, and specific scoring criteria.
+- **`Team` & `Participant`**: A one-to-many relationship. Teams map to a specific `Event`. Includes transaction IDs and payment proof URIs from UploadThing.
+- **`User`**: Authentication entity. Includes a `Role` enum (`ADMIN` | `JUDGE`). 
+- **`JudgeAssignment`**: Junction table authorizing a specific `User` (Judge) to score a specific `Event`.
+- **`ScoreCriterion` & `Score`**: `ScoreCriterion` defines the metrics (e.g., "Innovation", max 10 points) for an `Event`. `Score` records the granular point allocation from a `User` (Judge) to a `Team` for a specific `ScoreCriterion`. Unique constraints block duplicate votes (`judgeId_teamId_criterionId`).
 
-- **Framework**: [Next.js 14+ (App Router)](https://nextjs.org/)
-- **Database**: PostgreSQL (managed via [Prisma ORM](https://www.prisma.io/))
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/) (Credentials provider with bcryptjs)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with custom animations and Shadcn UI components.
-- **File Uploads**: [UploadThing](https://uploadthing.com/) for payment screenshots.
-- **Animation & UX**: Lenis (smooth scroll), `tw-animate-css`.
-- **Exporting**: `jspdf` and `jspdf-autotable` for generating result reports.
+## ✦ Authentication & Authorization
 
----
+Authentication is handled via **NextAuth.js** utilizing a credentials-based flow. 
+- Passwords are hashed via `bcryptjs`.
+- Session data is augmented to include the user's `id` and `role`.
+- Route protection is enforced server-side within the App Router (e.g., checking `session.user.role === 'ADMIN'` before rendering layout/page components).
 
-## ✦ Database Schema Overview
+## ✦ File Upload Pipeline
 
-The system is built on a relational PostgreSQL database with the following core models:
+**UploadThing** handles multipart form data for payment screenshots during team registration.
+- Core config resides in `app/api/uploadthing/core.ts`.
+- The `imageUploader` endpoint restricts uploads to standard image types and enforces file size limits.
+- On successful upload, the URL is persisted to the `Team.paymentScreenshot` field.
 
-- **Event**: Defines the event details, rules, and constraints (e.g., min/max team size).
-- **Team & Participant**: Manages registered teams, linking participants to their respective teams and events. Includes fields for transaction IDs and payment proof.
-- **User (Role: ADMIN | JUDGE)**: Handles authentication. Admins have global access, while Judges are restricted to their assigned events.
-- **JudgeAssignment**: Maps Judges to the specific Events they are authorized to evaluate.
-- **ScoreCriterion & Score**: Allows admins to define custom scoring criteria (e.g., max 10 points) per event, and stores the granular scores submitted by judges.
-- **AuditLog**: Tracks critical actions taken within the system.
+## ✦ Development Setup
 
----
-
-## ✦ Getting Started
-
-### Prerequisites
+### 1. Prerequisites
 - Node.js (v18+)
-- PostgreSQL Database
-- UploadThing API Keys
+- PostgreSQL Database instance
 
-### Installation
+### 2. Environment Variables
+Create a `.env` file at the repository root:
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd resoenance
-   ```
+```env
+# PostgreSQL connection string
+DATABASE_URL="postgresql://username:password@localhost:5432/resoenance"
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+# NextAuth Configuration
+NEXTAUTH_SECRET="generate-a-secure-random-string"
+NEXTAUTH_URL="http://localhost:3000"
 
-3. **Environment Setup:**
-   Create a `.env` file in the root directory and configure the following variables:
-   ```env
-   DATABASE_URL="postgresql://user:password@localhost:5432/resoenance"
-   NEXTAUTH_SECRET="your-nextauth-secret"
-   NEXTAUTH_URL="http://localhost:3000"
-   UPLOADTHING_TOKEN="your-uploadthing-token"
-   ```
+# UploadThing API Keys
+UPLOADTHING_SECRET="your-uploadthing-secret"
+UPLOADTHING_APP_ID="your-uploadthing-app-id"
+```
 
-4. **Database Migration:**
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   ```
+### 3. Database Initialization
 
-5. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
+Generate the Prisma client and push the schema to the database:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-6. Open [http://localhost:3000](http://localhost:3000) to view the application.
+*(Optional)* Seed the database with initial admin credentials and test events:
+```bash
+npm run db:seed # Assuming a seed script is configured in package.json
+```
 
----
+### 4. Running the Dev Server
 
-## ✦ Design Philosophy
+Install dependencies and start the local Next.js development server:
+```bash
+npm install
+npm run dev
+```
 
-The project treats the web interface as a narrative experience. The theme revolves around space exploration, signals, and mission control. 
-- **Typography**: Uses `Geist`, `Geist_Mono`, and `Sora` for a technical, precise, yet modern feel.
-- **Colors**: Deep space blacks (`#050608`), muted greys (`#858990`), and warning/signal gold (`#e6a45e`).
-- **Micro-interactions**: Hover states, magnetic buttons, and custom cursor tracking add layers of interactivity.
+The application will be available at `http://localhost:3000`.
 
----
+## ✦ Build & Deployment
 
-*Designed and Built by Waqqas Hejazi*
+The project is optimized for deployment on Vercel or any Node.js compatible hosting environment.
+During the build step, Prisma Client generation is executed automatically.
+
+```bash
+npm run build
+npm run start
+```

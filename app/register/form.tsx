@@ -272,10 +272,13 @@ export default function RegisterForm({ events }: { events: any[] }) {
       <button 
         type="submit" 
         disabled={loading}
-        className="w-full relative overflow-hidden group bg-gold/5 text-gold border border-gold p-5 text-xs tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-12"
+        className="w-full relative overflow-hidden group bg-gold/5 text-gold border border-gold p-5 text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(230,164,94,0.3)] disabled:opacity-50 disabled:cursor-not-allowed mt-12 hover:scale-[1.01]"
       >
-        <span className="relative z-10 font-bold">{loading ? 'TRANSMITTING...' : 'INITIATE REGISTRATION'}</span>
-        <div className="absolute inset-0 h-full w-0 bg-gold group-hover:w-full transition-all duration-300 ease-out z-0" />
+        <span className="relative z-10 font-bold flex items-center justify-center gap-3 group-hover:text-black transition-colors duration-300">
+          {loading ? 'TRANSMITTING...' : 'INITIATE REGISTRATION'}
+          {!loading && <span className="transform group-hover:translate-x-2 group-hover:scale-110 transition-all duration-300">↗</span>}
+        </span>
+        <div className="absolute top-0 left-0 h-full w-0 bg-gold group-hover:w-full transition-all duration-500 ease-out z-0" />
       </button>
     </form>
   )

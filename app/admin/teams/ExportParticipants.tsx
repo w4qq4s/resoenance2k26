@@ -10,17 +10,22 @@ type Event = { id: string, code: string, name: string, teamSizeMin: number, team
 
 export default function ExportParticipants({ events }: { events: Event[] }) {
   const [isExporting, setIsExporting] = useState(false)
+  const [selectedEventId, setSelectedEventId] = useState<string>('all')
 
   const handleExport = async (type: 'csv' | 'pdf') => {
     setIsExporting(true)
     try {
       const allEvents = await fetchEventParticipants()
+      const eventsToExport = selectedEventId === 'all' 
+        ? allEvents 
+        : allEvents.filter((e: any) => e.id === selectedEventId)
+
       const headers = ['Event Name', 'Team Name', 'Team Code', 'Participant Name', 'Email', 'Phone', 'College ID', 'Stream', 'Year']
       const data: (string | number)[][] = []
       
-      allEvents.forEach((event: any) => {
-      event.teams.forEach(team => {
-        team.participants.forEach(p => {
+      eventsToExport.forEach((event: any) => {
+      event.teams.forEach((team: any) => {
+        team.participants.forEach((p: any) => {
           data.push([
             event.name,
             team.teamName,
@@ -36,10 +41,13 @@ export default function ExportParticipants({ events }: { events: Event[] }) {
       })
     })
 
+    const filename = selectedEventId === 'all' ? 'All_Participants' : `${eventsToExport[0].name.replace(/\s+/g, '_')}_Participants`
+    const title = selectedEventId === 'all' ? 'Global Registered Participants' : `${eventsToExport[0].name} Participants`
+
     if (type === 'csv') {
-      exportToCSV('All_Participants', headers, data)
+      exportToCSV(filename, headers, data)
     } else {
-      exportToPDF('All_Participants', 'Global Registered Participants', headers, data)
+      exportToPDF(filename, title, headers, data)
     }
     } finally {
       setIsExporting(false)
@@ -47,22 +55,34 @@ export default function ExportParticipants({ events }: { events: Event[] }) {
   }
 
   return (
-    <div className="flex gap-4 mt-4 relative">
+    <div className="flex flex-col gap-4 mt-4 relative">
       {isExporting && (
         <span className="absolute -top-6 text-gold text-[10px] uppercase tracking-widest animate-pulse">Fetching Data...</span>
       )}
-      <button 
-        onClick={() => handleExport('csv')}
-        className="text-[10px] bg-gold/10 text-gold border border-gold px-4 py-2 hover:bg-gold hover:text-black transition-colors tracking-widest uppercase font-bold"
-      >
-        Download CSV
-      </button>
-      <button 
-        onClick={() => handleExport('pdf')}
-        className="text-[10px] bg-gold/10 text-gold border border-gold px-4 py-2 hover:bg-gold hover:text-black transition-colors tracking-widest uppercase font-bold"
-      >
-        Download PDF
-      </button>
+      <div className="flex items-center gap-4">
+        <select 
+          value={selectedEventId}
+          onChange={(e) => setSelectedEventId(e.target.value)}
+          className="bg-transparent border border-line text-foreground text-xs p-2 focus:outline-none focus:border-gold"
+        >
+          <option value="all" className="bg-background">All Events</option>
+          {events.map(e => (
+            <option key={e.id} value={e.id} className="bg-background">{e.name}</option>
+          ))}
+        </select>
+        <button 
+          onClick={() => handleExport('csv')}
+          className="text-[10px] bg-gold/10 text-gold border border-gold px-4 py-2 hover:bg-gold hover:text-black transition-colors tracking-widest uppercase font-bold"
+        >
+          Download CSV
+        </button>
+        <button 
+          onClick={() => handleExport('pdf')}
+          className="text-[10px] bg-gold/10 text-gold border border-gold px-4 py-2 hover:bg-gold hover:text-black transition-colors tracking-widest uppercase font-bold"
+        >
+          Download PDF
+        </button>
+      </div>
     </div>
   )
 }

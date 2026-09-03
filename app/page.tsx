@@ -1,7 +1,6 @@
 'use client'
 
 import { ArrowUp } from 'lucide-react'
-import { useLenis } from 'lenis/react'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { Magnetic } from '../components/Magnetic'
@@ -135,8 +134,6 @@ export default function Page() {
   const velocityRef = useRef<HTMLElement>(null)
   const backToTopRef = useRef<HTMLButtonElement>(null)
   
-  const lenis = useLenis()
-
   const starfield = useMemo(() => {
     let s = 42
     const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
@@ -155,81 +152,91 @@ export default function Page() {
     }))
   }, [])
 
+  const titleRect = useRef<DOMRect | null>(null)
+
+  const onTitleEnter = useCallback((e: React.MouseEvent<HTMLHeadingElement>) => {
+    titleRect.current = e.currentTarget.getBoundingClientRect()
+  }, [])
+
   const onTitleMove = useCallback((e: React.MouseEvent<HTMLHeadingElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
+    if (!titleRect.current) return
+    const rect = titleRect.current
     e.currentTarget.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`)
     e.currentTarget.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`)
   }, [])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setBooting(false), 2100)
+    
     const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.12 })
     document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
+    
+    let scrollRafId: number
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const scrollProgress = max ? window.scrollY / max : 0
-      const currentVelocity = Math.min(99, Math.round(window.scrollY / 72))
-      
-      if (mainRef.current) {
-        mainRef.current.style.setProperty('--scroll', scrollProgress.toString())
-        mainRef.current.style.setProperty('--drift', `${scrollProgress * 100}vw`)
-      }
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${scrollProgress})`
-      }
-      if (velocityRef.current) {
-        velocityRef.current.textContent = `${currentVelocity}.42 KM/S`
-      }
-      if (backToTopRef.current) {
-        if (scrollProgress > 0.18) backToTopRef.current.classList.add('visible')
-        else backToTopRef.current.classList.remove('visible')
-      }
-
-      const sections = navItems.map((item) => document.getElementById(item.toLowerCase()))
-      const current = sections.reduce((found, section) => section && section.getBoundingClientRect().top < 180 ? section.id : found, 'mission')
-      setActiveSection(current.toUpperCase())
+      if (scrollRafId) cancelAnimationFrame(scrollRafId)
+      scrollRafId = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const scrollProgress = max ? window.scrollY / max : 0
+        const currentVelocity = Math.min(99, Math.round(window.scrollY / 72))
+        
+        if (mainRef.current) {
+          mainRef.current.style.setProperty('--scroll', scrollProgress.toString())
+          mainRef.current.style.setProperty('--drift', `${scrollProgress * 100}vw`)
+        }
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${scrollProgress})`
+        }
+        if (velocityRef.current) {
+          velocityRef.current.textContent = `${currentVelocity}.42 KM/S`
+        }
+        if (backToTopRef.current) {
+          if (scrollProgress > 0.18) backToTopRef.current.classList.add('visible')
+          else backToTopRef.current.classList.remove('visible')
+        }
+      })
     }
     onScroll()
-    const onPointer = (event: PointerEvent) => {
-      if (mainRef.current) {
-        mainRef.current.style.setProperty('--pointer-x', `${(event.clientX / window.innerWidth) * 100}%`)
-        mainRef.current.style.setProperty('--pointer-y', `${(event.clientY / window.innerHeight) * 100}%`)
-      }
-    }
+    
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id.toUpperCase())
+        }
+      })
+    }, { rootMargin: '-150px 0px -60% 0px' })
+    
+    navItems.forEach(item => {
+      const el = document.getElementById(item.toLowerCase())
+      if (el) sectionObserver.observe(el)
+    })
+
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('pointermove', onPointer, { passive: true })
-    return () => { window.clearTimeout(timer); revealObserver.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onPointer); }
+    return () => {
+      window.clearTimeout(timer)
+      revealObserver.disconnect()
+      sectionObserver.disconnect()
+      if (scrollRafId) cancelAnimationFrame(scrollRafId)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
     if (eventModal !== null) {
-      lenis?.stop()
       document.body.style.overflow = 'hidden'
     } else {
-      lenis?.start()
       document.body.style.overflow = ''
     }
     return () => {
-      lenis?.start()
       document.body.style.overflow = ''
     }
-  }, [eventModal, lenis])
+  }, [eventModal])
 
   const modalEvent = eventModal !== null ? events[eventModal] : null
   const goTo = (id: string) => {
-    const target = `#${id.toLowerCase()}`
     const element = document.getElementById(id.toLowerCase())
-    if (lenis) {
-      lenis.scrollTo(target)
-      return
-    }
     element?.scrollIntoView({ behavior: 'smooth' })
   }
   const scrollToTop = () => {
-    if (lenis) {
-      lenis.scrollTo(0)
-      return
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   return (
@@ -268,13 +275,13 @@ export default function Page() {
       </div>
 
       <div className="ambient-particles" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => <i key={i} className={`particle particle-${i}`} />)}</div>
-      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)'}}><span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em'}}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em'}}>✦</span></p><h1 className="hero-title" onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
+      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" aria-hidden="true">{starfield.map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{shootingStars.map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)'}}><span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em'}}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em'}}>✦</span></p><h1 className="hero-title" onMouseEnter={onTitleEnter} onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
 
       <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b ref={velocityRef}>0.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
 
       <section id="events" className="events scene" data-reveal><div className="section-heading"><p className="eyebrow">SCENE 02 / EVENT SYSTEM</p><h2>Find your <em>orbit.</em></h2><p className="section-intro">Six frequencies. One event horizon. Select a signal to lock your coordinates.</p></div><div className="event-grid">{events.map((event, index) => <button key={event.code} className="event-card" onClick={() => setEventModal(index)}><span className="event-card-index">{event.code}</span><small>{event.category}</small><strong>{event.name}</strong><span className="event-card-time">{event.time}</span><span className="event-card-arrow">↗</span></button>)}</div></section>
 
-      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" data-lenis-prevent="true" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3>{modalEvent.subtitle && <p className="eyebrow" style={{ marginBottom: '1rem' }}>{modalEvent.subtitle}</p>}<p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>{modalEvent.teamSize}</p></div><div><span className="eyebrow">ELIGIBILITY</span><p>{modalEvent.eligibility}</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">RULES & REGULATIONS</span><ul>{modalEvent.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>{modalEvent.contact && <div className="event-window-section"><span className="eyebrow">CONTACT</span><p>{modalEvent.contact}</p></div>}<div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
+      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3>{modalEvent.subtitle && <p className="eyebrow" style={{ marginBottom: '1rem' }}>{modalEvent.subtitle}</p>}<p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>{modalEvent.teamSize}</p></div><div><span className="eyebrow">ELIGIBILITY</span><p>{modalEvent.eligibility}</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">RULES & REGULATIONS</span><ul>{modalEvent.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>{modalEvent.contact && <div className="event-window-section"><span className="eyebrow">CONTACT</span><p>{modalEvent.contact}</p></div>}<div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
 
       <section id="schedule" className="schedule scene" data-reveal><div className="section-label">SCENE 03 / MISSION DATA</div><div className="schedule-layout"><div><p className="eyebrow">TRANSMISSION RECEIVED</p><h2>Every moment<br /><em>matters.</em></h2><p className="section-intro">Your flight plan through Resoenance. Keep your eyes on the timeline.</p></div><div className="timeline" aria-label="Event schedule">{schedule.map((item) => <div className="timeline-row" key={item.time}><time>{item.time}</time><div><small>{item.type}</small><p>{item.title}</p></div><span className="timeline-dot" /></div>)}</div></div></section>
 

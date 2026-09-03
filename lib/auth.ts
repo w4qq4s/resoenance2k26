@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { db } from "@/lib/db"
 import bcrypt from "bcryptjs"
+import jwt from "jsonwebtoken"
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -9,9 +10,24 @@ export const authOptions: NextAuthOptions = {
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" }
+        password: { label: "Password", type: "password" },
+        qrToken: { label: "QR Token", type: "text" }
       },
       async authorize(credentials) {
+        if (credentials?.qrToken) {
+          try {
+            const decoded = jwt.verify(credentials.qrToken, process.env.NEXTAUTH_SECRET as string) as { judgeId: string }
+            const user = await db.user.findUnique({
+              where: { id: decoded.judgeId }
+            })
+            if (!user) return null
+            return { id: user.id, email: user.email, role: user.role }
+          } catch (e) {
+            console.error("QR login failed:", e)
+            return null
+          }
+        }
+
         if (!credentials?.email || !credentials?.password) return null
 
         const user = await db.user.findUnique({

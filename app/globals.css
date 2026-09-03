@@ -2,6 +2,10 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --background: #050608;
   --foreground: #e9e8e2;
@@ -191,6 +195,12 @@ html[data-theme='light'] .side-rail {
   --color-primary: var(--gold);
   --color-muted: var(--muted);
   --color-border: var(--line);
+  --color-gold: var(--gold);
+  --color-cyan: var(--cyan);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-mono-face);
 }

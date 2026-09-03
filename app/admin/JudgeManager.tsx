@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { createUserAccount, assignJudgeToEvent, revokeJudgeAssignment, deleteJudge } from './actions'
+import { QRCodeCanvas } from 'qrcode.react'
+import jsPDF from 'jspdf'
 
 export default function JudgeManager({ judges, events }: { judges: any[], events: any[] }) {
   const [loading, setLoading] = useState<string | boolean>(false)
@@ -9,6 +11,8 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<'ADMIN' | 'JUDGE'>('JUDGE')
+  const [qrModal, setQrModal] = useState<{ url: string, judgeId: string, judgeIndex: number, eventName: string } | null>(null)
+  const [generatingQR, setGeneratingQR] = useState<string | false>(false)
 
   const handleCreateJudge = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -114,7 +118,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {judges.map(judge => (
+          {judges.map((judge, index) => (
             <div key={judge.id} className="border border-line bg-surface/80 p-6 flex flex-col">
               <div className="flex items-start justify-between mb-4 border-b border-line pb-4">
                 <div className="flex items-center gap-3">
@@ -126,13 +130,37 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     <p className="text-[10px] text-muted tracking-widest uppercase mt-1">ID: {judge.id.substring(0, 8)} • {judge.role}</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => handleDelete(judge.id)}
-                  disabled={loading === judge.id}
-                  className="text-[10px] text-red-400/70 hover:text-red-400 transition-colors uppercase tracking-widest"
-                >
-                  {loading === judge.id ? '...' : 'DELETE ACCOUNT'}
-                </button>
+                <div className="flex flex-col items-end gap-2">
+                  <button
+                    onClick={async () => {
+                      setGeneratingQR(judge.id)
+                      try {
+                        const res = await fetch(`/api/admin/judges/${judge.id}/qr`)
+                        if (!res.ok) throw new Error('Failed to generate')
+                        const data = await res.json()
+                        if (data.url) {
+                          const eventName = judge.judgeAssignments[0]?.event?.name || 'All Events'
+                          setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName })
+                        }
+                      } catch (e) {
+                        console.error(e)
+                        alert('Failed to generate QR code')
+                      }
+                      setGeneratingQR(false)
+                    }}
+                    disabled={generatingQR === judge.id}
+                    className="text-[10px] text-cyan/70 hover:text-cyan transition-colors uppercase tracking-widest"
+                  >
+                    {generatingQR === judge.id ? 'GENERATING...' : 'SHOW LOGIN QR'}
+                  </button>
+                  <button
+                    onClick={() => handleDelete(judge.id)}
+                    disabled={loading === judge.id}
+                    className="text-[10px] text-red-400/70 hover:text-red-400 transition-colors uppercase tracking-widest"
+                  >
+                    {loading === judge.id ? '...' : 'DELETE ACCOUNT'}
+                  </button>
+                </div>
               </div>
 
               <div className="flex-1 space-y-4">
@@ -183,6 +211,115 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
           ))}
         </div>
       </section>
+
+      {qrModal && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+          <div className="bg-surface border border-line p-8 max-w-sm w-full flex flex-col items-center">
+            <h3 className="text-gold text-lg tracking-widest uppercase text-center mb-6">Judge Login QR</h3>
+            <div className="bg-white p-4 mb-6">
+              <QRCodeCanvas
+                id="qr-canvas"
+                value={qrModal.url}
+                size={1024}
+                style={{ width: 200, height: 200 }}
+                level="H"
+              />
+            </div>
+            <p className="text-[10px] text-muted mb-6 text-center break-all font-mono">
+              {qrModal.url}
+            </p>
+            <div className="flex gap-4 w-full">
+              <button
+                onClick={() => {
+                  const canvas = document.getElementById('qr-canvas') as HTMLCanvasElement
+                  if (canvas) {
+                    const dataUrl = canvas.toDataURL('image/png')
+                    const pdf = new jsPDF()
+                    const w = 210, h = 297 // A4 dimensions
+
+                    // Inner Border
+                    pdf.setDrawColor(0, 0, 0)
+                    pdf.setLineWidth(0.5)
+                    pdf.rect(10, 10, w - 20, h - 20)
+
+                    // Corner accents
+                    pdf.setLineWidth(1.5)
+                    pdf.line(8, 8, 20, 8); pdf.line(8, 8, 8, 20)
+                    pdf.line(w - 8, 8, w - 20, 8); pdf.line(w - 8, 8, w - 8, 20)
+                    pdf.line(8, h - 8, 20, h - 8); pdf.line(8, h - 8, 8, h - 20)
+                    pdf.line(w - 8, h - 8, w - 20, h - 8); pdf.line(w - 8, h - 8, w - 8, h - 20)
+
+                    // Header
+                    pdf.setFont('courier', 'bold')
+                    pdf.setFontSize(32)
+                    pdf.setTextColor(0, 0, 0)
+                    pdf.text('RESOENANCE', w / 2, 40, { align: 'center' })
+                    pdf.setFontSize(14)
+                    pdf.setTextColor(100, 100, 100)
+                    pdf.text('OFFICIAL JUDGE CREDENTIALS', w / 2, 50, { align: 'center' })
+
+                    // Divider
+                    pdf.setLineWidth(0.5)
+                    pdf.setDrawColor(200, 200, 200)
+                    pdf.line(40, 58, w - 40, 58)
+
+                    // Judge Info
+                    pdf.setFont('courier', 'normal')
+                    pdf.setFontSize(12)
+                    pdf.setTextColor(0, 0, 0)
+                    pdf.text(`EVENT   : ${qrModal.eventName.toUpperCase()}`, 40, 72)
+                    pdf.text(`STATUS  : ACTIVE`, 40, 79)
+                    pdf.text(`ROLE    : ADJUDICATOR`, 40, 86)
+
+                    // Telemetry (Aligned to the right margin safely)
+                    pdf.setFontSize(10)
+                    pdf.setTextColor(100, 100, 100)
+                    pdf.text('SYS.AUTH: REQUIRED', w - 40, 79, { align: 'right' })
+                    pdf.text(`DATE: ${new Date().toLocaleDateString()}`, w - 40, 86, { align: 'right' })
+
+                    // QR Box
+                    const qrSize = 90
+                    const qrX = (w - qrSize) / 2
+                    const qrY = 115
+
+                    pdf.addImage(dataUrl, 'PNG', qrX, qrY, qrSize, qrSize)
+
+                    // URL fallback
+                    pdf.setFontSize(7)
+                    pdf.setTextColor(150, 150, 150)
+                    pdf.text(qrModal.url, w / 2, qrY + qrSize + 15, { align: 'center' })
+
+                    // Instructions
+                    pdf.setFontSize(14)
+                    pdf.setFont('courier', 'bold')
+                    pdf.setTextColor(0, 0, 0)
+                    pdf.text('OPERATIONAL PROTOCOL:', 40, 240)
+
+                    pdf.setFontSize(11)
+                    pdf.setFont('courier', 'normal')
+                    pdf.setTextColor(50, 50, 50)
+                    pdf.text('1. Scan this QR code using a mobile device or tablet camera.', 40, 250)
+                    pdf.text('2. You will be securely routed to the scoring dashboard.', 40, 257)
+                    pdf.text('3. Do not share this pass. It contains a secure access token.', 40, 264)
+                    pdf.text('4. This token will automatically expire upon event completion.', 40, 271)
+
+                    pdf.save(`Resoenance_Access_${qrModal.judgeId.substring(0, 8)}.pdf`)
+                  }
+                }}
+                className="flex-1 bg-gold text-black uppercase tracking-widest text-[10px] py-3 font-bold hover:bg-gold/80 transition-colors"
+              >
+                Download PDF
+              </button>
+              <button
+                onClick={() => setQrModal(null)}
+                className="flex-1 border border-line text-muted uppercase tracking-widest text-[10px] py-3 hover:text-white transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

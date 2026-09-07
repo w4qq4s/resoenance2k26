@@ -2,38 +2,39 @@
 
 ---
 
-## 1. Business Battle
-*Presented by the Entrepreneurs' Club*
+## 1. SOEark TANK
+*Don't just present an idea. Present a solution to a real problem.*
 
-**Description:** An interactive business simulation where teams are assigned fictional companies and management roles. Teams face progressively challenging business situations, make decisions under limited resources, respond to changing circumstances, and defend their strategies before judges.
+**Description:** Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.
 
-**Eligibility:** School, PUC, Diploma students
+**Eligibility:** Open to all registered students
 
-**Team Size:** 2–4 participants
-
-**Roles:** Teams assign roles such as CEO, Finance, Operations, and Marketing among members.
-
-**Format:** Multiple rounds of increasing difficulty, followed by a final round. Teams are progressively eliminated based on scores.
+**Team Size:** 1–4 participants
 
 **Rules & Regulations:**
-- Each team is assigned a fictional company by the organizers.
-- Teams must analyse each situation, make a decision within the given time, and justify their strategy.
-- Decisions may create consequences affecting the team's company in later rounds.
-- Use of mobile phones, internet, AI tools, or external assistance is prohibited during active rounds.
-- Any malpractice or misconduct may result in immediate disqualification.
-- The judges' decision is final and binding.
+- Open to all registered students competing individually or in teams of up to 4 members.
+- Participants must maintain professional conduct, respect others, and take responsibility for managing time, backups, and required materials.
+- Teams must select one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and independently identify a real-world problem.
+- All work must be developed within the allotted ideation period.
+- Internet, open-source resources, and AI tools are permitted for brainstorming, research, design, and content refinement.
+- All ideas must be original or meaningfully developed by the team; plagiarism or falsely claiming someone else's work will result in immediate disqualification.
+- Participants retain full ownership of their intellectual property.
+- Core deliverables must clearly address: The Problem & User, The Solution & Innovation, and Feasibility & Impact.
+- Presentation format: 5 minutes to present followed by 3 minutes for Q&A.
+- Presentations can include slides, wireframes, mockups, or prototypes (fully functional prototypes are welcome but not mandatory).
+- Judges' decision is final; ties are broken by the highest Innovation & Originality score.
 
 **Evaluation Rubric:**
 
-| Criteria | Weight | Assessment |
-|---|---|---|
-| Understanding the Situation | 15% | Identifies key problem, constraints, and priorities |
-| Decision Quality & Strategy | 20% | Logic, effectiveness, and strategic strength of the decision |
-| Creativity | 15% | Originality and innovative thinking |
-| Practicality & Feasibility | 15% | Realistic and implementable solution |
-| Resource Management | 10% | Effective use of money, time, and available resources |
-| Adaptability | 15% | Ability to respond to new information and consequences |
-| Presentation & Defence | 10% | Clarity, confidence, and ability to defend decisions |
+| Criteria | Weight |
+|---|---|
+| Problem Identification | 15% |
+| Innovation & Originality | 20% |
+| Solution Quality | 20% |
+| Feasibility | 15% |
+| Social/Business Impact | 15% |
+| Scalability & Future Potential | 5% |
+| Presentation & Q&A | 10% |
 
 **Contact Persons:**
 - Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com

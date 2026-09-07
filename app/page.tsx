@@ -22,16 +22,23 @@ type ScheduleItem = { time: string; title: string; type: string }
 
 const events: EventItem[] = [
   {
-    code: 'EVT-01', name: 'Business Battle', category: 'ENTREPRENEURSHIP', time: '15:00 — 18:00',
-    subtitle: 'Presented by the Entrepreneurs\u2019 Club',
-    description: 'An interactive business simulation. Lead a fictional company through escalating challenges — make decisions under pressure, manage limited resources, and defend your strategy before judges.',
-    teamSize: '2 — 4', eligibility: 'School, PUC, Diploma',
+    code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA',
+    subtitle: "Don't just present an idea. Present a solution to a real problem.",
+    description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.',
+    teamSize: '1 — 4', eligibility: 'Open to all registered students',
     rules: [
-      'Each team is assigned a fictional company by the organizers.',
-      'Decisions must be made within the given time and justified to judges.',
-      'Decisions may create consequences affecting later rounds.',
-      'No phones, internet, AI tools, or external assistance during rounds.',
-      'Judges\u2019 decision is final and binding.',
+      'Open to all registered students competing individually or in teams of up to 4 members.',
+      'Participants must maintain professional conduct, respect others, and take responsibility for managing time, backups, and required materials.',
+      'Teams must select one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and independently identify a real-world problem.',
+      'All work must be developed within the allotted ideation period.',
+      'Internet, open-source resources, and AI tools are permitted for brainstorming, research, design, and content refinement.',
+      'All ideas must be original or meaningfully developed by the team; plagiarism or falsely claiming someone else\'s work will result in immediate disqualification.',
+      'Participants retain full ownership of their intellectual property.',
+      'Core deliverables must clearly address: The Problem & User, The Solution & Innovation, and Feasibility & Impact.',
+      'Presentation format: 5 minutes to present followed by 3 minutes for Q&A.',
+      'Presentations can include slides, wireframes, mockups, or prototypes (fully functional prototypes are welcome but not mandatory).',
+      'Evaluation criteria: Problem Identification (15%), Innovation & Originality (20%), Solution Quality (20%), Feasibility (15%), Social/Business Impact (15%), Scalability & Future Potential (5%), and Presentation & Q&A (10%).',
+      'Judges\' decision is final; ties are broken by the highest Innovation & Originality score.'
     ],
     contact: 'Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com / Chinmaya Krishna U — +91 97781 82976 — chinkris30@gmail.com',
   },
@@ -58,12 +65,12 @@ const events: EventItem[] = [
     rules: [
       'One bridge model per team, constructed within competition time.',
       'Materials: wood, paper, cardboard, foam, rubber, string — no metals.',
-      'Popsicle sticks and wooden sticks provided. Bring additional materials if needed.',
+      'All the required materials must be bought by the team.',
       'Innovation encouraged: earthquake-resistant, lightweight, solar-powered, sustainable.',
       'Must comply with organizer-specified dimensions.',
       'Unlisted materials require organizer approval.',
     ],
-    contact: 'Mohammed Safaf — 6363870898 — safafibm@gmail.com',
+    contact: 'Mohammed Safaf — 6363870898 — safafibm@gmail.com / Grace  Dsouza — 7349152380',
   },
   {
     code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: '10:00 — 17:00',
@@ -115,7 +122,7 @@ const schedule: ScheduleItem[] = [
   { time: '10:00', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
   { time: '11:00', title: 'Gaming Tournament & KartKraft open', type: 'GAMING / FABRICATION' },
   { time: '13:00', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
-  { time: '15:00', title: 'Business Battle / Entrepreneurs\u2019 Club', type: 'ENTREPRENEURSHIP' },
+  { time: 'TBA', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
   { time: '17:00', title: 'Event Horizon closes', type: 'SCIENCE' },
   { time: '18:00', title: 'Transmission / after-dark', type: 'CLOSING' },
 ]
@@ -130,12 +137,12 @@ export default function Page() {
   const [activeSection, setActiveSection] = useState('MISSION')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
-  
+
   const mainRef = useRef<HTMLElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
   const velocityRef = useRef<HTMLElement>(null)
   const backToTopRef = useRef<HTMLButtonElement>(null)
-  
+
   const starfield = useMemo(() => {
     let s = 42
     const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
@@ -169,10 +176,10 @@ export default function Page() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => setBooting(false), 2100)
-    
+
     const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: 0.12 })
     document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
-    
+
     let scrollRafId: number
     const onScroll = () => {
       if (scrollRafId) cancelAnimationFrame(scrollRafId)
@@ -180,7 +187,7 @@ export default function Page() {
         const max = document.documentElement.scrollHeight - window.innerHeight
         const scrollProgress = max ? window.scrollY / max : 0
         const currentVelocity = Math.min(99, Math.round(window.scrollY / 72))
-        
+
         if (mainRef.current) {
           mainRef.current.style.setProperty('--scroll', scrollProgress.toString())
           mainRef.current.style.setProperty('--drift', `${scrollProgress * 100}vw`)
@@ -198,7 +205,7 @@ export default function Page() {
       })
     }
     onScroll()
-    
+
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -206,7 +213,7 @@ export default function Page() {
         }
       })
     }, { rootMargin: '-150px 0px -60% 0px' })
-    
+
     navItems.forEach(item => {
       const el = document.getElementById(item.toLowerCase())
       if (el) sectionObserver.observe(el)
@@ -258,23 +265,23 @@ export default function Page() {
 
       <header className="topbar">
         <a href="#" className="flex items-center justify-center">
-            <Image 
-              src="/bgremoved_dark.png" 
-              alt="School of Engineering Logo" 
-              width={320} 
-              height={96} 
-              className="h-14 md:h-20 w-auto object-contain dark-logo"
-              priority
-            />
-            <Image 
-              src="/bgremoved_light.png" 
-              alt="School of Engineering Logo" 
-              width={320} 
-              height={96} 
-              className="h-14 md:h-20 w-auto object-contain light-logo"
-              priority
-            />
-          </a>
+          <Image
+            src="/bgremoved_dark.png"
+            alt="School of Engineering Logo"
+            width={320}
+            height={96}
+            className="h-14 md:h-20 w-auto object-contain dark-logo"
+            priority
+          />
+          <Image
+            src="/bgremoved_light.png"
+            alt="School of Engineering Logo"
+            width={320}
+            height={96}
+            className="h-14 md:h-20 w-auto object-contain light-logo"
+            priority
+          />
+        </a>
         <nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav>
         <button className={`mobile-menu-toggle ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen}><span /></button>
         <Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic>
@@ -288,7 +295,7 @@ export default function Page() {
       </div>
 
       <div className="ambient-particles" aria-hidden="true">{Array.from({ length: 6 }).map((_, i) => <i key={i} className={`particle particle-${i}`} />)}</div>
-      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" aria-hidden="true">{(isMobile ? starfield.slice(0, 20) : starfield).map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{(isMobile ? shootingStars.slice(0, 1) : shootingStars).map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)'}}><span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em'}}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em'}}>✦</span></p><h1 className="hero-title" onMouseEnter={onTitleEnter} onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
+      <section id="mission" className="hero scene"><div className="scanlines" aria-hidden="true" /><div className="starfield" aria-hidden="true">{(isMobile ? starfield.slice(0, 20) : starfield).map((st, i) => <i key={i} className={`star${st.b ? ' star-bright' : ''}`} style={{ left: `${st.x}%`, top: `${st.y}%`, '--size': `${st.s}px`, '--delay': `${st.d}s`, '--dur': `${st.t}s` } as React.CSSProperties} />)}{(isMobile ? shootingStars.slice(0, 1) : shootingStars).map((st, i) => <div key={`ss-${i}`} className="shooting-star" style={{ top: `${st.top}%`, left: `${st.left}%`, '--delay': `${st.delay}s`, '--dur': `${st.dur}s`, '--angle': `${st.angle}deg` } as React.CSSProperties} />)}</div><div className="hero-grid" /><div className="telemetry hero-telemetry"><span>LAT 12°58′N</span><span>LONG 77°35′E</span><span>SYS.STATUS <b>ONLINE</b></span></div><div className="hero-copy"><p className="eyebrow hero-eyebrow !text-[1rem] md:!text-[1.15rem] !tracking-[0.25em] mb-4 text-gold font-bold drop-shadow-lg" style={{ textShadow: '0 0 12px rgba(196,166,122,0.45)', background: 'color-mix(in srgb, var(--gold) 8%, transparent)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '0.3rem 1rem', borderRadius: '6px', border: '1px solid color-mix(in srgb, var(--gold) 20%, transparent)' }}><span style={{ filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginRight: '0.6rem', fontSize: '0.7em' }}>✦</span>SCHOOL OF ENGINEERING PRESENTS<span style={{ filter: 'drop-shadow(0 0 6px rgba(230,164,94,0.9))', marginLeft: '0.6rem', fontSize: '0.7em' }}>✦</span></p><h1 className="hero-title" onMouseEnter={onTitleEnter} onMouseMove={onTitleMove}><em data-text={heroTitle}>RE<span className="text-foreground">SOE</span>NANCE</em></h1></div><div className="scroll-cue"><span className="scroll-line" /> SCROLL TO ENTER</div><div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /></section>
 
       <section className="departure scene" data-reveal><div className="section-label">SCENE 01 / DEPARTURE</div><div className="departure-copy"><p className="eyebrow">THE SIGNAL IS ACTIVE</p><h2>Leave the<br /><span>familiar</span> behind.</h2><p>Somewhere between the known and the impossible, a new frequency is waiting. Follow it.</p></div><div className="telemetry telemetry-card"><span>MISSION ID <b>024-A</b></span><span>SIGNAL <b className="signal">ACTIVE</b></span><span>VELOCITY <b ref={velocityRef}>0.42 KM/S</b></span><span>DISTANCE <b>384291 KM</b></span></div></section>
 

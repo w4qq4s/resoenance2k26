@@ -6,7 +6,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { submitRegistration } from './actions'
 import Image from 'next/image'
-import { UploadButton } from '@/utils/uploadthing'
 
 const participantSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -20,9 +19,7 @@ const participantSchema = z.object({
 const registrationSchema = z.object({
   eventId: z.string().min(1, "Event is required"),
   teamName: z.string().min(2, "Team name is required"),
-  participants: z.array(participantSchema).min(1, "At least 1 participant required").max(5, "Maximum 5 participants allowed"),
-  transactionId: z.string().min(1, "Transaction ID is required"),
-  paymentScreenshot: z.string().min(1, "Payment screenshot is required")
+  participants: z.array(participantSchema).min(1, "At least 1 participant required").max(5, "Maximum 5 participants allowed")
 })
 
 type FormValues = z.infer<typeof registrationSchema>
@@ -39,9 +36,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
     defaultValues: {
       eventId: events[0]?.id || "",
       teamName: "",
-      participants: [emptyParticipant()],
-      transactionId: "",
-      paymentScreenshot: ""
+      participants: [emptyParticipant()]
     }
   })
 
@@ -75,7 +70,6 @@ export default function RegisterForm({ events }: { events: any[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedEventId])
   
-  const [fileName, setFileName] = useState<string | null>(null)
 
   const onSubmit = async (data: FormValues) => {
     setLoading(true)
@@ -201,73 +195,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
         {errors.participants && <p className="text-red-400 text-xs mt-4">{errors.participants.message}</p>}
       </div>
 
-      {/* Payment Section */}
-      <div className="pt-10 mt-10 border-t border-line relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface px-4 text-muted text-[10px] tracking-widest uppercase">
-          Payment Details
-        </div>
-        
-        <div className="flex flex-col md:flex-row gap-8 items-start mb-8">
-          <div className="w-full md:w-1/3 bg-background/50 border border-line p-4 flex flex-col items-center justify-center space-y-4">
-            <h4 className="text-gold text-[10px] tracking-widest uppercase">Scan to Pay</h4>
-            <div className="bg-white p-2 rounded-sm w-full max-w-[200px] aspect-square relative">
-              <Image src="/payment_qr.svg" alt="Payment QR Code" fill className="object-contain p-2" />
-            </div>
-            <p className="text-[10px] text-muted text-center tracking-widest">Registration Fee applies. Scan the QR code to complete the transaction.</p>
-          </div>
-          
-          <div className="w-full md:w-2/3 space-y-6">
-            <div className="space-y-3">
-              <label className="text-gold text-[10px] tracking-widest uppercase flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-gold inline-block" /> Transaction ID
-              </label>
-              <input 
-                {...register("transactionId")} 
-                className="w-full bg-background/50 border border-line p-4 text-foreground focus:border-gold focus:bg-background outline-none transition-all placeholder:text-muted/50"
-                placeholder="e.g. T23948293849"
-              />
-              {errors.transactionId && <p className="text-red-400 text-[10px] uppercase tracking-widest">{errors.transactionId.message}</p>}
-            </div>
-            
-            <div className="space-y-3">
-              <label className="text-gold text-[10px] tracking-widest uppercase flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-gold inline-block" /> Payment Screenshot
-              </label>
-              <div className="w-full bg-background/50 border border-line p-4 focus-within:border-gold transition-colors flex items-center justify-start">
-                <UploadButton
-                  endpoint="imageUploader"
-                  onBeforeUploadBegin={(files) => {
-                    const tName = getValues("teamName")
-                    const formattedTeamName = tName ? tName.trim().replace(/\s+/g, '-') : 'Unknown-Team'
-                    return files.map((f) => {
-                      const ext = f.name.match(/\.[0-9a-z]+$/i)?.[0] || ""
-                      return new File([f], `${formattedTeamName}${ext}`, { type: f.type })
-                    })
-                  }}
-                  onClientUploadComplete={(res) => {
-                    if (res && res.length > 0) {
-                      setFileName(res[0].name)
-                      setValue('paymentScreenshot', res[0].url)
-                    }
-                  }}
-                  onUploadError={(error: Error) => {
-                    alert(`ERROR! ${error.message}`);
-                  }}
-                  appearance={{
-                    button: "bg-line/20 px-4 py-2 border border-line text-[10px] tracking-widest uppercase text-muted hover:text-foreground transition-colors",
-                    allowedContent: "hidden"
-                  }}
-                />
-                <div className="ml-4 text-sm text-foreground truncate flex-1">
-                  {fileName ? fileName : <span className="text-muted/50">No file selected</span>}
-                </div>
-              </div>
-              {errors.paymentScreenshot && <p className="text-red-400 text-[10px] uppercase tracking-widest">{errors.paymentScreenshot.message}</p>}
-              {fileName && <p className="text-gold/70 text-[10px] uppercase tracking-widest mt-2">Screenshot loaded successfully.</p>}
-            </div>
-          </div>
-        </div>
-      </div>
+
 
       <button 
         type="submit" 

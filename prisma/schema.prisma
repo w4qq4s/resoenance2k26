@@ -32,8 +32,6 @@ model Team {
   createdAt         DateTime      @default(now())
   participants      Participant[]
   scores            Score[]
-  transactionId     String        @default("")
-  paymentScreenshot String        @default("")
 
   @@unique([eventId, teamName]) // Prevent duplicate team names within the same event
   @@index([eventId])

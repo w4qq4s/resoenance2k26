@@ -7,7 +7,7 @@ async function main() {
   console.log('Seeding events...')
 
   const events = [
-    { code: 'EVT-01', name: 'Business Battle', category: 'ENTREPRENEURSHIP', time: '15:00 — 18:00', description: 'An interactive business simulation. Lead a fictional company through escalating challenges — make decisions under pressure, manage limited resources, and defend your strategy before judges.', teamSizeMin: 2, teamSizeMax: 5 },
+    { code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA', description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.', teamSizeMin: 1, teamSizeMax: 4 },
     { code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: '11:00 — 15:00', description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.', teamSizeMin: 4, teamSizeMax: 5 },
     { code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '13:00 — 17:00', description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.', teamSizeMin: 1, teamSizeMax: 5 },
     { code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: '10:00 — 17:00', description: 'Present a scientific or engineering project — a working model that demonstrates real knowledge, innovation, and practical application.', teamSizeMin: 2, teamSizeMax: 5 },

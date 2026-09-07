@@ -134,8 +134,10 @@ export default function RegisterForm({ events }: { events: any[] }) {
       </div>
 
       <div className="pt-10 mt-10 border-t border-line relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface px-4 text-muted text-[10px] tracking-widest uppercase">
-          Mission Personnel
+        <div className="absolute top-0 left-0 w-full h-full flex justify-center items-start" style={{ marginTop: '-0.45rem' }}>
+          <div className="bg-surface px-4 text-muted text-[10px] tracking-widest uppercase">
+            Mission Personnel
+          </div>
         </div>
         
         <div className="flex justify-between items-end mb-8">

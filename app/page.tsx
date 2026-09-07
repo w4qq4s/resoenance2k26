@@ -43,7 +43,7 @@ const events: EventItem[] = [
     contact: 'Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com / Chinmaya Krishna U — +91 97781 82976 — chinkris30@gmail.com',
   },
   {
-    code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: '11:00 — 15:00',
+    code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: 'TBA',
     subtitle: 'CODM & BGMI',
     description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.',
     teamSize: '4 — 5', eligibility: 'Open to all',
@@ -58,7 +58,7 @@ const events: EventItem[] = [
     contact: 'Henson Pinto — 8971704535',
   },
   {
-    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '13:00 — 17:00',
+    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA',
     subtitle: 'Strength Has a Limit — Find Yours',
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
     teamSize: '1 — 4', eligibility: 'Open to all',
@@ -73,7 +73,7 @@ const events: EventItem[] = [
     contact: 'Mohammed Safaf — 6363870898 — safafibm@gmail.com / Grace  Dsouza — 7349152380',
   },
   {
-    code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: '10:00 — 17:00',
+    code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: 'TBA',
     subtitle: 'Interstellar: Beyond the Known',
     description: 'Present a scientific or engineering project — a working model that demonstrates real knowledge, innovation, and practical application.',
     teamSize: '2 — 4', eligibility: 'PUC & Diploma',
@@ -88,7 +88,7 @@ const events: EventItem[] = [
     contact: 'Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com',
   },
   {
-    code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: '11:00 — 16:00',
+    code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: 'TBA',
     subtitle: 'Craft Your Kart, Conquer the Track',
     description: 'Build a remote-controlled kart from scratch and race it through an obstacle course. No pre-built chassis — fabricate everything yourself.',
     teamSize: '1 — 4', eligibility: 'Open to all',
@@ -102,7 +102,7 @@ const events: EventItem[] = [
     contact: 'Henson Pinto — 8971704535 / Kenneth D\u2019souza — 6360048503',
   },
   {
-    code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: '10:00 — 13:00',
+    code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: 'TBA',
     subtitle: 'Presented by MindQuest',
     description: 'An engineering-themed quiz covering technology, innovation, and everything in between. Two minds per team. No devices, no notes — just what you know.',
     teamSize: '2', eligibility: 'PU & Diploma',
@@ -118,13 +118,13 @@ const events: EventItem[] = [
 ]
 
 const schedule: ScheduleItem[] = [
-  { time: '09:00', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
-  { time: '10:00', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
-  { time: '11:00', title: 'Gaming Tournament & KartKraft open', type: 'GAMING / FABRICATION' },
-  { time: '13:00', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
+  { time: 'TBA', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
+  { time: 'TBA', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
+  { time: 'TBA', title: 'Gaming Tournament & KartKraft open', type: 'GAMING / FABRICATION' },
+  { time: 'TBA', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
   { time: 'TBA', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
-  { time: '17:00', title: 'Event Horizon closes', type: 'SCIENCE' },
-  { time: '18:00', title: 'Transmission / after-dark', type: 'CLOSING' },
+  { time: 'TBA', title: 'Event Horizon closes', type: 'SCIENCE' },
+  { time: 'TBA', title: 'Transmission / after-dark', type: 'CLOSING' },
 ]
 
 
@@ -303,11 +303,11 @@ export default function Page() {
 
       {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3>{modalEvent.subtitle && <p className="eyebrow" style={{ marginBottom: '1rem' }}>{modalEvent.subtitle}</p>}<p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>{modalEvent.teamSize}</p></div><div><span className="eyebrow">ELIGIBILITY</span><p>{modalEvent.eligibility}</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">RULES & REGULATIONS</span><ul>{modalEvent.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>{modalEvent.contact && <div className="event-window-section"><span className="eyebrow">CONTACT</span><p>{modalEvent.contact}</p></div>}<div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
 
-      <section id="schedule" className="schedule scene" data-reveal><div className="section-label">SCENE 03 / MISSION DATA</div><div className="schedule-layout"><div><p className="eyebrow">TRANSMISSION RECEIVED</p><h2>Every moment<br /><em>matters.</em></h2><p className="section-intro">Your flight plan through Resoenance. Keep your eyes on the timeline.</p></div><div className="timeline" aria-label="Event schedule">{schedule.map((item) => <div className="timeline-row" key={item.time}><time>{item.time}</time><div><small>{item.type}</small><p>{item.title}</p></div><span className="timeline-dot" /></div>)}</div></div></section>
+      <section id="schedule" className="schedule scene" data-reveal><div className="section-label">SCENE 03 / MISSION DATA</div><div className="schedule-layout"><div><p className="eyebrow">TRANSMISSION RECEIVED</p><h2>Every moment<br /><em>matters.</em></h2><p className="section-intro">Your flight plan through Resoenance. Keep your eyes on the timeline.</p></div><div className="timeline" aria-label="Event schedule">{schedule.map((item) => <div className="timeline-row" key={item.title}><time>{item.time}</time><div><small>{item.type}</small><p>{item.title}</p></div><span className="timeline-dot" /></div>)}</div></div></section>
 
 
 
-      <section id="venue" className="venue scene" data-reveal><div className="venue-panel"><div className="section-label">SCENE 04 / COORDINATES</div><p className="eyebrow">YOUR DESTINATION</p><h2>School of<br /><em>Engineering</em></h2><p>Mangaluru, Karnataka<br />12°58′N 77°35′E</p><div className="venue-data"><span>GATES <b>09:00 IST</b></span><span>GRAVITY <b>1.0 G</b></span><span>STATUS <b className="signal">OPEN</b></span></div></div><div className="map-grid"><div className="map-crosshair">+</div><span className="map-label">NEW BLOCK / ENGINEERING BLOCK</span></div></section>
+      <section id="venue" className="venue scene" data-reveal><div className="venue-panel"><div className="section-label">SCENE 04 / COORDINATES</div><p className="eyebrow">YOUR DESTINATION</p><h2>School of<br /><em>Engineering</em></h2><p>Mangaluru, Karnataka<br />12°58′N 77°35′E</p><div className="venue-data"><span>DATE <b>15 SEP 2026</b></span><span>GRAVITY <b>1.0 G</b></span><span>STATUS <b className="signal">OPEN</b></span></div></div><div className="map-grid"><div className="map-crosshair">+</div><span className="map-label">NEW BLOCK / ENGINEERING BLOCK</span></div></section>
 
       <section id="sponsors" className="sponsors scene" data-reveal><p className="eyebrow">POWERED BY THE CURIOUS</p><h2>In good<br /><em>company.</em></h2><div className="sponsor-list"><span>ORBITAL / 01</span><span>MONOLITH / 02</span><span>VECTOR / 03</span><span>STELLAR / 04</span></div></section>
 

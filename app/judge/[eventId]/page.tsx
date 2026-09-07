@@ -76,7 +76,7 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
 
       <main className="flex-1 p-6 relative">
         <div className="noise-overlay" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto pt-8 flex gap-8">
+        <div className="relative z-10 max-w-7xl mx-auto pt-8 flex flex-col lg:flex-row gap-8">
           
           {/* Left: Scoring forms */}
           <div className="flex-1 min-w-0">
@@ -138,6 +138,34 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
               )}
             </div>
           </div>
+
+          {/* Mobile Leaderboard */}
+          {event.teams.length > 0 && (
+            <div className="lg:hidden border border-line bg-surface overflow-hidden shadow-xl">
+              <div className="bg-line/20 p-4 border-b border-line flex items-center gap-2">
+                <div className="w-2 h-2 bg-gold animate-pulse rounded-full" />
+                <h2 className="text-[10px] text-gold tracking-widest uppercase font-bold">Live Standings</h2>
+                <span className="text-[10px] text-muted tracking-widest uppercase ml-auto">{totalJudges} Judges</span>
+              </div>
+              <div className="divide-y divide-line/30">
+                {leaderboard.map((entry, index) => {
+                  const isTop = index === 0 && entry.cumulativeScore > 0
+                  return (
+                    <div key={entry.teamId} className={`flex items-center justify-between px-4 py-3 text-xs ${isTop ? 'bg-gold/5' : ''}`}>
+                      <div className="flex items-center gap-3">
+                        <span className={`font-bold ${isTop ? 'text-gold' : 'text-muted'}`}>#{String(index + 1).padStart(2, '0')}</span>
+                        <div>
+                          <div className={`${isTop ? 'text-gold' : 'text-foreground'}`}>{entry.teamName}</div>
+                          <div className="text-[9px] text-muted">{entry.teamCode}</div>
+                        </div>
+                      </div>
+                      <span className={`font-bold tabular-nums ${isTop ? 'text-gold' : 'text-foreground/80'}`}>{entry.cumulativeScore.toFixed(1)}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Right: Leaderboard */}
           {event.teams.length > 0 && (

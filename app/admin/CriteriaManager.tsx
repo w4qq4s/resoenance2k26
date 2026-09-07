@@ -85,7 +85,7 @@ export default function CriteriaManager({ events }: { events: EventWithCriteria[
           )}
 
           {/* Add new criterion */}
-          <div className="flex gap-3 items-end pt-4 border-t border-line/50">
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-end pt-4 border-t border-line/50">
             <div className="flex-1 space-y-1">
               <label className="text-[10px] text-muted tracking-widest uppercase">Criterion Label</label>
               <input

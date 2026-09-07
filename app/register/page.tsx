@@ -16,7 +16,7 @@ export default async function RegisterPage() {
       </div>
       <div className="hero-grid" aria-hidden="true" />
       
-      <div className="max-w-3xl w-full mx-auto relative z-10 px-6 pt-32">
+      <div className="max-w-3xl w-full mx-auto relative z-10 px-6 pt-20 md:pt-32">
         <div className="mb-12 border-l-2 border-gold pl-6">
           <h1 className="text-3xl md:text-4xl font-mono text-foreground mb-2 uppercase tracking-widest">
             Team <span className="text-gold">Registration</span>
@@ -24,7 +24,7 @@ export default async function RegisterPage() {
           <p className="text-muted font-mono text-sm tracking-wide">Enter the Event Horizon. Secure your place.</p>
         </div>
         
-        <div className="bg-surface/80 backdrop-blur-md border border-line p-8 md:p-10 shadow-2xl relative">
+        <div className="bg-surface/80 backdrop-blur-md border border-line p-5 md:p-10 shadow-2xl relative">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/50 to-transparent opacity-50" />
           <RegisterForm events={events} />
         </div>

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { createUserAccount, assignJudgeToEvent, revokeJudgeAssignment, deleteJudge } from './actions'
 import { QRCodeCanvas } from 'qrcode.react'
-import jsPDF from 'jspdf'
+
 
 export default function JudgeManager({ judges, events }: { judges: any[], events: any[] }) {
   const [loading, setLoading] = useState<string | boolean>(false)
@@ -230,10 +230,11 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
             </p>
             <div className="flex gap-4 w-full">
               <button
-                onClick={() => {
+                onClick={async () => {
                   const canvas = document.getElementById('qr-canvas') as HTMLCanvasElement
                   if (canvas) {
                     const dataUrl = canvas.toDataURL('image/png')
+                    const { default: jsPDF } = await import('jspdf')
                     const pdf = new jsPDF()
                     const w = 210, h = 297 // A4 dimensions
 

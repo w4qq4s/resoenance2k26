@@ -204,7 +204,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   {/* Add Participant Block */}
                   {addingToTeam === team.id ? (
                     <form onSubmit={(e) => handleAddParticipant(e, team.id)} className="mt-4 pt-4 border-t border-line border-dashed space-y-3">
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                         <input required placeholder="Name" value={newPart.name} onChange={e=>setNewPart({...newPart, name: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Email" type="email" value={newPart.email} onChange={e=>setNewPart({...newPart, email: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Phone" value={newPart.phone} onChange={e=>setNewPart({...newPart, phone: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />

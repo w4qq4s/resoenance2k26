@@ -8,7 +8,7 @@ async function main() {
 
   const events = [
     { code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA', description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.', teamSizeMin: 1, teamSizeMax: 4 },
-    { code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: 'TBA', description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.', teamSizeMin: 4, teamSizeMax: 5 },
+    { code: 'EVT-02', name: 'ONSLAUGHT', category: 'GAMING', time: 'TBA', description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.', teamSizeMin: 4, teamSizeMax: 5 },
     { code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA', description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.', teamSizeMin: 1, teamSizeMax: 5 },
     { code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: 'TBA', description: 'Present a scientific or engineering project — a working model that demonstrates real knowledge, innovation, and practical application.', teamSizeMin: 2, teamSizeMax: 5 },
     { code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: 'TBA', description: 'Build a remote-controlled kart from scratch and race it through an obstacle course. No pre-built chassis — fabricate everything yourself.', teamSizeMin: 1, teamSizeMax: 5 },

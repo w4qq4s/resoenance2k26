@@ -40,22 +40,22 @@ const events: EventItem[] = [
       'Evaluation criteria: Problem Identification (15%), Innovation & Originality (20%), Solution Quality (20%), Feasibility (15%), Social/Business Impact (15%), Scalability & Future Potential (5%), and Presentation & Q&A (10%).',
       'Judges\' decision is final; ties are broken by the highest Innovation & Originality score.'
     ],
-    contact: 'Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com / Chinmaya Krishna U — +91 97781 82976 — chinkris30@gmail.com',
+    contact: 'Shawn Peter Britto — 7483872220 / Chris toyd Fernandes — +91 87675 57525',
   },
   {
-    code: 'EVT-02', name: 'Gaming Tournament', category: 'GAMING', time: 'TBA',
+    code: 'EVT-02', name: 'ONSLAUGHT', category: 'GAMING', time: 'TBA',
     subtitle: 'CODM & BGMI',
     description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.',
     teamSize: '4 — 5', eligibility: 'Open to all',
     rules: [
       'CODM: 5 players per team. Modes — TDM, Hardpoint, Search & Destroy.',
-      'BGMI: 4 players per team. Mode — Team Deathmatch.',
+      'BGMI: 4 players per team. Mode — Battle Royale.',
       'No substitution once the competition begins.',
       'Only official, unmodified game clients allowed.',
       'Mod APKs, cheats, or unauthorized software → direct disqualification.',
       'Tournament Officials\u2019 decision on rule violations is final.',
     ],
-    contact: 'Henson Pinto — 8971704535',
+    contact: 'Mohammed misba musthafa — 6366732699 / Swayam — 7356925737',
   },
   {
     code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA',
@@ -70,7 +70,7 @@ const events: EventItem[] = [
       'Must comply with organizer-specified dimensions.',
       'Unlisted materials require organizer approval.',
     ],
-    contact: 'Mohammed Safaf — 6363870898 — safafibm@gmail.com / Grace  Dsouza — 7349152380',
+    contact: 'Grace Dsouza — 7349152380 / Mohammed safaf — 6363870898',
   },
   {
     code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: 'TBA',
@@ -99,7 +99,7 @@ const events: EventItem[] = [
       'Battery powered only, up to 12V.',
       'Clear all obstacles without incurring penalties.',
     ],
-    contact: 'Henson Pinto — 8971704535 / Kenneth D\u2019souza — 6360048503',
+    contact: 'Kenneth D\'Souza — 6360048503 / Henson pinto — 8971704535',
   },
   {
     code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: 'TBA',
@@ -114,13 +114,14 @@ const events: EventItem[] = [
       'Quizmaster\u2019s decision is final and binding.',
       'Carry a valid college/ID card. Report 15–30 min before the event.',
     ],
+    contact: 'Ashwel Fernandes — 8147094413 / Fida — 8138041984',
   },
 ]
 
 const schedule: ScheduleItem[] = [
   { time: 'TBA', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
   { time: 'TBA', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
-  { time: 'TBA', title: 'Gaming Tournament & KartKraft open', type: 'GAMING / FABRICATION' },
+  { time: 'TBA', title: 'ONSLAUGHT & KartKraft open', type: 'GAMING / FABRICATION' },
   { time: 'TBA', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
   { time: 'TBA', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
   { time: 'TBA', title: 'Event Horizon closes', type: 'SCIENCE' },

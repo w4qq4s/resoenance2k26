@@ -37,12 +37,12 @@
 | Presentation & Q&A | 10% |
 
 **Contact Persons:**
-- Aahil Sheikh — +91 9633382510 — aahilwork25@gmail.com
-- Chinmaya Krishna U — +91 97781 82976 — chinkris30@gmail.com
+- Shawn Peter Britto — 7483872220
+- Chris toyd Fernandes — +91 87675 57525
 
 ---
 
-## 2. Inter-College Gaming Competition
+## 2. ONSLAUGHT (Inter-College Gaming Competition)
 
 **Description:** A competitive mobile gaming tournament featuring two titles: Call of Duty: Mobile (CODM) and BGMI.
 
@@ -54,11 +54,15 @@
 
 ### BGMI
 - **Team Size:** 4 players (no substitution once the competition begins)
-- **Game Mode:** Team Deathmatch
+- **Game Mode:** Battle Royale
 - **Requirements:** Official, unmodified version of BGMI only
 - **Prohibited:** Mod APKs, hacked/modified clients, cheats, or unauthorized software — leads to direct disqualification
 
 **General Rule:** All participants must maintain fair play and proper conduct throughout the competition. The Tournament Officials' decision on any rule violation is final.
+
+**Student Coordinators:**
+- Mohammed misba musthafa — 6366732699
+- Swayam — 7356925737
 
 ---
 
@@ -92,7 +96,9 @@
 - Organizers reserve the right to reject any material or design considered unsafe or unfair.
 - Rule violations may result in disqualification.
 
-**Contact Person:** Mohammed Safaf — safafibm@gmail.com — 6363870898
+**Student Coordinators:**
+- Grace Dsouza — 7349152380
+- Mohammed safaf — 6363870898
 
 ---
 
@@ -134,8 +140,8 @@
 **Challenge:** Clear all obstacles without incurring penalties.
 
 **Student Coordinators:**
-- Henson Pinto — 8971704535
-- Kenneth D'souza — 6360048503
+- Kenneth D'Souza — 6360048503
+- Henson pinto — 8971704535
 
 ---
 
@@ -164,3 +170,7 @@
 - Participants must maintain discipline and sportsmanship throughout.
 - The Quizmaster's decision is final and binding.
 - Failure to follow rules may result in disqualification.
+
+**Student Coordinators:**
+- Ashwel Fernandes — 8147094413
+- Fida — 8138041984

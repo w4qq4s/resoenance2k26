@@ -11,9 +11,78 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono-face' 
 const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
 
 export const metadata: Metadata = {
-  title: 'Resoenance — School of Engineering',
-  description: 'An experience beyond the ordinary. Enter the Event Horizon at School of Engineering.',
+  /* ── Core ─────────────────────────────────────────────────────── */
+  title: {
+    default: 'Resoenance 2026 — Engineering Day, St Aloysius Deemed to be University',
+    template: '%s · Resoenance 2026',
+  },
+  description:
+    'Resoenance 2026 is the annual Engineering Day of St Aloysius Deemed to be University, School of Engineering, Mangaluru. Six competitive events — ONSLAUGHT (gaming), SOEark TANK, KartKraft, Event Horizon, Load Till It Folds, and MindForge — on 15 September 2026.',
+  keywords: [
+    'Resoenance 2026',
+    'Engineering Day',
+    'St Aloysius Deemed to be University',
+    'School of Engineering Mangaluru',
+    'ONSLAUGHT gaming tournament',
+    'BGMI tournament',
+    'CODM tournament',
+    'KartKraft RC car race',
+    'SOEark TANK pitch competition',
+    'MindForge quiz',
+    'Load Till It Folds bridge building',
+    'Event Horizon science exhibition',
+    'college fest Mangaluru 2026',
+    'engineering college event Karnataka',
+  ],
+  authors: [{ name: 'Waqqas Hejazi' }],
+  creator: 'Waqqas Hejazi',
+  publisher: 'School of Engineering, St Aloysius Deemed to be University',
+
+  /* ── Canonical & robots ────────────────────────────────────────── */
+  alternates: {
+    canonical: 'https://www.soe-fest.in',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
+
+  /* ── Open Graph ────────────────────────────────────────────────── */
+  openGraph: {
+    type: 'website',
+    url: 'https://www.soe-fest.in',
+    siteName: 'Resoenance 2026',
+    title: 'Resoenance 2026 — Engineering Day · St Aloysius Deemed to be University',
+    description:
+      'Six competitive events. One day. 15 September 2026 — ONSLAUGHT, SOEark TANK, KartKraft, Event Horizon, Load Till It Folds & MindForge. Register now.',
+    locale: 'en_IN',
+    images: [
+      {
+        url: 'https://www.soe-fest.in/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Resoenance 2026 — Engineering Day at St Aloysius Deemed to be University',
+      },
+    ],
+  },
+
+  /* ── Twitter / X Card ─────────────────────────────────────────── */
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Resoenance 2026 — Engineering Day · St Aloysius',
+    description:
+      'Gaming, pitching, RC racing, quiz, bridge-building & science exhibition. Engineering Day 2026 — 15 Sep, Mangaluru.',
+    images: ['https://www.soe-fest.in/og-image.png'],
+  },
 }
+
 
 export const viewport: Viewport = {
   colorScheme: 'dark',

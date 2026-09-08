@@ -5,6 +5,16 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import bcrypt from 'bcryptjs'
+import { z } from 'zod'
+
+const participantSchema = z.object({
+  name: z.string().min(2, 'Name is required'),
+  email: z.string().email('Invalid email'),
+  phone: z.string().min(10, 'Valid phone number required'),
+  collegeId: z.string().min(2, 'College/University required'),
+  course: z.string().min(2, 'Course/Stream required'),
+  year: z.string().min(1, 'Year required'),
+})
 
 async function checkAdmin() {
   const session = await getServerSession(authOptions)
@@ -167,11 +177,11 @@ export async function deleteTeam(data: { teamId: string }) {
   const adminId = await checkAdmin()
   const team = await db.team.findUnique({ where: { id: data.teamId }})
   
+  if (!team) return { error: 'Team not found' }
+
   await db.team.delete({ where: { id: data.teamId } })
   
-  if (team) {
-    await logAdminAction(adminId, 'DELETE_TEAM', `Deleted team: ${team.teamName} (${team.teamCode})`)
-  }
+  await logAdminAction(adminId, 'DELETE_TEAM', `Deleted team: ${team.teamName} (${team.teamCode})`)
   
   revalidatePath('/admin/teams')
   return { success: true }
@@ -193,15 +203,22 @@ export async function removeParticipant(data: { participantId: string }) {
 
 export async function addParticipant(data: { teamId: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string }) {
   const adminId = await checkAdmin()
+
+  // M-5: Validate participant fields
+  const parsed = participantSchema.safeParse(data)
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message || 'Invalid participant data' }
+  }
+
   await db.participant.create({
     data: {
       teamId: data.teamId,
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      collegeId: data.collegeId,
-      course: data.course,
-      year: data.year
+      name: parsed.data.name,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      collegeId: parsed.data.collegeId,
+      course: parsed.data.course,
+      year: parsed.data.year,
     }
   })
   
@@ -217,6 +234,14 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
   const event = await db.event.findUnique({ where: { id: data.eventId } })
   if (!event) return { error: 'Event not found' }
 
+  // M-5: Validate each participant
+  for (const p of data.participants) {
+    const parsed = participantSchema.safeParse(p)
+    if (!parsed.success) {
+      return { error: `Participant data invalid: ${parsed.error.issues[0]?.message}` }
+    }
+  }
+
   const existingTeam = await db.team.findUnique({
     where: { eventId_teamName: { eventId: data.eventId, teamName: data.teamName } }
   })
@@ -226,16 +251,24 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
   const existingTeamsCount = await db.team.count({ where: { eventId: data.eventId } })
   const teamCode = `${event.code}-${String(existingTeamsCount + 1).padStart(3, '0')}`
 
-  await db.team.create({
-    data: {
-      eventId: data.eventId,
-      teamName: data.teamName,
-      teamCode,
-      participants: {
-        create: data.participants
+  try {
+    await db.team.create({
+      data: {
+        eventId: data.eventId,
+        teamName: data.teamName,
+        teamCode,
+        participants: {
+          create: data.participants
+        }
       }
+    })
+  } catch (e: any) {
+    // M-1: Race condition — teamCode collision under concurrent load
+    if (e?.code === 'P2002') {
+      return { error: 'A team was registered simultaneously. Please try again.' }
     }
-  })
+    throw e
+  }
   
   await logAdminAction(adminId, 'CREATE_TEAM', `Created team ${data.teamName} for event ${event.code}`)
   

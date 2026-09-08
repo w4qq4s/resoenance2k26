@@ -23,10 +23,10 @@ export default function AdminExportControls({ events }: { events: Event[] }) {
     
     // Calculate cumulative score and rank
     const leaderboard = eventData.teams.map((team: any) => {
-      const cumulativeScore = team.scores.reduce((sum, s) => sum + s.value, 0)
-      const judgesScored = new Set(team.scores.map(s => s.judgeId)).size
+      const cumulativeScore = team.scores.reduce((sum: number, s: any) => sum + s.value, 0)
+      const judgesScored = new Set(team.scores.map((s: any) => s.judgeId)).size
       return { ...team, cumulativeScore, judgesScored }
-    }).sort((a, b) => b.cumulativeScore - a.cumulativeScore)
+    }).sort((a: any, b: any) => b.cumulativeScore - a.cumulativeScore)
 
     const data = leaderboard.map((t, i) => [
       i + 1,

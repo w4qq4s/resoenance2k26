@@ -16,9 +16,9 @@ export function exportToCSV(filename: string, headers: string[], data: (string |
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   
-  if (navigator.msSaveBlob) {
+  if ((navigator as any).msSaveBlob) {
     // IE 10+
-    navigator.msSaveBlob(blob, `${filename}.csv`);
+    (navigator as any).msSaveBlob(blob, `${filename}.csv`);
   } else {
     const url = URL.createObjectURL(blob);
     link.href = url;

@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef } from 'react'
 
-export function Magnetic({ children }: { children: React.ReactElement }) {
+export function Magnetic({ children }: { children: React.ReactElement<any> }) {
   const ref = useRef<HTMLElement>(null)
 
   const handleMouse = (e: React.MouseEvent<HTMLElement>) => {
@@ -20,7 +20,7 @@ export function Magnetic({ children }: { children: React.ReactElement }) {
     ref.current.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)'
   }
 
-  return React.cloneElement(children, {
+  return React.cloneElement(children as React.ReactElement<any>, {
     ref,
     onMouseMove: (e: React.MouseEvent<HTMLElement>) => {
       handleMouse(e)
@@ -31,7 +31,7 @@ export function Magnetic({ children }: { children: React.ReactElement }) {
       if (children.props.onMouseLeave) children.props.onMouseLeave(e)
     },
     style: {
-      ...children.props.style,
+      ...(children.props.style || {}),
       transition: 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
     }
   })

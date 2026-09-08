@@ -28,7 +28,7 @@ export default function CriteriaManager({ events }: { events: EventWithCriteria[
 
     setLoading(eventId)
     setError('')
-    const res = await addScoreCriterion({ eventId, label, maxScore })
+    const res = await addScoreCriterion({ eventId, label, maxScore }) as { success?: boolean; error?: string }
     if (res.error) setError(res.error)
     else {
       setLabels({ ...labels, [eventId]: '' })
@@ -40,7 +40,7 @@ export default function CriteriaManager({ events }: { events: EventWithCriteria[
   const handleDelete = async (criterionId: string) => {
     setLoading(criterionId)
     setError('')
-    const res = await deleteScoreCriterion({ criterionId })
+    const res = await deleteScoreCriterion({ criterionId }) as { success?: boolean; error?: string }
     if (res.error) setError(res.error)
     setLoading(null)
   }

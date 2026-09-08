@@ -28,13 +28,13 @@ export async function GET(
     const token = jwt.sign(
       { judgeId },
       process.env.NEXTAUTH_SECRET as string,
-      { expiresIn: '7d' }
+      { expiresIn: '12h' }
     )
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://soefest.com'
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.soe-fest.in'
     const loginUrl = `${baseUrl}/judge/qr-login?token=${token}`
 
-    return NextResponse.json({ url: loginUrl, token })
+    return NextResponse.json({ url: loginUrl })
   } catch (error) {
     console.error('[QR_GENERATE_ERROR]', error)
     return new NextResponse('Internal Error', { status: 500 })

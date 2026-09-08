@@ -1,6 +1,8 @@
 import { db } from '@/lib/db'
 import RegisterForm from './form'
 
+export const revalidate = 60 // Cache this page at the Edge CDN for 60 seconds
+
 export default async function RegisterPage() {
   const events = await db.event.findMany({
     orderBy: { time: 'asc' }

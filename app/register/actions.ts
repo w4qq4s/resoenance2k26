@@ -2,6 +2,23 @@
 
 import { db } from '@/lib/db'
 import { z } from 'zod'
+import { headers } from 'next/headers'
+import { Ratelimit } from '@upstash/ratelimit'
+import { Redis } from '@upstash/redis'
+
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+
+let redis: Redis | null = null
+let registerRatelimit: Ratelimit | null = null
+
+if (redisUrl && redisToken) {
+  redis = new Redis({ url: redisUrl, token: redisToken })
+  registerRatelimit = new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1 h'),
+  })
+}
 
 const participantSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -19,13 +36,22 @@ const registrationSchema = z.object({
 })
 
 export async function submitRegistration(formData: z.infer<typeof registrationSchema>) {
+  if (registerRatelimit) {
+    const headersList = await headers()
+    const ip = headersList.get('x-forwarded-for') ?? '127.0.0.1'
+    const { success } = await registerRatelimit.limit(`register_${ip}`)
+    if (!success) {
+      return { error: 'You are being rate limited, please try sometime later.' }
+    }
+  }
+
   try {
     const validatedData = registrationSchema.parse(formData)
-    
+
     // Validate team size limits against event
     const event = await db.event.findUnique({ where: { id: validatedData.eventId } })
     if (!event) return { error: "Event not found" }
-    
+
     if (validatedData.participants.length < event.teamSizeMin || validatedData.participants.length > event.teamSizeMax) {
       return { error: `Team size must be between ${event.teamSizeMin} and ${event.teamSizeMax} for this event.` }
     }
@@ -51,16 +77,25 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
     const teamCode = `${eventCode}-${sequence}`
 
     // Create Team and Participants
-    const team = await db.team.create({
-      data: {
-        eventId: event.id,
-        teamName: validatedData.teamName,
-        teamCode,
-        participants: {
-          create: validatedData.participants
+    let team
+    try {
+      team = await db.team.create({
+        data: {
+          eventId: event.id,
+          teamName: validatedData.teamName,
+          teamCode,
+          participants: {
+            create: validatedData.participants
+          }
         }
+      })
+    } catch (e: any) {
+      // M-1: Race condition — two simultaneous registrations generated the same teamCode
+      if (e?.code === 'P2002') {
+        return { error: 'Another team was registered at the same time. Please try submitting again.' }
       }
-    })
+      throw e
+    }
 
     return { success: true, teamCode: team.teamCode }
   } catch (error: any) {

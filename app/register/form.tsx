@@ -36,7 +36,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
     defaultValues: {
       eventId: events[0]?.id || "",
       teamName: "",
-      participants: [emptyParticipant()]
+      participants: Array.from({ length: events[0]?.teamSizeMin || 1 }, () => emptyParticipant())
     }
   })
 
@@ -134,7 +134,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
       </div>
 
       <div className="pt-10 mt-10 border-t border-line relative">
-        <div className="absolute top-0 left-0 w-full h-full flex justify-center items-start" style={{ marginTop: '-0.45rem' }}>
+        <div className="absolute top-0 left-0 w-full flex justify-center items-start pointer-events-none" style={{ marginTop: '-0.45rem' }}>
           <div className="bg-surface px-4 text-muted text-[10px] tracking-widest uppercase">
             Mission Personnel
           </div>

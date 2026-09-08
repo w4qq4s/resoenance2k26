@@ -17,6 +17,7 @@ type EventItem = {
   rules: string[]
   contact?: string
   subtitle?: string
+  facultyCoordinator?: string
 }
 type ScheduleItem = { time: string; title: string; type: string }
 
@@ -27,20 +28,17 @@ const events: EventItem[] = [
     description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.',
     teamSize: '1 — 4', eligibility: 'Open to all registered students',
     rules: [
-      'Open to all registered students competing individually or in teams of up to 4 members.',
-      'Participants must maintain professional conduct, respect others, and take responsibility for managing time, backups, and required materials.',
-      'Teams must select one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and independently identify a real-world problem.',
-      'All work must be developed within the allotted ideation period.',
-      'Internet, open-source resources, and AI tools are permitted for brainstorming, research, design, and content refinement.',
-      'All ideas must be original or meaningfully developed by the team; plagiarism or falsely claiming someone else\'s work will result in immediate disqualification.',
-      'Participants retain full ownership of their intellectual property.',
-      'Core deliverables must clearly address: The Problem & User, The Solution & Innovation, and Feasibility & Impact.',
-      'Presentation format: 5 minutes to present followed by 3 minutes for Q&A.',
-      'Presentations can include slides, wireframes, mockups, or prototypes (fully functional prototypes are welcome but not mandatory).',
-      'Evaluation criteria: Problem Identification (15%), Innovation & Originality (20%), Solution Quality (20%), Feasibility (15%), Social/Business Impact (15%), Scalability & Future Potential (5%), and Presentation & Q&A (10%).',
-      'Judges\' decision is final; ties are broken by the highest Innovation & Originality score.'
+      'Compete solo or in teams of up to 4 members.',
+      'AI and internet resources are permitted for research — but the core idea must be entirely original.',
+      'Choose one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and build an innovative solution to a real-world problem.',
+      'Clearly define the exact problem and target user.',
+      'Explain why your solution is better than existing options.',
+      'Prove the solution\'s real-world feasibility and impact.',
+      'Pitch format: 8 minutes to present (slides, wireframes, or prototypes) + 3-minute Q&A.',
+      'Required slide content: The Problem & User / The Solution & Innovation / Feasibility & Impact.',
+      'Judges\' decision is final; ties broken by the highest Innovation & Originality score.',
     ],
-    contact: 'Shawn Peter Britto — 7483872220 / Chris toyd Fernandes — +91 87675 57525',
+    contact: 'Shawn Peter Britto — 7483872220 / Chris Toyd Fernandes — +91 87675 57525',
   },
   {
     code: 'EVT-02', name: 'ONSLAUGHT', category: 'GAMING', time: 'TBA',
@@ -55,7 +53,7 @@ const events: EventItem[] = [
       'Mod APKs, cheats, or unauthorized software → direct disqualification.',
       'Tournament Officials\u2019 decision on rule violations is final.',
     ],
-    contact: 'Mohammed misba musthafa — 6366732699 / Swayam — 7356925737',
+    contact: 'Mohammed Misba Musthafa — 6366732699 / Swayam — 7356925737',
   },
   {
     code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA',
@@ -70,7 +68,8 @@ const events: EventItem[] = [
       'Must comply with organizer-specified dimensions.',
       'Unlisted materials require organizer approval.',
     ],
-    contact: 'Grace Dsouza — 7349152380 / Mohammed safaf — 6363870898',
+    contact: 'Grace Dsouza — 7349152380 / Mohammed Safaf — 6363870898',
+    facultyCoordinator: 'Geetha M Pinto — +919448105267'
   },
   {
     code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: 'TBA',
@@ -86,6 +85,7 @@ const events: EventItem[] = [
       'Follow the allotted setup and presentation time.',
     ],
     contact: 'Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com',
+    facultyCoordinator: 'Mr. Vijay Ganesh — 8660218825',
   },
   {
     code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: 'TBA',
@@ -99,7 +99,8 @@ const events: EventItem[] = [
       'Battery powered only, up to 12V.',
       'Clear all obstacles without incurring penalties.',
     ],
-    contact: 'Kenneth D\'Souza — 6360048503 / Henson pinto — 8971704535',
+    contact: 'Kenneth D\'Souza — 6360048503 / Henson Pinto — 8971704535',
+    facultyCoordinator: 'Mr. Aldrin Vaz — 8951357188',
   },
   {
     code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: 'TBA',
@@ -114,7 +115,8 @@ const events: EventItem[] = [
       'Quizmaster\u2019s decision is final and binding.',
       'Carry a valid college/ID card. Report 15–30 min before the event.',
     ],
-    contact: 'Ashwel Fernandes — 8147094413 / Fida — 8138041984',
+    contact: 'Ashwel Fernandes — 8147094413 / Fida Zainaba — 8138041984',
+    facultyCoordinator: 'Dr. Aarathi T — 8301079845',
   },
 ]
 
@@ -302,7 +304,7 @@ export default function Page() {
 
       <section id="events" className="events scene" data-reveal><div className="section-heading"><p className="eyebrow">SCENE 02 / EVENT SYSTEM</p><h2>Find your <em>orbit.</em></h2><p className="section-intro">Six frequencies. One event horizon. Select a signal to lock your coordinates.</p></div><div className="event-grid">{events.map((event, index) => <button key={event.code} className="event-card" onClick={() => setEventModal(index)}><span className="event-card-index">{event.code}</span><small>{event.category}</small><strong>{event.name}</strong><span className="event-card-time">{event.time}</span><span className="event-card-arrow">↗</span></button>)}</div></section>
 
-      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3>{modalEvent.subtitle && <p className="eyebrow" style={{ marginBottom: '1rem' }}>{modalEvent.subtitle}</p>}<p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>{modalEvent.teamSize}</p></div><div><span className="eyebrow">ELIGIBILITY</span><p>{modalEvent.eligibility}</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">RULES & REGULATIONS</span><ul>{modalEvent.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>{modalEvent.contact && <div className="event-window-section"><span className="eyebrow">CONTACT</span><p>{modalEvent.contact}</p></div>}<div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
+      {eventModal !== null && modalEvent && <div className="event-overlay" onClick={() => setEventModal(null)}><div className="event-window" onClick={(e) => e.stopPropagation()}><div className="event-window-bar"><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-dot" /><span className="event-window-title">{modalEvent.code} / {modalEvent.category}</span><button className="event-window-close" onClick={() => setEventModal(null)}>×</button></div><div className="event-window-body"><h3>{modalEvent.name}</h3>{modalEvent.subtitle && <p className="eyebrow" style={{ marginBottom: '1rem' }}>{modalEvent.subtitle}</p>}<p className="event-window-desc">{modalEvent.description}</p><div className="event-window-grid"><div><span className="eyebrow">TIME WINDOW</span><p>{modalEvent.time}</p></div><div><span className="eyebrow">TEAM SIZE</span><p>{modalEvent.teamSize}</p></div><div><span className="eyebrow">ELIGIBILITY</span><p>{modalEvent.eligibility}</p></div><div><span className="eyebrow">ENTRY FEE</span><p>Free</p></div></div><div className="event-window-section"><span className="eyebrow">RULES &amp; REGULATIONS</span><ul>{modalEvent.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></div>{modalEvent.facultyCoordinator && <div className="event-window-section"><span className="eyebrow">FACULTY COORDINATOR</span><p>{modalEvent.facultyCoordinator}</p></div>}{modalEvent.contact && <div className="event-window-section"><span className="eyebrow">CONTACT</span><p>{modalEvent.contact}</p></div>}<div className="event-window-actions"><Magnetic><Link href="/register" className="cta">REGISTER FOR THIS EVENT <span>↗</span></Link></Magnetic></div></div></div></div>}
 
       <section id="schedule" className="schedule scene" data-reveal><div className="section-label">SCENE 03 / MISSION DATA</div><div className="schedule-layout"><div><p className="eyebrow">TRANSMISSION RECEIVED</p><h2>Every moment<br /><em>matters.</em></h2><p className="section-intro">Your flight plan through Resoenance. Keep your eyes on the timeline.</p></div><div className="timeline" aria-label="Event schedule">{schedule.map((item) => <div className="timeline-row" key={item.title}><time>{item.time}</time><div><small>{item.type}</small><p>{item.title}</p></div><span className="timeline-dot" /></div>)}</div></div></section>
 

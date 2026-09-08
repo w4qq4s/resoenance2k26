@@ -3,6 +3,7 @@ import { authOptions } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { db } from "@/lib/db"
 import Link from "next/link"
+import LogoutButton from "@/components/LogoutButton"
 
 export default async function JudgeDashboard() {
   const session = await getServerSession(authOptions)
@@ -29,7 +30,7 @@ export default async function JudgeDashboard() {
         </div>
         <nav className="flex items-center gap-6 text-xs tracking-widest uppercase">
           <span className="text-muted">{session.user.email}</span>
-          <Link href="/" className="text-muted hover:text-white transition-colors">Logout ↗</Link>
+          <LogoutButton className="text-muted hover:text-white transition-colors text-xs tracking-widest uppercase" />
         </nav>
       </header>
 

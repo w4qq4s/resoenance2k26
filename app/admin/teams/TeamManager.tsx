@@ -30,7 +30,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
   const handleRemoveParticipant = async (participantId: string, teamId: string) => {
     if (!confirm('Remove this member from the team?')) return
     setLoading(`part-${participantId}`)
-    const res = await removeParticipant({ participantId })
+    const res = await removeParticipant({ participantId }) as { success?: boolean; error?: string }
     if (res?.error) setError(res.error)
     setLoading(false)
   }

@@ -18,3 +18,17 @@ node_modules
 .next/
 .DS_Store
 *.log
+
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Playwright artifacts
+playwright-report/
+test-results/
+blob-report/
+
+# Prisma SQLite local databases
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+*.sqlite3

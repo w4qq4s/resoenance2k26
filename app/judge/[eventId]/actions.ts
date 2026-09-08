@@ -23,6 +23,23 @@ export async function submitScore(data: {
     throw new Error('Not assigned to this event')
   }
 
+  // H-3: Verify team belongs to this event
+  const team = await db.team.findUnique({ where: { id: data.teamId } })
+  if (!team || team.eventId !== data.eventId) {
+    throw new Error('Team does not belong to this event')
+  }
+
+  // H-2: Validate score values against each criterion's maxScore
+  const criteria = await db.scoreCriterion.findMany({ where: { eventId: data.eventId } })
+  const criterionMap = new Map(criteria.map(c => [c.id, c]))
+  for (const score of data.scores) {
+    const criterion = criterionMap.get(score.criterionId)
+    if (!criterion) throw new Error(`Invalid criterion: ${score.criterionId}`)
+    if (score.value < 0 || score.value > criterion.maxScore) {
+      throw new Error(`Score ${score.value} out of range for criterion "${criterion.label}" (max ${criterion.maxScore})`)
+    }
+  }
+
   // Upsert each score
   for (const score of data.scores) {
     await db.score.upsert({

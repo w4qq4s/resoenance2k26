@@ -3,26 +3,18 @@
 ---
 
 ## 1. SOEark TANK
-*Don't just present an idea. Present a solution to a real problem.*
+*Presented by: Innovation Club*
 
-**Description:** Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.
-
-**Eligibility:** Open to all registered students
+**Theme:** Healthcare, Education, Campus Tech, Sustainable Tech, Open innovation.
 
 **Team Size:** 2–4 participants
 
 **Rules & Regulations:**
-- Open to all registered students competing in teams of 2 to 4 members.
-- Participants must maintain professional conduct, respect others, and take responsibility for managing time, backups, and required materials.
-- Teams must select one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and independently identify a real-world problem.
-- All work must be developed within the allotted ideation period.
-- Internet, open-source resources, and AI tools are permitted for brainstorming, research, design, and content refinement.
-- All ideas must be original or meaningfully developed by the team; plagiarism or falsely claiming someone else's work will result in immediate disqualification.
-- Participants retain full ownership of their intellectual property.
-- Core deliverables must clearly address: The Problem & User, The Solution & Innovation, and Feasibility & Impact.
-- Presentation format: 5 minutes to present followed by 3 minutes for Q&A.
-- Presentations can include slides, wireframes, mockups, or prototypes (fully functional prototypes are welcome but not mandatory).
-- Judges' decision is final; ties are broken by the highest Innovation & Originality score.
+- Develop a solution to a real-world problem.
+- AI and internet resources may be used for research, but the core idea must be original.
+- Clearly define the problem, target user, innovation, feasibility, and impact.
+- Present your idea using slides or prototypes. PPT’s should be made on spot, time will be given.
+- Time for pitching will be mentioned on spot.
 
 **Evaluation Rubric:**
 
@@ -36,9 +28,9 @@
 | Scalability & Future Potential | 5% |
 | Presentation & Q&A | 10% |
 
-**Contact Persons:**
-- Shawn Peter Britto — 7483872220
-- Chris toyd Fernandes — +91 87675 57525
+**Event Coordinators:**
+- Shawn Peter Britto: 7483872220
+- Chris Toyd Fernandes: 8767557525
 
 ---
 

@@ -24,20 +24,17 @@ type ScheduleItem = { time: string; title: string; type: string }
 const events: EventItem[] = [
   {
     code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA',
-    subtitle: "Don't just present an idea. Present a solution to a real problem.",
-    description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.',
+    subtitle: 'Presented by: Innovation Club',
+    description: 'Theme: Healthcare, Education, Campus Tech, Sustainable Tech, Open innovation. Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution.',
     teamSize: '2 — 4', eligibility: 'Open to all registered students',
     rules: [
-      'Compete in teams of 2 to 4 members.',
-      'AI and internet resources are permitted for research — but the core idea must be entirely original.',
-      'Choose one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and build an innovative solution to a real-world problem.',
-      'Clearly define the exact problem and target user.',
-      'Explain why your solution is better than existing options.',
-      'Prove the solution\'s real-world feasibility and impact.',
-      'Required slide content: The Problem & User / The Solution & Innovation / Feasibility & Impact.',
-      'Judges\' decision is final; ties broken by the highest Innovation & Originality score.',
+      'Develop a solution to a real-world problem.',
+      'AI and internet resources may be used for research, but the core idea must be original.',
+      'Clearly define the problem, target user, innovation, feasibility, and impact.',
+      'Present your idea using slides or prototypes. PPT’s should be made on spot, time will be given.',
+      'Time for pitching will be mentioned on spot.'
     ],
-    contact: 'Shawn Peter Britto — 7483872220 / Chris Toyd Fernandes — +91 87675 57525',
+    contact: 'Shawn Peter Britto — 7483872220 / Chris Toyd Fernandes — 8767557525',
   },
   {
     code: 'EVT-02', name: 'Cascade', category: 'TECHNICAL', time: 'TBA',
@@ -289,24 +286,37 @@ export default function Page() {
       {booting && <div className="boot-screen" role="status"><div className="boot-inner"><p className="eyebrow">SCHOOL OF ENGINEERING, ST ALOYSIUS DEEMED TO BE UNIVERSITY // SYSTEM 024-A</p><h1>INITIALIZING<br /><span>RESOENANCE</span></h1><div className="boot-lines"><p>ASTRO NAVIGATION <b>OK</b></p><p>EVENT DATABASE <b>OK</b></p><p>COMMUNICATION LINK <b>OK</b></p></div><div className="boot-progress"><i /><span>READY / 100%</span></div><button onClick={() => setBooting(false)}>SKIP INITIALIZATION ↗</button></div></div>}
 
       <header className="topbar">
-        <a href="#" className="flex items-center justify-center">
-          <Image
-            src="/bgremoved_dark.png"
-            alt="School of Engineering Logo"
-            width={320}
-            height={96}
-            className="h-14 md:h-20 w-auto object-contain dark-logo"
-            priority
-          />
-          <Image
-            src="/bgremoved_light.png"
-            alt="School of Engineering Logo"
-            width={320}
-            height={96}
-            className="h-14 md:h-20 w-auto object-contain light-logo"
-            priority
-          />
-        </a>
+        <div className="flex items-center gap-4 md:gap-6">
+          <a href="#" className="flex items-center justify-center">
+            <Image
+              src="/bgremoved_dark.png"
+              alt="School of Engineering Logo"
+              width={320}
+              height={96}
+              className="h-14 md:h-20 w-auto object-contain dark-logo"
+              priority
+            />
+            <Image
+              src="/bgremoved_light.png"
+              alt="School of Engineering Logo"
+              width={320}
+              height={96}
+              className="h-14 md:h-20 w-auto object-contain light-logo"
+              priority
+            />
+          </a>
+          <div className="h-8 md:h-12 w-px bg-foreground/20" />
+          <a href="#" className="flex items-center justify-center">
+            <Image
+              src="/og-image_transparent.png"
+              alt="Resonance Logo"
+              width={300}
+              height={120}
+              className="h-16 md:h-24 w-auto object-contain drop-shadow-md scale-110 origin-left"
+              priority
+            />
+          </a>
+        </div>
         <nav aria-label="Primary navigation">{navItems.map((item) => <Magnetic key={item}><button className={activeSection === item ? 'active' : ''} onClick={() => goTo(item)}>{item}</button></Magnetic>)}</nav>
         <button className={`mobile-menu-toggle ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen}><span /></button>
         <Magnetic><a className="register-link" href="#register">REGISTER <span>↗</span></a></Magnetic>

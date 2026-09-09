@@ -390,7 +390,6 @@ export default function Page() {
               <span className="rfl-static">Register Now<span className="rfl-arrow">↗</span></span>
               <span className="rfl-hover">Enlist Today<span className="rfl-arrow">↗</span></span>
             </span>
-            <span className="rfl-label">FREE ENTRY · SEP 15, MANGALURU</span>
           </span>
         </a>
       </div>

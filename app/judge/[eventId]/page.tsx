@@ -81,7 +81,7 @@ export default async function EventScoringPage({ params }: { params: Promise<{ e
           {/* Left: Scoring forms */}
           <div className="flex-1 min-w-0">
             <div className="mb-12 border-l-2 border-gold pl-6">
-              <h1 className="text-3xl font-mono text-foreground mb-2 uppercase tracking-widest">
+              <h1 className="text-3xl font-display text-foreground mb-2 uppercase">
                 {event.name} <span className="text-gold">Teams</span>
               </h1>
               <p className="text-muted font-mono text-sm tracking-wide">

@@ -1,14 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Geist, Geist_Mono, Sora } from 'next/font/google'
+import { Space_Grotesk, Space_Mono, Sora } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { EasterEgg } from '@/components/EasterEgg'
 import GlobalThemeToggle from '@/components/GlobalThemeToggle'
 import './globals.css'
 import "@uploadthing/react/styles.css"
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono-face' })
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-geist', weight: ['300', '400', '500', '600', '700'] })
+const spaceMono = Space_Mono({ subsets: ['latin'], variable: '--font-mono-face', weight: ['400', '700'] })
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora', weight: ['300', '400', '600', '700'] })
 
 export const metadata: Metadata = {
   /* ── Core ─────────────────────────────────────────────────────── */
@@ -17,15 +17,14 @@ export const metadata: Metadata = {
     template: '%s · Resoenance 2026',
   },
   description:
-    'Resoenance 2026 is the annual Engineering Day of St Aloysius Deemed to be University, School of Engineering, Mangaluru. Six competitive events — ONSLAUGHT (gaming), SOEark TANK, KartKraft, Event Horizon, Load Till It Folds, and MindForge — on 15 September 2026.',
+    'Resoenance 2026 is the annual Engineering Day of St Aloysius Deemed to be University, School of Engineering, Mangaluru. Seven competitive events — Cascade, Reel Making Competition, SOEark TANK, KartKraft, Event Horizon, Load Till It Folds, and MindForge — on 15 September 2026.',
   keywords: [
     'Resoenance 2026',
     'Engineering Day',
     'St Aloysius Deemed to be University',
     'School of Engineering Mangaluru',
-    'ONSLAUGHT gaming tournament',
-    'BGMI tournament',
-    'CODM tournament',
+    'Cascade',
+    'Reel Making Competition',
     'KartKraft RC car race',
     'SOEark TANK pitch competition',
     'MindForge quiz',
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     siteName: 'Resoenance 2026',
     title: 'Resoenance 2026 — Engineering Day · St Aloysius Deemed to be University',
     description:
-      'Six competitive events. One day. 15 September 2026 — ONSLAUGHT, SOEark TANK, KartKraft, Event Horizon, Load Till It Folds & MindForge. Register now.',
+      'Seven competitive events. One day. 15 September 2026 — Cascade, Reel Making Competition, SOEark TANK, KartKraft, Event Horizon, Load Till It Folds & MindForge. Register now.',
     locale: 'en_IN',
     images: [
       {
@@ -111,7 +110,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var key='resoenance-theme';var stored=localStorage.getItem(key);var theme=stored==='light'||stored==='dark'?stored:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){}})();` }} />
       </head>
-      <body className={`${geist.variable} ${geistMono.variable} ${sora.variable} antialiased`}>
+      <body className={`${spaceGrotesk.variable} ${spaceMono.variable} ${sora.variable} antialiased`}>
         <EasterEgg />
         {children}
         <GlobalThemeToggle />

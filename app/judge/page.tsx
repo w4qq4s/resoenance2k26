@@ -39,7 +39,7 @@ export default async function JudgeDashboard() {
         <div className="relative z-10 max-w-5xl mx-auto pt-12">
           
           <div className="mb-12 border-l-2 border-gold pl-6">
-            <h1 className="text-3xl font-mono text-foreground mb-2 uppercase tracking-widest">
+            <h1 className="text-3xl font-display text-foreground mb-2 uppercase">
               Assigned <span className="text-gold">Events</span>
             </h1>
             <p className="text-muted font-mono text-sm tracking-wide">Select an event to begin scoring operations.</p>

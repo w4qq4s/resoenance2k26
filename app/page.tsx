@@ -26,49 +26,67 @@ const events: EventItem[] = [
     code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA',
     subtitle: "Don't just present an idea. Present a solution to a real problem.",
     description: 'Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution with functional prototypes, mockups, or slides to a panel of judges.',
-    teamSize: '1 — 4', eligibility: 'Open to all registered students',
+    teamSize: '2 — 4', eligibility: 'Open to all registered students',
     rules: [
-      'Compete solo or in teams of up to 4 members.',
+      'Compete in teams of 2 to 4 members.',
       'AI and internet resources are permitted for research — but the core idea must be entirely original.',
       'Choose one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and build an innovative solution to a real-world problem.',
       'Clearly define the exact problem and target user.',
       'Explain why your solution is better than existing options.',
       'Prove the solution\'s real-world feasibility and impact.',
-      'Pitch format: 8 minutes to present (slides, wireframes, or prototypes) + 3-minute Q&A.',
       'Required slide content: The Problem & User / The Solution & Innovation / Feasibility & Impact.',
       'Judges\' decision is final; ties broken by the highest Innovation & Originality score.',
     ],
     contact: 'Shawn Peter Britto — 7483872220 / Chris Toyd Fernandes — +91 87675 57525',
   },
   {
-    code: 'EVT-02', name: 'ONSLAUGHT', category: 'GAMING', time: 'TBA',
-    subtitle: 'CODM & BGMI',
-    description: 'A competitive mobile gaming tournament featuring Call of Duty: Mobile (5v5) and BGMI (4v4). Official clients only — no mods, no second chances.',
-    teamSize: '4 — 5', eligibility: 'Open to all',
+    code: 'EVT-02', name: 'Cascade', category: 'TECHNICAL', time: 'TBA',
+    subtitle: 'The Digital Awakening',
+    description: 'The evolution of technology—from the first spark of innovation to the age of Artificial Intelligence.',
+    teamSize: '8 — 10', eligibility: 'Open to all',
     rules: [
-      'CODM: 5 players per team. Modes — TDM, Hardpoint, Search & Destroy.',
-      'BGMI: 4 players per team. Mode — Battle Royale.',
-      'No substitution once the competition begins.',
-      'Only official, unmodified game clients allowed.',
-      'Mod APKs, cheats, or unauthorized software → direct disqualification.',
-      'Tournament Officials\u2019 decision on rule violations is final.',
+      'Participants may use dance, music, drama, mime, storytelling, poetry, comedy, or a combination.',
+      'The performance should showcase the journey of technology and human intelligence.',
+      'Creativity, originality, coordination, and stage presence will be judged.',
+      'Performance time: 6+2 mins.',
+      'Props, costumes, music, and visuals must be appropriate.',
+      'Offensive or inappropriate content is not permitted.',
+      'Judges’ decision is final.'
     ],
-    contact: 'Mohammed Misba Musthafa — 6366732699 / Swayam — 7356925737',
+    contact: 'Madiha Fathima — 9035829935 / Sidharth Vijay — 9141013095',
+    facultyCoordinator: 'Aarathi Anil Kumar — 8301079845'
   },
   {
-    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA',
-    subtitle: 'Strength Has a Limit — Find Yours',
+    code: 'EVT-07', name: 'ReelGear', category: 'CREATIVE', time: 'TBA',
+    subtitle: 'Reel Making',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    teamSize: '2', eligibility: 'Open to all',
+    rules: [
+      'Capture and creatively showcase the major events and activities of Resonance 2026.',
+      'The reel should capture the energy, atmosphere, highlights, and overall fest experience.',
+      'Maximum duration: 60 seconds.',
+      'Only original footage captured during Resonance 2026 may be used.',
+      'Creative use of cinematography, music, transitions, storytelling, and editing is encouraged.',
+      'Submission details and the submission platform/email will be announced by the organizers.',
+      'Submission deadline: 2:00 PM.',
+      'Content must be appropriate and respectful.',
+      'Judges’ decision is final.',
+    ],
+    contact: 'Reyan Samuel Dsouza — 8618782372 / Arjun Acharya — 8867211141',
+    facultyCoordinator: 'Praveen Prakash DSouza — +91 8553213845',
+  },
+  {
+    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm',
+    subtitle: 'Presented by: SDG club',
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
     teamSize: '1 — 4', eligibility: 'Open to all',
     rules: [
-      'One bridge model per team, constructed within competition time.',
-      'Materials: wood, paper, cardboard, foam, rubber, string — no metals.',
-      'All the required materials must be bought by the team.',
-      'Innovation encouraged: earthquake-resistant, lightweight, solar-powered, sustainable.',
-      'Must comply with organizer-specified dimensions.',
-      'Unlisted materials require organizer approval.',
+      'Each team must construct one bridge model.',
+      'Extra popsicle sticks and wooden sticks will be provided if required.',
+      'Metallic structural materials are strictly prohibited.',
+      'Evaluation is based on innovation, structural performance, creativity, material selection and presentation.',
     ],
-    contact: 'Grace Dsouza — 7349152380 / Mohammed Safaf — 6363870898',
+    contact: 'Mohammed Safaf — 6363870898 / Grace Dsouza — 7349152380',
     facultyCoordinator: 'Geetha M Pinto — +919448105267'
   },
   {
@@ -77,45 +95,49 @@ const events: EventItem[] = [
     description: 'Present a scientific or engineering project — a working model that demonstrates real knowledge, innovation, and practical application.',
     teamSize: '2 — 4', eligibility: 'PUC & Diploma',
     rules: [
-      'One project or working model per team.',
-      'Must be able to explain and demonstrate the project to judges.',
-      'Bring all required materials and equipment.',
-      'No plagiarism or copied projects without significant original contribution.',
-      'Hazardous materials, explosives, and unsafe demonstrations are prohibited.',
-      'Follow the allotted setup and presentation time.',
+      'Each team must present one scientific or engineering project/working model. Models can be Digital or Physical.',
+      'Participants must explain and demonstrate their project to the judges.',
+      'Plagiarism or copied projects without significant original contribution are not permitted.',
+      'Hazardous materials, explosives, weapons, and unsafe demonstrations are prohibited.',
+      'Participants must follow the allotted setup and presentation time.',
+      'Judges\' decision is final.',
+      'A college can have multiple teams, but every team member should be from the same college.',
     ],
-    contact: 'Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com',
+    contact: 'Aaron Kenneth Dsouza — 9945875331 / Cyrus Shobith Pinto — 8147720409',
     facultyCoordinator: 'Mr. Vijay Ganesh — 8660218825',
   },
   {
     code: 'EVT-05', name: 'KartKraft', category: 'FABRICATION', time: 'TBA',
-    subtitle: 'Craft Your Kart, Conquer the Track',
+    subtitle: 'Presented by: Hardware club',
     description: 'Build a remote-controlled kart from scratch and race it through an obstacle course. No pre-built chassis — fabricate everything yourself.',
-    teamSize: '1 — 4', eligibility: 'Open to all',
+    teamSize: '2', eligibility: 'Open to all',
     rules: [
-      'Self-fabricated karts only — no pre-built RC chassis kits.',
-      'Max dimensions: 25cm (L) × 20cm (W) × 15cm (H).',
-      'Control via RF or Bluetooth module.',
-      'Battery powered only, up to 12V.',
-      'Clear all obstacles without incurring penalties.',
+      'Participants must design and fabricate a remote-controlled kart.',
+      'Maximum dimensions: 25 cm × 20 cm × 15 cm.',
+      'Control may be through RF or Bluetooth.',
+      'Battery-powered only, with a maximum of 12V.',
+      'The chassis must be self-fabricated.',
+      'Pre-built RC chassis kits are not permitted.',
+      'The kart must clear the obstacle course while avoiding penalties.',
     ],
-    contact: 'Kenneth D\'Souza — 6360048503 / Henson Pinto — 8971704535',
+    contact: 'Henson Pinto — 8971704535 / Kenneth D\'souza — 6360048503',
     facultyCoordinator: 'Mr. Aldrin Vaz — 8951357188',
   },
   {
     code: 'EVT-06', name: 'MindForge', category: 'QUIZ', time: 'TBA',
-    subtitle: 'Presented by MindQuest',
-    description: 'An engineering-themed quiz covering technology, innovation, and everything in between. Two minds per team. No devices, no notes — just what you know.',
-    teamSize: '2', eligibility: 'PU & Diploma',
+    subtitle: 'Presented by: Quiz Club',
+    description: 'Theme: Engineering, Technology and Innovation. An engineering-themed quiz covering technology, innovation, and everything in between. Two minds per team.',
+    teamSize: '2', eligibility: 'TBA',
     rules: [
-      'Exactly 2 participants per team.',
-      'No phones, smartwatches, internet, books, or notes.',
-      'Negative marking announced before each round if applicable.',
-      'Ties resolved with a tie-breaker round.',
-      'Quizmaster\u2019s decision is final and binding.',
-      'Carry a valid college/ID card. Report 15–30 min before the event.',
+      'Participants must carry a valid college/ID card.',
+      'Participants must report 15–30 minutes before the event.',
+      'Mobile phones, smartwatches, internet, books, notes and external assistance are prohibited.',
+      'Cheating or unfair assistance will result in disqualification.',
+      'Negative marking, if applicable, will be announced before the respective round.',
+      'Ties will be resolved through a tie-breaker round.',
+      'Quizmaster\'s decision is final.',
     ],
-    contact: 'Ashwel Fernandes — 8147094413 / Fida Zainaba — 8138041984',
+    contact: 'Ashwel Fernandes — 8147094413 / Fidha — 8138041984',
     facultyCoordinator: 'Dr. Aarathi T — 8301079845',
   },
 ]
@@ -123,7 +145,7 @@ const events: EventItem[] = [
 const schedule: ScheduleItem[] = [
   { time: 'TBA', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
   { time: 'TBA', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
-  { time: 'TBA', title: 'ONSLAUGHT & KartKraft open', type: 'GAMING / FABRICATION' },
+  { time: 'TBA', title: 'Cascade & KartKraft open', type: 'TECHNICAL / FABRICATION' },
   { time: 'TBA', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
   { time: 'TBA', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
   { time: 'TBA', title: 'Event Horizon closes', type: 'SCIENCE' },
@@ -315,6 +337,53 @@ export default function Page() {
       <section id="sponsors" className="sponsors scene" data-reveal><p className="eyebrow">POWERED BY THE CURIOUS</p><h2>In good<br /><em>company.</em></h2><div className="sponsor-list"><span>ORBITAL / 01</span><span>MONOLITH / 02</span><span>VECTOR / 03</span><span>STELLAR / 04</span></div></section>
 
       <section id="register" className="register scene" data-reveal><div className="black-hole" aria-hidden="true"><div className="accretion" /><div className="singularity" /></div><div className="register-copy"><p className="eyebrow">FINAL TRANSMISSION / 0008</p><h2>See you<br />at the <em>event.</em></h2><p>The coordinates are set. Your seat in the future is waiting.</p><Magnetic><Link href="/register" className="cta">INITIATE REGISTRATION <span>↗</span></Link></Magnetic></div></section>
+      <div className="register-float-wrap">
+        <span className="register-float-halo" aria-hidden="true" />
+        <a
+          href="/register"
+          className="register-float"
+          aria-label="Register for Resoenance"
+        >
+          <span className="rfl-bg">
+            <span className="rfl-bg-layers">
+              <span className="rfl-bg-layer rfl-bg-layer-1" />
+              <span className="rfl-bg-layer rfl-bg-layer-2" />
+              <span className="rfl-bg-layer rfl-bg-layer-3" />
+            </span>
+          </span>
+          <span className="rfl-inner">
+            <span className="rfl-word-row">
+              <span className="rfl-static">Register<span className="rfl-arrow">↗</span></span>
+              <span className="rfl-hover">Enlist<span className="rfl-arrow">↗</span></span>
+            </span>
+            <span className="rfl-label">FREE · SEP 15</span>
+          </span>
+        </a>
+      </div>
+
+      <div className="register-mobile-wrap">
+        <span className="register-mobile-halo" aria-hidden="true" />
+        <a
+          href="/register"
+          className="register-mobile-bar"
+          aria-label="Register for Resoenance"
+        >
+          <span className="rfl-bg">
+            <span className="rfl-bg-layers">
+              <span className="rfl-bg-layer rfl-bg-layer-1" />
+              <span className="rfl-bg-layer rfl-bg-layer-2" />
+              <span className="rfl-bg-layer rfl-bg-layer-3" />
+            </span>
+          </span>
+          <span className="rfl-inner">
+            <span className="rfl-word-row">
+              <span className="rfl-static">Register Now<span className="rfl-arrow">↗</span></span>
+              <span className="rfl-hover">Enlist Today<span className="rfl-arrow">↗</span></span>
+            </span>
+            <span className="rfl-label">FREE ENTRY · SEP 15, MANGALURU</span>
+          </span>
+        </a>
+      </div>
       <button
         ref={backToTopRef}
         type="button"

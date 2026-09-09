@@ -86,7 +86,7 @@ export default function RegisterForm({ events }: { events: any[] }) {
   if (successCode) {
     return (
       <div className="border border-gold/40 bg-gold/10 p-8 text-center rounded-sm">
-        <h2 className="text-2xl font-mono text-gold mb-4">Registration Successful</h2>
+        <h2 className="text-2xl font-display text-gold mb-4">Registration Successful</h2>
         <p className="text-muted font-mono text-sm mb-6">Your transmission has been logged. Save this team code for the event:</p>
         <div className="text-4xl font-mono text-white tracking-widest bg-background/80 py-4 border border-line">{successCode}</div>
         <p className="text-muted font-mono text-xs mt-6">Present this code to the judges at the venue.</p>

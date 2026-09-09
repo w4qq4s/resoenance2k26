@@ -33,7 +33,7 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-16">
       <div className="mb-12 border-l-2 border-gold pl-6 mt-12">
-        <h1 className="text-3xl font-mono text-foreground mb-2 uppercase tracking-widest">
+        <h1 className="text-3xl font-display text-foreground mb-2 uppercase">
           System <span className="text-gold">Admin</span>
         </h1>
         <p className="text-muted font-mono text-sm tracking-wide">Manage mission parameters, credentials, and track telemetry.</p>

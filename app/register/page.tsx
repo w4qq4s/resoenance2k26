@@ -20,7 +20,7 @@ export default async function RegisterPage() {
       
       <div className="max-w-3xl w-full mx-auto relative z-10 px-6 pt-20 md:pt-32">
         <div className="mb-12 border-l-2 border-gold pl-6">
-          <h1 className="text-3xl md:text-4xl font-mono text-foreground mb-2 uppercase tracking-widest">
+          <h1 className="text-3xl md:text-4xl font-display text-foreground mb-2 uppercase">
             Team <span className="text-gold">Registration</span>
           </h1>
           <p className="text-muted font-mono text-sm tracking-wide">Enter the Event Horizon. Secure your place.</p>

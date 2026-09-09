@@ -9,10 +9,10 @@
 
 **Eligibility:** Open to all registered students
 
-**Team Size:** 1–4 participants
+**Team Size:** 2–4 participants
 
 **Rules & Regulations:**
-- Open to all registered students competing individually or in teams of up to 4 members.
+- Open to all registered students competing in teams of 2 to 4 members.
 - Participants must maintain professional conduct, respect others, and take responsibility for managing time, backups, and required materials.
 - Teams must select one provided theme (Healthcare & MedTech, Education & Gamified Learning, Campus & Community Tech, Sustainable Tech & Smart Systems, or Open Innovation) and independently identify a real-world problem.
 - All work must be developed within the allotted ideation period.
@@ -42,63 +42,71 @@
 
 ---
 
-## 2. ONSLAUGHT (Inter-College Gaming Competition)
+## 2. Cascade
+*The Digital Awakening*
 
-**Description:** A competitive mobile gaming tournament featuring two titles: Call of Duty: Mobile (CODM) and BGMI.
+**Theme:** The evolution of technology—from the first spark of innovation to the age of Artificial Intelligence.
 
-### Call of Duty: Mobile (CODM)
-- **Team Size:** 5 players (no substitution once the competition begins)
-- **Game Modes:** Team Deathmatch, Hardpoint, Search & Destroy
-- **Requirements:** Official, unmodified version of CODM only
-- **Prohibited:** Mod APKs, hacked/modified clients, cheats, or unauthorized software — leads to direct disqualification
+**Team Size:** 8–10 participants
 
-### BGMI
-- **Team Size:** 4 players (no substitution once the competition begins)
-- **Game Mode:** Battle Royale
-- **Requirements:** Official, unmodified version of BGMI only
-- **Prohibited:** Mod APKs, hacked/modified clients, cheats, or unauthorized software — leads to direct disqualification
+**Rules & Regulations:**
+- Participants may use dance, music, drama, mime, storytelling, poetry, comedy, or a combination.
+- The performance should showcase the journey of technology and human intelligence.
+- Creativity, originality, coordination, and stage presence will be judged.
+- Performance time: 6+2 mins.
+- Props, costumes, music, and visuals must be appropriate.
+- Offensive or inappropriate content is not permitted.
+- Judges' decision is final.
 
-**General Rule:** All participants must maintain fair play and proper conduct throughout the competition. The Tournament Officials' decision on any rule violation is final.
+**Faculty Incharge:** Aarathi Anil Kumar - 8301079845
 
 **Student Coordinators:**
-- Mohammed misba musthafa — 6366732699
-- Swayam — 7356925737
+- Sidharth Vijay - 9141013095
+- Madiha Fathima - 9035829935
 
 ---
 
-## 3. Load Till It Folds
-*Theme: "Strength Has a Limit — Find Yours"*
+## 7. REELGEAR — REEL MAKING
+*Lorem ipsum dolor sit amet*
 
-**Description:** A bridge-building and load-testing engineering challenge where teams design and construct a bridge model to be evaluated on innovation, strength, and design.
+**Team Size:** 2 participants in a team
 
-**Team Size:** Minimum 1, maximum 4 members per team (one bridge model per team)
+**Rules & Regulations:**
+- Capture and creatively showcase the major events and activities of Resonance 2026.
+- The reel should capture the energy, atmosphere, highlights, and overall fest experience.
+- Maximum duration: 60 seconds.
+- Only original footage captured during Resonance 2026 may be used.
+- Creative use of cinematography, music, transitions, storytelling, and editing is encouraged.
+- Submission details and the submission platform/email will be announced by the organizers.
+- Submission deadline: 2:00 PM.
+- Content must be appropriate and respectful.
+- Judges’ decision is final.
 
-**Materials Provided:** Popsicle sticks and thin cylindrical wooden sticks (if needed). Participants may bring additional materials.
+**Faculty Coordinator:**
+- Praveen Prakash DSouza - +91 8553213845
 
-**Material Restrictions:**
-- Allowed: various woods, paper, cardboard, newspaper, foam, rubber, string, thread, and other non-metallic materials
-- Prohibited: metal/metallic structural materials, including aluminium, steel, iron, copper, and metal wires/rods
-- Any unlisted material requires organizer approval
+**Event Coordinators:**
+- Reyan Samuel Dsouza - 8618782372
+- Arjun Acharya - 8867211141
 
-**Innovation Encouraged:**
-- Earthquake-resistant design
-- Corrosion-resistant material selection
-- Lightweight construction
-- Solar-powered lighting
-- Sustainable/recycled materials
-- Other creative engineering solutions (must be demonstrated in the bridge and explained in the poster/presentation)
+---
 
-**Evaluation Criteria:** Innovation, structural performance, creativity, material selection, and presentation
+## 3. Load Till It Folds — Build a Bridge
+*Presented by: SDG club*
 
-**General Rules:**
-- Bridges must be constructed within the specified competition time.
-- The final structure must comply with organizer-specified dimensions and construction requirements.
-- Organizers reserve the right to reject any material or design considered unsafe or unfair.
-- Rule violations may result in disqualification.
+**Team Size:** 1–4 participants in a team
 
-**Student Coordinators:**
-- Grace Dsouza — 7349152380
-- Mohammed safaf — 6363870898
+**Time allotted:** 11am to 2.30pm
+
+**Rules & Regulations:**
+- Each team must construct one bridge model.
+- Extra popsicle sticks and wooden sticks will be provided if required.
+- Metallic structural materials are strictly prohibited.
+- Evaluation is based on innovation, structural performance, creativity, material selection and presentation.
+
+**Event Coordinators:**
+- Mohammed Safaf: 6363870898
+- Grace Dsouza: 7349152380
 
 ---
 
@@ -111,66 +119,57 @@
 
 **Team Size:** 2–4 members
 
-**Requirements:**
-- One scientific/engineering project or working model per team
-- Participants must be able to explain and demonstrate their project to judges
-- Teams must bring all required materials/equipment unless otherwise specified
+**Rules & Regulations:**
+- Each team must present one scientific or engineering project/working model. Models can be Digital or Physical.
+- Participants must explain and demonstrate their project to the judges.
+- Plagiarism or copied projects without significant original contribution are not permitted.
+- Hazardous materials, explosives, weapons, and unsafe demonstrations are prohibited.
+- Participants must follow the allotted setup and presentation time.
+- Judges' decision is final.
+- A college can have multiple teams, but every team member should be from the same college.
+
+**Student Coordinators:**
+- Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com
+- Cyrus Shobith Pinto — 8147720409
+
+---
+
+## 5. KartKraft — Build a Car
+*Presented by: Hardware club*
+
+**Team Size:** 2 participants in a team
 
 **Rules & Regulations:**
-- Plagiarism or copied projects without significant original contribution are not allowed.
-- Hazardous materials, explosives, weapons, and unsafe demonstrations are strictly prohibited.
-- Participants must follow the allotted setup and presentation time.
-- Judges' decision is final and binding.
+- Participants must design and fabricate a remote-controlled kart.
+- Maximum dimensions: 25 cm × 20 cm × 15 cm.
+- Control may be through RF or Bluetooth.
+- Battery-powered only, with a maximum of 12V.
+- The chassis must be self-fabricated.
+- Pre-built RC chassis kits are not permitted.
+- The kart must clear the obstacle course while avoiding penalties.
 
-**Contact Person:** Aaron Kenneth Dsouza — 9945875331 — aaronkennethdsouzaed@gmail.com
-
----
-
-## 5. KartKraft (Build a Car)
-*"Craft Your Kart, Conquer the Track"*
-
-**Description:** A build-and-race challenge where teams design and fabricate a remote-controlled kart to navigate an obstacle course.
-
-**Specifications:**
-- **Base Material:** Any — must be self-fabricated; no pre-built RC chassis kits
-- **Maximum Dimensions:** 25 cm (L) × 20 cm (W) × 15 cm (H)
-- **Control Type:** RF or Bluetooth module (team's choice)
-- **Power:** Battery powered only, up to 12V
-
-**Challenge:** Clear all obstacles without incurring penalties.
-
-**Student Coordinators:**
-- Kenneth D'Souza — 6360048503
-- Henson pinto — 8971704535
+**Event Coordinators:**
+- Henson Pinto: 8971704535
+- Kenneth D'souza: 6360048503
 
 ---
 
-## 6. MindForge — Engineering Day Quiz Event
-*Presented by MindQuest*
+## 6. MindForge — Engineering Day Quiz
+*Presented by: Quiz Club*
 
-**Description:** An engineering-themed quiz event covering topics related to engineering, technology, and innovation.
+**Theme:** Engineering, Technology and Innovation
 
-**Eligibility:** Open to PU and Diploma students
+**Team Size:** 2 Participants in a team
 
-**Team Size:** Exactly 2 participants per team
-
-**Requirements:** Participants must carry a valid college/ID card and report at the venue 15–30 minutes before the event.
-
-**General Rules:**
-- Use of mobile phones, smartwatches, internet, books, notes, or any external assistance is strictly prohibited.
-- Participants must follow instructions from the Quizmaster and coordinators.
-- Any cheating or unfair assistance results in disqualification.
-
-**Scoring:**
-- Correct answers are awarded marks as specified for each round.
+**Rules & Regulations:**
+- Participants must carry a valid college/ID card.
+- Participants must report 15–30 minutes before the event.
+- Mobile phones, smartwatches, internet, books, notes and external assistance are prohibited.
+- Cheating or unfair assistance will result in disqualification.
 - Negative marking, if applicable, will be announced before the respective round.
-- Ties are resolved with a tie-breaker round.
+- Ties will be resolved through a tie-breaker round.
+- Quizmaster's decision is final.
 
-**Conduct:**
-- Participants must maintain discipline and sportsmanship throughout.
-- The Quizmaster's decision is final and binding.
-- Failure to follow rules may result in disqualification.
-
-**Student Coordinators:**
-- Ashwel Fernandes — 8147094413
-- Fida — 8138041984
+**Event Coordinators:**
+- Ashwel Fernandes: 8147094413
+- Fidha: 8138041984

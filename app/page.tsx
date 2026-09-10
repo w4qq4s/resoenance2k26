@@ -37,7 +37,7 @@ const events: EventItem[] = [
     contact: 'Shawn Peter Britto — 7483872220 / Chris Toyd Fernandes — 8767557525',
   },
   {
-    code: 'EVT-02', name: 'Cascade', category: 'TECHNICAL', time: 'TBA',
+    code: 'EVT-02', name: 'Cascade - Variety Entertainment', category: 'ENTERTAINMENT', time: 'TBA',
     subtitle: 'The Digital Awakening',
     description: 'The evolution of technology—from the first spark of innovation to the age of Artificial Intelligence.',
     teamSize: '8 — 10', eligibility: 'Open to all',

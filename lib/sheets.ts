@@ -30,13 +30,11 @@ export async function syncAllParticipantsToSheet() {
       })
     })
 
-    // 1. Clear the sheet
     await sheets.spreadsheets.values.clear({
       spreadsheetId: sheetId,
       range: 'Sheet1',
     })
 
-    // 2. Write the fresh data
     await sheets.spreadsheets.values.update({
       spreadsheetId: sheetId,
       range: 'Sheet1!A1',

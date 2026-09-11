@@ -3,6 +3,7 @@ import JudgeManager from './JudgeManager'
 import CriteriaManager from './CriteriaManager'
 import AuditLogViewer from './AuditLogViewer'
 import AdminExportControls from './AdminExportControls'
+import { SiteMetrics } from './SiteMetrics'
 
 export default async function AdminDashboard() {
   const judges = await db.user.findMany({
@@ -32,11 +33,14 @@ export default async function AdminDashboard() {
 
   return (
     <div className="space-y-16">
-      <div className="mb-12 border-l-2 border-gold pl-6 mt-12">
-        <h1 className="text-3xl font-display text-foreground mb-2 uppercase">
-          System <span className="text-gold">Admin</span>
-        </h1>
-        <p className="text-muted font-mono text-sm tracking-wide">Manage mission parameters, credentials, and track telemetry.</p>
+      <div className="mb-12 border-l-2 border-gold pl-6 mt-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h1 className="text-3xl font-display text-foreground mb-2 uppercase">
+            System <span className="text-gold">Admin</span>
+          </h1>
+          <p className="text-muted font-mono text-sm tracking-wide">Manage mission parameters, credentials, and track telemetry.</p>
+        </div>
+        <SiteMetrics />
       </div>
 
       <div className="space-y-4 pt-4 pb-8">

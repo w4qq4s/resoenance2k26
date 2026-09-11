@@ -3,6 +3,7 @@ import { Space_Grotesk, Space_Mono, Sora } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { EasterEgg } from '@/components/EasterEgg'
 import GlobalThemeToggle from '@/components/GlobalThemeToggle'
+import { ViewTracker } from '@/components/ViewTracker'
 import './globals.css'
 import "@uploadthing/react/styles.css"
 
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var key='resoenance-theme';var stored=localStorage.getItem(key);var theme=stored==='light'||stored==='dark'?stored:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){}})();` }} />
       </head>
       <body className={`${spaceGrotesk.variable} ${spaceMono.variable} ${sora.variable} antialiased`}>
+        <ViewTracker />
         <EasterEgg />
         {children}
         <GlobalThemeToggle />

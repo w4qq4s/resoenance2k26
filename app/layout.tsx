@@ -116,7 +116,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <EasterEgg />
         {children}
         <GlobalThemeToggle />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <Analytics />
       </body>
     </html>
   )

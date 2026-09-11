@@ -6,6 +6,7 @@ import { authOptions } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
+import { syncAllParticipantsToSheet } from '@/lib/sheets'
 
 const participantSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -183,6 +184,7 @@ export async function deleteTeam(data: { teamId: string }) {
   
   await logAdminAction(adminId, 'DELETE_TEAM', `Deleted team: ${team.teamName} (${team.teamCode})`)
   
+  syncAllParticipantsToSheet().catch(console.error)
   revalidatePath('/admin/teams')
   return { success: true }
 }
@@ -197,6 +199,7 @@ export async function removeParticipant(data: { participantId: string }) {
     await logAdminAction(adminId, 'REMOVE_PARTICIPANT', `Removed participant: ${participant.name} from team ${participant.teamId}`)
   }
   
+  syncAllParticipantsToSheet().catch(console.error)
   revalidatePath('/admin/teams')
   return { success: true }
 }
@@ -224,6 +227,7 @@ export async function addParticipant(data: { teamId: string, name: string, email
   
   await logAdminAction(adminId, 'ADD_PARTICIPANT', `Added participant ${data.name} to team ${data.teamId}`)
   
+  syncAllParticipantsToSheet().catch(console.error)
   revalidatePath('/admin/teams')
   return { success: true }
 }
@@ -272,6 +276,7 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
   
   await logAdminAction(adminId, 'CREATE_TEAM', `Created team ${data.teamName} for event ${event.code}`)
   
+  syncAllParticipantsToSheet().catch(console.error)
   revalidatePath('/admin/teams')
   return { success: true }
 }

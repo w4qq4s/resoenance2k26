@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { headers } from 'next/headers'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
+import { syncAllParticipantsToSheet } from '@/lib/sheets'
 
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
@@ -96,6 +97,9 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
       }
       throw e
     }
+
+    // Trigger Google Sheets sync in the background (fire-and-forget)
+    syncAllParticipantsToSheet().catch(console.error)
 
     return { success: true, teamCode: team.teamCode }
   } catch (error: any) {

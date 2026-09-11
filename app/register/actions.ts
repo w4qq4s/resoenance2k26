@@ -98,8 +98,8 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
       throw e
     }
 
-    // Trigger Google Sheets sync in the background (fire-and-forget)
-    syncAllParticipantsToSheet().catch(console.error)
+    // Await the Google Sheets sync so Vercel doesn't kill the background task
+    await syncAllParticipantsToSheet()
 
     return { success: true, teamCode: team.teamCode }
   } catch (error: any) {

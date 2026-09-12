@@ -16,9 +16,11 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (credentials?.qrToken) {
           try {
-            const decoded = jwt.verify(credentials.qrToken, process.env.NEXTAUTH_SECRET as string) as { judgeId: string }
+            const decoded = jwt.verify(credentials.qrToken, process.env.NEXTAUTH_SECRET as string) as { judgeId?: string, userId?: string }
+            const id = decoded.userId || decoded.judgeId
+            if (!id) return null
             const user = await db.user.findUnique({
-              where: { id: decoded.judgeId }
+              where: { id }
             })
             if (!user) return null
             return { id: user.id, email: user.email, role: user.role }

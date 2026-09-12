@@ -15,24 +15,27 @@ export async function GET(
     }
 
     const resolvedParams = await params
-    const judgeId = resolvedParams.id
+    const userId = resolvedParams.id
 
-    const judge = await db.user.findUnique({
-      where: { id: judgeId, role: 'JUDGE' }
+    const user = await db.user.findUnique({
+      where: { id: userId }
     })
 
-    if (!judge) {
-      return new NextResponse('Judge not found', { status: 404 })
+    if (!user || (user.role !== 'JUDGE' && user.role !== 'VOLUNTEER')) {
+      return new NextResponse('User not found or invalid role', { status: 404 })
     }
 
+
+
     const token = jwt.sign(
-      { judgeId },
+      { userId },
       process.env.NEXTAUTH_SECRET as string,
       { expiresIn: '12h' }
     )
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.soe-fest.in'
-    const loginUrl = `${baseUrl}/judge/qr-login?token=${token}`
+    const loginPath = user.role === 'VOLUNTEER' ? '/registrar/qr-login' : '/judge/qr-login'
+    const loginUrl = `${baseUrl}${loginPath}?token=${token}`
 
     return NextResponse.json({ url: loginUrl })
   } catch (error) {

@@ -11,7 +11,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<'ADMIN' | 'JUDGE' | 'VOLUNTEER'>('JUDGE')
-  const [qrModal, setQrModal] = useState<{ url: string, judgeId: string, judgeIndex: number, eventName: string } | null>(null)
+  const [qrModal, setQrModal] = useState<{ url: string, judgeId: string, judgeIndex: number, eventName: string, role: string } | null>(null)
   const [generatingQR, setGeneratingQR] = useState<string | false>(false)
 
   const handleCreateJudge = async (e: React.FormEvent) => {
@@ -132,17 +132,17 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  {judge.role === 'JUDGE' && (
+                  {(judge.role === 'JUDGE' || judge.role === 'VOLUNTEER') && (
                     <button
                       onClick={async () => {
                         setGeneratingQR(judge.id)
                         try {
-                          const res = await fetch(`/api/admin/judges/${judge.id}/qr`)
+                          const res = await fetch(`/api/admin/users/${judge.id}/qr`)
                           if (!res.ok) throw new Error('Failed to generate')
                           const data = await res.json()
                           if (data.url) {
-                            const eventName = judge.judgeAssignments[0]?.event?.name || 'All Events'
-                            setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName })
+                            const eventName = judge.role === 'VOLUNTEER' ? 'Global Dashboard' : (judge.judgeAssignments[0]?.event?.name || 'All Events')
+                            setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName, role: judge.role })
                           }
                         } catch (e) {
                           console.error(e)
@@ -231,7 +231,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
       {qrModal && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
           <div className="bg-surface border border-line p-8 max-w-sm w-full flex flex-col items-center">
-            <h3 className="text-gold text-lg tracking-widest uppercase text-center mb-6">Judge Login QR</h3>
+            <h3 className="text-gold text-lg tracking-widest uppercase text-center mb-6">{qrModal.role === 'VOLUNTEER' ? 'Volunteer' : 'Judge'} Login QR</h3>
             <div className="bg-white p-4 mb-6">
               <QRCodeCanvas
                 id="qr-canvas"
@@ -273,7 +273,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     pdf.text('RESOENANCE', w / 2, 40, { align: 'center' })
                     pdf.setFontSize(14)
                     pdf.setTextColor(100, 100, 100)
-                    pdf.text('OFFICIAL JUDGE CREDENTIALS', w / 2, 50, { align: 'center' })
+                    pdf.text(`OFFICIAL ${qrModal.role === 'VOLUNTEER' ? 'VOLUNTEER' : 'JUDGE'} CREDENTIALS`, w / 2, 50, { align: 'center' })
 
                     // Divider
                     pdf.setLineWidth(0.5)
@@ -286,7 +286,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     pdf.setTextColor(0, 0, 0)
                     pdf.text(`EVENT   : ${qrModal.eventName.toUpperCase()}`, 40, 72)
                     pdf.text(`STATUS  : ACTIVE`, 40, 79)
-                    pdf.text(`ROLE    : ADJUDICATOR`, 40, 86)
+                    pdf.text(`ROLE    : ${qrModal.role === 'VOLUNTEER' ? 'REGISTRAR' : 'ADJUDICATOR'}`, 40, 86)
 
                     // Telemetry (Aligned to the right margin safely)
                     pdf.setFontSize(10)

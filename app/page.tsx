@@ -85,7 +85,7 @@ const events: EventItem[] = [
       'Evaluation is based on innovation, structural performance, creativity, material selection and presentation.',
     ],
     contact: 'Mohammed Safaf — 6363870898 / Grace Dsouza — 7349152380',
-    facultyCoordinator: 'Geetha M Pinto — +919448105267'
+    facultyCoordinator: 'Priya George — +917676880737'
   },
   {
     code: 'EVT-04', name: 'Event Horizon', category: 'SCIENCE', time: 'TBA',

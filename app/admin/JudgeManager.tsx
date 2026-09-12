@@ -10,7 +10,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
   const [error, setError] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [role, setRole] = useState<'ADMIN' | 'JUDGE'>('JUDGE')
+  const [role, setRole] = useState<'ADMIN' | 'JUDGE' | 'VOLUNTEER'>('JUDGE')
   const [qrModal, setQrModal] = useState<{ url: string, judgeId: string, judgeIndex: number, eventName: string } | null>(null)
   const [generatingQR, setGeneratingQR] = useState<string | false>(false)
 
@@ -97,6 +97,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
             >
               <option value="JUDGE">JUDGE</option>
               <option value="ADMIN">ADMIN</option>
+              <option value="VOLUNTEER">VOLUNTEER</option>
             </select>
           </div>
           <button
@@ -122,8 +123,8 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
             <div key={judge.id} className="border border-line bg-surface/80 p-6 flex flex-col">
               <div className="flex items-start justify-between mb-4 border-b border-line pb-4">
                 <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${judge.role === 'ADMIN' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 'bg-gold/20 text-gold border-gold/30'}`}>
-                    {judge.role === 'ADMIN' ? 'A' : 'J'}
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${judge.role === 'ADMIN' ? 'bg-red-400/20 text-red-400 border-red-400/30' : judge.role === 'VOLUNTEER' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 'bg-gold/20 text-gold border-gold/30'}`}>
+                    {judge.role === 'ADMIN' ? 'A' : judge.role === 'VOLUNTEER' ? 'V' : 'J'}
                   </div>
                   <div>
                     <h3 className="text-foreground tracking-wide">{judge.email}</h3>

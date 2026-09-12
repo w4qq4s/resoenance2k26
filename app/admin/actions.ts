@@ -38,7 +38,7 @@ async function logAdminAction(userId: string, action: string, details: string) {
 }
 
 // Added role parameter to support multi-admin
-export async function createUserAccount(data: { email: string, passwordRaw: string, role: 'ADMIN' | 'JUDGE' }) {
+export async function createUserAccount(data: { email: string, passwordRaw: string, role: 'ADMIN' | 'JUDGE' | 'VOLUNTEER' }) {
   const adminId = await checkAdmin()
   
   const existing = await db.user.findUnique({ where: { email: data.email } })

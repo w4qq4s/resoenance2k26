@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { getParticipants, toggleParticipantCheckIn } from './actions'
+import RegisterForm from '../register/form'
 
 type Participant = {
   id: string
@@ -21,11 +22,12 @@ type Participant = {
   }
 }
 
-export default function ClientDashboard() {
+export default function ClientDashboard({ events }: { events?: any[] }) {
   const [query, setQuery] = useState('')
   const [participants, setParticipants] = useState<Participant[]>([])
   const [loading, setLoading] = useState(false)
   const [debouncedQuery, setDebouncedQuery] = useState('')
+  const [showRegistrationModal, setShowRegistrationModal] = useState(false)
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -53,7 +55,7 @@ export default function ClientDashboard() {
     const original = [...participants]
     // Optimistic UI update
     setParticipants(pts => pts.map(p => p.id === id ? { ...p, checkedIn: !currentStatus } : p))
-    
+
     const res = await toggleParticipantCheckIn(id, !currentStatus)
     if (res?.error) {
       // Revert if error
@@ -71,17 +73,22 @@ export default function ClientDashboard() {
           </h1>
           <p className="text-muted font-mono text-sm tracking-wide">Search for participants to mark their attendance.</p>
         </div>
+        <button
+          onClick={() => setShowRegistrationModal(true)}
+          className="bg-gold text-black px-6 py-3 font-bold tracking-widest uppercase text-xs hover:bg-white transition-colors border border-gold"
+        >
+          NEW ON-SPOT REGISTRATION
+        </button>
       </div>
 
       <div className="w-full max-w-xl relative">
-        <input 
+        <input
           type="text"
           placeholder="Search by name, team name, or team code..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="w-full bg-surface border border-line p-4 pl-12 text-foreground focus:border-gold outline-none transition-colors"
         />
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gold">🔍</span>
       </div>
 
       <div className="bg-surface border border-line overflow-x-auto">
@@ -122,13 +129,12 @@ export default function ClientDashboard() {
                     <div className="text-muted">{p.parentsContactNumber || 'N/A'}</div>
                   </td>
                   <td className="p-4 text-right">
-                    <button 
+                    <button
                       onClick={() => handleCheckIn(p.id, p.checkedIn)}
-                      className={`px-4 py-2 text-[10px] tracking-widest uppercase border transition-colors ${
-                        p.checkedIn 
-                        ? 'border-gold bg-gold/10 text-gold hover:bg-gold/20' 
+                      className={`px-4 py-2 text-[10px] tracking-widest uppercase border transition-colors ${p.checkedIn
+                        ? 'border-gold bg-gold/10 text-gold hover:bg-gold/20'
                         : 'border-line text-muted hover:border-gold hover:text-gold'
-                      }`}
+                        }`}
                     >
                       {p.checkedIn ? 'CHECKED IN' : 'CHECK IN'}
                     </button>
@@ -139,6 +145,41 @@ export default function ClientDashboard() {
           </tbody>
         </table>
       </div>
+
+      {showRegistrationModal && (
+        <div className="fixed inset-0 bg-black/90 z-50 overflow-y-auto flex items-start justify-center pt-20 pb-20 px-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-4xl bg-surface border border-line p-8 shadow-2xl">
+            <button 
+              onClick={() => setShowRegistrationModal(false)}
+              className="absolute top-6 right-6 text-muted hover:text-white transition-colors"
+            >
+              <span className="text-xs tracking-widest uppercase">CLOSE [X]</span>
+            </button>
+            
+            <div className="mb-8 border-l-2 border-gold pl-4">
+              <h2 className="text-2xl font-display text-foreground uppercase">On-Spot <span className="text-gold">Registration</span></h2>
+              <p className="text-xs text-muted font-mono tracking-widest mt-1">REGISTER A NEW TEAM IMMEDIATELY</p>
+            </div>
+            
+            {events ? (
+              <RegisterForm 
+                events={events} 
+                onSuccess={() => {
+                  // Wait a short delay to let them see the success message
+                  setTimeout(() => {
+                    setShowRegistrationModal(false)
+                    // Trigger a refresh of participants by causing a re-fetch
+                    setDebouncedQuery(q => q + ' ')
+                    setTimeout(() => setDebouncedQuery(query), 100)
+                  }, 1500)
+                }} 
+              />
+            ) : (
+              <p className="text-red-400">Error loading events. Please refresh the page.</p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

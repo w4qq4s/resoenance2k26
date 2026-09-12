@@ -28,7 +28,7 @@ type FormValues = z.infer<typeof registrationSchema>
 
 const emptyParticipant = () => ({ name: "", email: "", phone: "", collegeId: "", course: "", year: "", parentsName: "", parentsContactNumber: "" })
 
-export default function RegisterForm({ events }: { events: any[] }) {
+export default function RegisterForm({ events, onSuccess }: { events: any[], onSuccess?: () => void }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successCode, setSuccessCode] = useState<string | null>(null)
@@ -81,6 +81,8 @@ export default function RegisterForm({ events }: { events: any[] }) {
       setError(res.error)
     } else if (res.success && res.teamCode) {
       setSuccessCode(res.teamCode)
+      // Call onSuccess to allow modal to close or parent component to refresh
+      if (onSuccess) onSuccess()
     }
     setLoading(false)
   }

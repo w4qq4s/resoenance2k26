@@ -112,7 +112,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
 
       <section>
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl text-gold tracking-widest uppercase">Active Judges ({judges.length})</h2>
+          <h2 className="text-xl text-gold tracking-widest uppercase">Active Accounts ({judges.length})</h2>
           <div className="flex gap-2">
             <button onClick={() => handleExport('csv')} className="text-[9px] text-gold border border-gold/30 px-3 py-1 hover:bg-gold hover:text-black transition-colors uppercase tracking-widest">CSV</button>
             <button onClick={() => handleExport('pdf')} className="text-[9px] text-gold border border-gold/30 px-3 py-1 hover:bg-gold hover:text-black transition-colors uppercase tracking-widest">PDF</button>
@@ -123,37 +123,39 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
             <div key={judge.id} className="border border-line bg-surface/80 p-6 flex flex-col">
               <div className="flex items-start justify-between mb-4 border-b border-line pb-4">
                 <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${judge.role === 'ADMIN' ? 'bg-red-400/20 text-red-400 border-red-400/30' : judge.role === 'VOLUNTEER' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 'bg-gold/20 text-gold border-gold/30'}`}>
+                  <div className={`w-8 h-8 rounded-full flex shrink-0 items-center justify-center border ${judge.role === 'ADMIN' ? 'bg-red-400/20 text-red-400 border-red-400/30' : judge.role === 'VOLUNTEER' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 'bg-gold/20 text-gold border-gold/30'}`}>
                     {judge.role === 'ADMIN' ? 'A' : judge.role === 'VOLUNTEER' ? 'V' : 'J'}
                   </div>
                   <div>
-                    <h3 className="text-foreground tracking-wide">{judge.email}</h3>
+                    <h3 className="text-foreground tracking-wide break-all">{judge.email}</h3>
                     <p className="text-[10px] text-muted tracking-widest uppercase mt-1">ID: {judge.id.substring(0, 8)} • {judge.role}</p>
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  <button
-                    onClick={async () => {
-                      setGeneratingQR(judge.id)
-                      try {
-                        const res = await fetch(`/api/admin/judges/${judge.id}/qr`)
-                        if (!res.ok) throw new Error('Failed to generate')
-                        const data = await res.json()
-                        if (data.url) {
-                          const eventName = judge.judgeAssignments[0]?.event?.name || 'All Events'
-                          setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName })
+                  {judge.role === 'JUDGE' && (
+                    <button
+                      onClick={async () => {
+                        setGeneratingQR(judge.id)
+                        try {
+                          const res = await fetch(`/api/admin/judges/${judge.id}/qr`)
+                          if (!res.ok) throw new Error('Failed to generate')
+                          const data = await res.json()
+                          if (data.url) {
+                            const eventName = judge.judgeAssignments[0]?.event?.name || 'All Events'
+                            setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName })
+                          }
+                        } catch (e) {
+                          console.error(e)
+                          alert('Failed to generate QR code')
                         }
-                      } catch (e) {
-                        console.error(e)
-                        alert('Failed to generate QR code')
-                      }
-                      setGeneratingQR(false)
-                    }}
-                    disabled={generatingQR === judge.id}
-                    className="text-[10px] text-cyan/70 hover:text-cyan transition-colors uppercase tracking-widest"
-                  >
-                    {generatingQR === judge.id ? 'GENERATING...' : 'SHOW LOGIN QR'}
-                  </button>
+                        setGeneratingQR(false)
+                      }}
+                      disabled={generatingQR === judge.id}
+                      className="text-[10px] text-cyan/70 hover:text-cyan transition-colors uppercase tracking-widest"
+                    >
+                      {generatingQR === judge.id ? 'GENERATING...' : 'SHOW LOGIN QR'}
+                    </button>
+                  )}
                   <button
                     onClick={() => handleDelete(judge.id)}
                     disabled={loading === judge.id}
@@ -165,48 +167,61 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
               </div>
 
               <div className="flex-1 space-y-4">
-                <div>
-                  <h4 className="text-[10px] text-gold tracking-widest uppercase mb-2">Assigned Events</h4>
-                  {judge.judgeAssignments.length === 0 ? (
-                    <p className="text-xs text-muted">No assignments yet.</p>
-                  ) : (
-                    <ul className="space-y-2">
-                      {judge.judgeAssignments.map((assignment: any) => (
-                        <li key={assignment.event.id} className="flex justify-between items-center text-xs bg-background p-2 border border-line">
-                          <span>{assignment.event.code} - {assignment.event.name}</span>
-                          <button onClick={() => handleRevoke(judge.id, assignment.event.id)} className="text-red-400 hover:text-red-300">REVOKE</button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                {judge.role === 'JUDGE' ? (
+                  <>
+                    <div>
+                      <h4 className="text-[10px] text-gold tracking-widest uppercase mb-2">Assigned Events</h4>
+                      {judge.judgeAssignments.length === 0 ? (
+                        <p className="text-xs text-muted">No assignments yet.</p>
+                      ) : (
+                        <ul className="space-y-2">
+                          {judge.judgeAssignments.map((assignment: any) => (
+                            <li key={assignment.event.id} className="flex justify-between items-center text-xs bg-background p-2 border border-line">
+                              <span>{assignment.event.code} - {assignment.event.name}</span>
+                              <button onClick={() => handleRevoke(judge.id, assignment.event.id)} className="text-red-400 hover:text-red-300">REVOKE</button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
 
-                <div className="pt-4 mt-4 border-t border-line/50">
-                  <h4 className="text-[10px] text-muted tracking-widest uppercase mb-2">Assign to Event</h4>
-                  <div className="flex gap-2">
-                    <select
-                      id={`select-${judge.id}`}
-                      className="flex-1 bg-background border border-line p-2 text-xs outline-none focus:border-gold"
-                    >
-                      <option value="">Select Event...</option>
-                      {events.filter(e => !judge.judgeAssignments.some((a: any) => a.eventId === e.id)).map(e => (
-                        <option key={e.id} value={e.id}>{e.code} - {e.name}</option>
-                      ))}
-                    </select>
-                    <button
-                      onClick={() => {
-                        const select = document.getElementById(`select-${judge.id}`) as HTMLSelectElement
-                        if (select.value) {
-                          handleAssign(judge.id, select.value)
-                          select.value = ''
-                        }
-                      }}
-                      className="bg-line px-4 hover:bg-gold hover:text-black transition-colors text-xs"
-                    >
-                      ASSIGN
-                    </button>
+                    <div className="pt-4 mt-4 border-t border-line/50">
+                      <h4 className="text-[10px] text-muted tracking-widest uppercase mb-2">Assign to Event</h4>
+                      <div className="flex gap-2">
+                        <select
+                          id={`select-${judge.id}`}
+                          className="flex-1 bg-background border border-line p-2 text-xs outline-none focus:border-gold"
+                        >
+                          <option value="">Select Event...</option>
+                          {events.filter(e => !judge.judgeAssignments.some((a: any) => a.eventId === e.id)).map(e => (
+                            <option key={e.id} value={e.id}>{e.code} - {e.name}</option>
+                          ))}
+                        </select>
+                        <button
+                          onClick={() => {
+                            const select = document.getElementById(`select-${judge.id}`) as HTMLSelectElement
+                            if (select.value) {
+                              handleAssign(judge.id, select.value)
+                              select.value = ''
+                            }
+                          }}
+                          className="bg-line px-4 hover:bg-gold hover:text-black transition-colors text-xs"
+                        >
+                          ASSIGN
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div>
+                    <h4 className="text-[10px] text-muted tracking-widest uppercase mb-2">Access Level</h4>
+                    <p className="text-xs text-muted bg-background border border-line p-2">
+                      {judge.role === 'VOLUNTEER' 
+                        ? 'Global Dashboard Access. Can check-in any participant.' 
+                        : 'System Administrator. Full clearance.'}
+                    </p>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           ))}

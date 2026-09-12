@@ -27,6 +27,14 @@ async function checkAdmin() {
   return session.user.id
 }
 
+async function checkAdminOrVolunteer() {
+  const session = await getServerSession(authOptions)
+  if (!session || (session.user.role !== 'ADMIN' && session.user.role !== 'VOLUNTEER')) {
+    throw new Error('Unauthorized')
+  }
+  return session.user.id
+}
+
 async function logAdminAction(userId: string, action: string, details: string) {
   await db.auditLog.create({
     data: {
@@ -177,7 +185,7 @@ export async function deleteJudge(data: { userId: string }) {
 }
 
 export async function deleteTeam(data: { teamId: string }) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
   const team = await db.team.findUnique({ where: { id: data.teamId }})
   
   if (!team) return { error: 'Team not found' }
@@ -192,7 +200,7 @@ export async function deleteTeam(data: { teamId: string }) {
 }
 
 export async function removeParticipant(data: { participantId: string }) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
   const participant = await db.participant.findUnique({ where: { id: data.participantId }})
   
   await db.participant.delete({ where: { id: data.participantId } })
@@ -207,7 +215,7 @@ export async function removeParticipant(data: { participantId: string }) {
 }
 
 export async function addParticipant(data: { teamId: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
 
   // M-5: Validate participant fields
   const parsed = participantSchema.safeParse(data)
@@ -237,7 +245,7 @@ export async function addParticipant(data: { teamId: string, name: string, email
 }
 
 export async function adminCreateTeam(data: { eventId: string, teamName: string, participants: any[] }) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
   
   const event = await db.event.findUnique({ where: { id: data.eventId } })
   if (!event) return { error: 'Event not found' }
@@ -286,7 +294,7 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
 }
 
 export async function updateTeamDetails(teamId: string, data: { teamName: string }) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
   
   if (!data.teamName.trim()) {
     return { error: 'Team name cannot be empty' }
@@ -307,7 +315,7 @@ export async function updateTeamDetails(teamId: string, data: { teamName: string
 }
 
 export async function updateParticipantDetails(participantId: string, data: any) {
-  const adminId = await checkAdmin()
+  const adminId = await checkAdminOrVolunteer()
   
   const parsed = participantSchema.safeParse(data)
   if (!parsed.success) {

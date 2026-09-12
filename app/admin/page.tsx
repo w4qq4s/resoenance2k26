@@ -7,7 +7,6 @@ import { SiteMetrics } from './SiteMetrics'
 
 export default async function AdminDashboard() {
   const judges = await db.user.findMany({
-    where: { role: 'JUDGE' },
     include: {
       judgeAssignments: {
         include: { event: true }

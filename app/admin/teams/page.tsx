@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import TeamManager from './TeamManager'
+import TeamManager from '@/components/TeamManager'
 import ExportParticipants from './ExportParticipants'
 
 export default async function AdminTeams() {

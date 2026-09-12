@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam, updateTeamDetails, updateParticipantDetails } from '../actions'
+import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam, updateTeamDetails, updateParticipantDetails } from '@/app/admin/actions'
 
 type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }
 type Team = { id: string, teamCode: string, teamName: string, participants: Participant[] }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo, useDeferredValue } from 'react'
 import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam, updateTeamDetails, updateParticipantDetails } from '@/app/admin/actions'
 
 type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }
@@ -10,6 +10,8 @@ type Event = { id: string, code: string, name: string, teamSizeMin: number, team
 export default function TeamManager({ events }: { events: Event[] }) {
   const [loading, setLoading] = useState<string | boolean>(false)
   const [error, setError] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+  const deferredSearchQuery = useDeferredValue(searchQuery)
   
   // State for adding a participant
   const [addingToTeam, setAddingToTeam] = useState<string | null>(null)
@@ -90,6 +92,27 @@ export default function TeamManager({ events }: { events: Event[] }) {
     setLoading(false)
   }
 
+  const filteredEvents = useMemo(() => {
+    const query = deferredSearchQuery.toLowerCase().trim()
+    if (!query) return events
+
+    return events.map(event => {
+      const filteredTeams = event.teams.filter(team => {
+        const matchTeamName = team.teamName.toLowerCase().includes(query)
+        const matchTeamCode = team.teamCode.toLowerCase().includes(query)
+        const matchParticipant = team.participants.some(p => 
+          p.name.toLowerCase().includes(query) ||
+          p.email.toLowerCase().includes(query) ||
+          p.phone.includes(query) ||
+          p.collegeId.toLowerCase().includes(query)
+        )
+        return matchTeamName || matchTeamCode || matchParticipant
+      })
+
+      return { ...event, teams: filteredTeams }
+    }).filter(event => event.teams.length > 0)
+  }, [events, deferredSearchQuery])
+
   return (
     <div className="space-y-12">
       {error && (
@@ -99,7 +122,17 @@ export default function TeamManager({ events }: { events: Event[] }) {
         </div>
       )}
 
-      {events.map(event => (
+      <div className="mb-8">
+        <input 
+          type="text" 
+          placeholder="Search by team name, code, or participant..." 
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.target.value)}
+          className="w-full bg-surface border border-line p-4 text-foreground focus:border-gold outline-none font-mono text-sm tracking-widest uppercase placeholder:text-muted/50"
+        />
+      </div>
+
+      {filteredEvents.map(event => (
         <section key={event.id} className="border border-line bg-surface/80 p-6 shadow-2xl">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-line">
             <h2 className="text-xl text-gold tracking-widest uppercase break-all">

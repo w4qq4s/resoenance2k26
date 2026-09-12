@@ -101,17 +101,17 @@ export default function TeamManager({ events }: { events: Event[] }) {
 
       {events.map(event => (
         <section key={event.id} className="border border-line bg-surface/80 p-6 shadow-2xl">
-          <div className="flex justify-between items-center mb-6 pb-4 border-b border-line">
-            <h2 className="text-xl text-gold tracking-widest uppercase">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-line">
+            <h2 className="text-xl text-gold tracking-widest uppercase break-all">
               {event.code} // {event.name}
             </h2>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
               <span className="text-xs text-muted tracking-widest uppercase">{event.teams.length} Teams</span>
               <button 
                 onClick={() => creatingTeamFor === event.id ? setCreatingTeamFor(null) : initCreateTeam(event)}
                 className="text-[10px] bg-gold/10 text-gold border border-gold px-3 py-1 hover:bg-gold hover:text-black transition-colors tracking-widest uppercase"
               >
-                {creatingTeamFor === event.id ? 'CANCEL NEW TEAM' : '+ NEW TEAM'}
+                {creatingTeamFor === event.id ? 'CANCEL' : '+ NEW TEAM'}
               </button>
             </div>
           </div>
@@ -145,19 +145,19 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   ))}
                 </div>
 
-                <div className="flex gap-2 pt-2">
+                <div className="flex flex-col sm:flex-row gap-2 pt-2">
                   {newTeam.participants.length < event.teamSizeMax && (
-                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: [...newTeam.participants, { name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' }]})} className="text-[10px] bg-line/10 text-muted border border-line px-4 py-2 hover:text-foreground tracking-widest uppercase transition-colors">
-                      + Add Another Member
+                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: [...newTeam.participants, { name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' }]})} className="text-[10px] bg-line/10 text-muted border border-line px-4 py-2 hover:text-foreground tracking-widest uppercase transition-colors w-full sm:w-auto">
+                      + Add Member
                     </button>
                   )}
                   {newTeam.participants.length > event.teamSizeMin && (
-                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: newTeam.participants.slice(0, -1)})} className="text-[10px] text-red-400 border border-red-400/30 px-4 py-2 hover:bg-red-400/10 tracking-widest uppercase transition-colors">
-                      - Remove Last
+                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: newTeam.participants.slice(0, -1)})} className="text-[10px] text-red-400 border border-red-400/30 px-4 py-2 hover:bg-red-400/10 tracking-widest uppercase transition-colors w-full sm:w-auto">
+                      - Remove
                     </button>
                   )}
-                  <div className="flex-1"></div>
-                  <button type="submit" disabled={loading === `create-${event.id}`} className="text-[10px] bg-gold text-black px-6 py-2 tracking-widest uppercase font-bold hover:bg-white transition-colors">
+                  <div className="hidden sm:block flex-1"></div>
+                  <button type="submit" disabled={loading === `create-${event.id}`} className="text-[10px] bg-gold text-black px-6 py-2 tracking-widest uppercase font-bold hover:bg-white transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                     {loading === `create-${event.id}` ? 'CREATING...' : 'CREATE TEAM'}
                   </button>
                 </div>
@@ -174,17 +174,17 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   <div className="absolute top-0 left-0 w-1 h-full bg-line group-hover:bg-gold/50 transition-colors" />
                   
                   {/* Team Header */}
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
+                  <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
+                    <div className="w-full sm:w-auto">
                       {editingTeam === team.id ? (
-                        <form onSubmit={e => handleUpdateTeam(e, team.id)} className="flex items-center gap-2 mb-1">
-                          <input required value={editTeamName} onChange={e => setEditTeamName(e.target.value)} className="bg-surface border border-line p-1 text-xs text-foreground focus:border-gold outline-none" />
+                        <form onSubmit={e => handleUpdateTeam(e, team.id)} className="flex items-center gap-2 mb-1 w-full">
+                          <input required value={editTeamName} onChange={e => setEditTeamName(e.target.value)} className="bg-surface border border-line p-1 text-xs text-foreground focus:border-gold outline-none w-full sm:w-auto" />
                           <button type="submit" disabled={loading === `editTeam-${team.id}`} className="text-[10px] text-gold border border-gold/30 px-2 py-1 hover:bg-gold/10">SAVE</button>
                           <button type="button" onClick={() => setEditingTeam(null)} className="text-[10px] text-muted border border-line px-2 py-1 hover:text-foreground">CANCEL</button>
                         </form>
                       ) : (
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-foreground tracking-widest uppercase text-sm font-bold">{team.teamName}</h3>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="text-foreground tracking-widest uppercase text-sm font-bold break-all">{team.teamName}</h3>
                           <button onClick={() => { setEditingTeam(team.id); setEditTeamName(team.teamName) }} className="text-[10px] text-muted hover:text-gold uppercase tracking-widest">Edit</button>
                         </div>
                       )}
@@ -193,7 +193,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
 
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between w-full sm:w-auto gap-2 border-t border-line sm:border-0 pt-2 sm:pt-0 mt-2 sm:mt-0">
                       <span className="text-[10px] text-muted tracking-widest bg-surface px-2 py-1 border border-line uppercase">
                         {team.participants.length} / {event.teamSizeMax} Mbrs
                       </span>
@@ -242,10 +242,10 @@ export default function TeamManager({ events }: { events: Event[] }) {
                                 Remove
                               </button>
                             </div>
-                            <div className="grid grid-cols-2 gap-2 text-[10px] text-muted tracking-wider">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-muted tracking-wider break-all">
                               <p>ID: <span className="text-gold/80">{p.collegeId}</span></p>
                               <p>PH: <span className="text-foreground/80">{p.phone}</span></p>
-                              <p className="col-span-2">EM: <span className="text-foreground/80 lowercase">{p.email}</span></p>
+                              <p className="sm:col-span-2">EM: <span className="text-foreground/80 lowercase">{p.email}</span></p>
                               <p>STREAM: <span className="text-foreground/80">{p.course}</span></p>
                               <p>YEAR: <span className="text-foreground/80">{p.year}</span></p>
                               <p>PRNT NAME: <span className="text-foreground/80">{p.parentsName}</span></p>
@@ -270,9 +270,9 @@ export default function TeamManager({ events }: { events: Event[] }) {
                         <input placeholder="Parent's Name" value={newPart.parentsName} onChange={e=>setNewPart({...newPart, parentsName: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-1" />
                         <input placeholder="Parent's Contact" value={newPart.parentsContactNumber} onChange={e=>setNewPart({...newPart, parentsContactNumber: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-2" />
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <button type="submit" disabled={loading === `add-${team.id}`} className="flex-1 text-[10px] bg-gold/10 text-gold border border-gold/30 hover:bg-gold hover:text-black py-2 tracking-widest uppercase transition-colors">
-                          {loading === `add-${team.id}` ? 'Saving...' : 'Save Member'}
+                          {loading === `add-${team.id}` ? 'Saving...' : 'Save'}
                         </button>
                         <button type="button" onClick={() => setAddingToTeam(null)} className="flex-1 text-[10px] bg-line/20 text-muted border border-line hover:text-foreground py-2 tracking-widest uppercase transition-colors">
                           Cancel

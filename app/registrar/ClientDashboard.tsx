@@ -148,22 +148,22 @@ export default function ClientDashboard({ events }: { events?: any[] }) {
 
       {showRegistrationModal && (
         <div className="fixed inset-0 bg-black/90 z-50 overflow-y-auto flex items-start justify-center pt-20 pb-20 px-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-4xl bg-surface border border-line p-8 shadow-2xl">
-            <button 
+          <div className="relative w-full max-w-4xl bg-surface border border-line p-4 sm:p-8 shadow-2xl">
+            <button
               onClick={() => setShowRegistrationModal(false)}
               className="absolute top-6 right-6 text-muted hover:text-white transition-colors"
             >
-              <span className="text-xs tracking-widest uppercase">CLOSE [X]</span>
+              <span className="text-xs tracking-widest uppercase">[X]</span>
             </button>
-            
+
             <div className="mb-8 border-l-2 border-gold pl-4">
               <h2 className="text-2xl font-display text-foreground uppercase">On-Spot <span className="text-gold">Registration</span></h2>
               <p className="text-xs text-muted font-mono tracking-widest mt-1">REGISTER A NEW TEAM IMMEDIATELY</p>
             </div>
-            
+
             {events ? (
-              <RegisterForm 
-                events={events} 
+              <RegisterForm
+                events={events}
                 onSuccess={() => {
                   // Wait a short delay to let them see the success message
                   setTimeout(() => {
@@ -172,7 +172,7 @@ export default function ClientDashboard({ events }: { events?: any[] }) {
                     setDebouncedQuery(q => q + ' ')
                     setTimeout(() => setDebouncedQuery(query), 100)
                   }, 1500)
-                }} 
+                }}
               />
             ) : (
               <p className="text-red-400">Error loading events. Please refresh the page.</p>

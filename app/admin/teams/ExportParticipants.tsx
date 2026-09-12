@@ -65,7 +65,7 @@ export default function ExportParticipants({ events }: { events: Event[] }) {
       {isExporting && (
         <span className="absolute -top-6 text-gold text-[10px] uppercase tracking-widest animate-pulse">Fetching Data...</span>
       )}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
         <select 
           value={selectedEventId}
           onChange={(e) => setSelectedEventId(e.target.value)}

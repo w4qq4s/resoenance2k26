@@ -78,15 +78,15 @@
 - Praveen Prakash DSouza - +91 8553213845
 
 **Event Coordinators:**
-- Reyan Samuel Dsouza - 8618782372
-- Arjun Acharya - 8867211141
+- Preemal Simona Pinto - 8147231555
+- Sancia Dcosta - 8867434654
 
 ---
 
 ## 3. Load Till It Folds — Build a Bridge
 *Presented by: SDG club*
 
-**Team Size:** 1–4 participants in a team
+**Team Size:** 2–4 participants in a team
 
 **Time allotted:** 11am to 2.30pm
 

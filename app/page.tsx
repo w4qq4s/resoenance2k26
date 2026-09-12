@@ -69,14 +69,14 @@ const events: EventItem[] = [
       'Content must be appropriate and respectful.',
       'Judges’ decision is final.',
     ],
-    contact: 'Reyan Samuel Dsouza — 8618782372 / Arjun Acharya — 8867211141',
+    contact: 'Preemal Simona Pinto — 8147231555 / Sancia Dcosta — 8867434654',
     facultyCoordinator: 'Praveen Prakash DSouza — +91 8553213845',
   },
   {
     code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm',
     subtitle: 'Presented by: SDG club',
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
-    teamSize: '1 — 4', eligibility: 'Open to all',
+    teamSize: '2 — 4', eligibility: 'Open to all',
     rules: [
       'All the required materials including sticks are to be brought by the participants.',
       'Each team must construct one bridge model.',

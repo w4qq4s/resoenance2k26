@@ -403,7 +403,7 @@ export default function Page() {
         <ArrowUp size={16} strokeWidth={2.25} />
         TOP
       </button>
-      <footer><span>RESOENANCE / 024-A</span><span>School of Engineering, St Aloysius Deemed to be University</span><span>DESIGNED & BUILT BY <b className="colophon-name">WAQQAS HEJAZI</b></span><span>ALL SIGNALS RESERVED © 2026</span></footer>
+      <footer><span>RESOENANCE / 024-A</span><span>School of Engineering, St Aloysius Deemed to be University</span><span>DESIGNED & BUILT BY <a href="https://www.waqqasec.online/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors underline decoration-transparent hover:decoration-gold underline-offset-4"><b className="colophon-name">WAQQAS HEJAZI</b></a>, <a href="https://hackohol1cs.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors underline decoration-gold/50 hover:decoration-white underline-offset-4">HACKOHOLICS</a></span><span>ALL SIGNALS RESERVED © 2026</span></footer>
     </main>
   )
 }

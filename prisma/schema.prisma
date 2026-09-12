@@ -39,15 +39,18 @@ model Team {
 }
 
 model Participant {
-  id        String @id @default(cuid())
-  teamId    String
-  team      Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  name      String
-  email     String
-  phone     String
-  collegeId String
-  course    String @default("")
-  year      String @default("")
+  id                   String  @id @default(cuid())
+  teamId               String
+  team                 Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  name                 String
+  email                String
+  phone                String
+  collegeId            String
+  course               String  @default("")
+  year                 String  @default("")
+  parentsName          String  @default("")
+  parentsContactNumber String  @default("")
+  checkedIn            Boolean @default(false)
 
   @@index([teamId])
 }
@@ -67,6 +70,7 @@ model User {
 enum Role {
   ADMIN
   JUDGE
+  VOLUNTEER
 }
 
 model JudgeAssignment {

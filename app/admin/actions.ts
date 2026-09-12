@@ -15,6 +15,8 @@ const participantSchema = z.object({
   collegeId: z.string().min(2, 'College/University required'),
   course: z.string().min(2, 'Course/Stream required'),
   year: z.string().min(1, 'Year required'),
+  parentsName: z.string().optional(),
+  parentsContactNumber: z.string().optional(),
 })
 
 async function checkAdmin() {
@@ -204,7 +206,7 @@ export async function removeParticipant(data: { participantId: string }) {
   return { success: true }
 }
 
-export async function addParticipant(data: { teamId: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string }) {
+export async function addParticipant(data: { teamId: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }) {
   const adminId = await checkAdmin()
 
   // M-5: Validate participant fields
@@ -222,6 +224,8 @@ export async function addParticipant(data: { teamId: string, name: string, email
       collegeId: parsed.data.collegeId,
       course: parsed.data.course,
       year: parsed.data.year,
+      parentsName: parsed.data.parentsName || '',
+      parentsContactNumber: parsed.data.parentsContactNumber || '',
     }
   })
   
@@ -279,6 +283,49 @@ export async function adminCreateTeam(data: { eventId: string, teamName: string,
   syncAllParticipantsToSheet().catch(console.error)
   revalidatePath('/admin/teams')
   return { success: true }
+}
+
+export async function updateTeamDetails(teamId: string, data: { teamName: string }) {
+  const adminId = await checkAdmin()
+  
+  if (!data.teamName.trim()) {
+    return { error: 'Team name cannot be empty' }
+  }
+  
+  try {
+    await db.team.update({
+      where: { id: teamId },
+      data: { teamName: data.teamName }
+    })
+    await logAdminAction(adminId, 'UPDATE_TEAM', `Updated team ${teamId} name to ${data.teamName}`)
+    revalidatePath('/admin/teams')
+    syncAllParticipantsToSheet().catch(console.error)
+    return { success: true }
+  } catch (error) {
+    return { error: 'Failed to update team name' }
+  }
+}
+
+export async function updateParticipantDetails(participantId: string, data: any) {
+  const adminId = await checkAdmin()
+  
+  const parsed = participantSchema.safeParse(data)
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message || 'Invalid participant data' }
+  }
+  
+  try {
+    await db.participant.update({
+      where: { id: participantId },
+      data: parsed.data
+    })
+    await logAdminAction(adminId, 'UPDATE_PARTICIPANT', `Updated participant ${participantId}`)
+    revalidatePath('/admin/teams')
+    syncAllParticipantsToSheet().catch(console.error)
+    return { success: true }
+  } catch (error) {
+    return { error: 'Failed to update participant details' }
+  }
 }
 
 export async function fetchEventLeaderboards() {

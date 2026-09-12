@@ -14,6 +14,8 @@ const participantSchema = z.object({
   collegeId: z.string().min(2, "College/University required"),
   course: z.string().min(2, "Course/Stream required"),
   year: z.string().min(1, "Year required"),
+  parentsName: z.string().optional(),
+  parentsContactNumber: z.string().optional(),
 })
 
 const registrationSchema = z.object({
@@ -24,7 +26,7 @@ const registrationSchema = z.object({
 
 type FormValues = z.infer<typeof registrationSchema>
 
-const emptyParticipant = () => ({ name: "", email: "", phone: "", collegeId: "", course: "", year: "" })
+const emptyParticipant = () => ({ name: "", email: "", phone: "", collegeId: "", course: "", year: "", parentsName: "", parentsContactNumber: "" })
 
 export default function RegisterForm({ events }: { events: any[] }) {
   const [loading, setLoading] = useState(false)
@@ -187,6 +189,8 @@ export default function RegisterForm({ events }: { events: any[] }) {
                 <input {...register(`participants.${index}.collegeId`)} placeholder="College / University" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
                 <input {...register(`participants.${index}.course`)} placeholder="Course / Stream (e.g. CS)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
                 <input {...register(`participants.${index}.year`)} placeholder="Year (e.g. 1st Year)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors" />
+                <input {...register(`participants.${index}.parentsName`)} placeholder="Parent's Name (Optional)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors md:col-span-1" />
+                <input {...register(`participants.${index}.parentsContactNumber`)} placeholder="Parent's Contact Number (Optional)" className="w-full bg-background/50 border border-line p-3 text-foreground focus:border-gold focus:bg-background outline-none placeholder:text-muted/50 transition-colors md:col-span-2" />
               </div>
               {errors.participants?.[index] && (
                 <div className="text-red-400 text-[10px] tracking-widest uppercase mt-4 border border-red-500/20 bg-red-500/5 p-2">Error: Please fill all fields correctly.</div>

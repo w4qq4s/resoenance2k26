@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam } from '../actions'
+import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam, updateTeamDetails, updateParticipantDetails } from '../actions'
 
-type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string }
+type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }
 type Team = { id: string, teamCode: string, teamName: string, participants: Participant[] }
 type Event = { id: string, code: string, name: string, teamSizeMin: number, teamSizeMax: number, teams: Team[] }
 
@@ -13,11 +13,17 @@ export default function TeamManager({ events }: { events: Event[] }) {
   
   // State for adding a participant
   const [addingToTeam, setAddingToTeam] = useState<string | null>(null)
-  const [newPart, setNewPart] = useState({ name: '', email: '', phone: '', collegeId: '', course: '', year: '' })
+  const [newPart, setNewPart] = useState({ name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' })
 
   // State for creating a team
   const [creatingTeamFor, setCreatingTeamFor] = useState<string | null>(null)
   const [newTeam, setNewTeam] = useState({ teamName: '', participants: [] as any[] })
+
+  // State for editing
+  const [editingTeam, setEditingTeam] = useState<string | null>(null)
+  const [editTeamName, setEditTeamName] = useState('')
+  const [editingPart, setEditingPart] = useState<string | null>(null)
+  const [editPartData, setEditPartData] = useState<any>({})
 
   const handleDeleteTeam = async (teamId: string) => {
     if (!confirm('Delete this entire team permanently?')) return
@@ -42,7 +48,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
     if (res?.error) setError(res.error)
     else {
       setAddingToTeam(null)
-      setNewPart({ name: '', email: '', phone: '', collegeId: '', course: '', year: '' })
+      setNewPart({ name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' })
     }
     setLoading(false)
   }
@@ -50,7 +56,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
   const initCreateTeam = (event: Event) => {
     setCreatingTeamFor(event.id)
     const initialParts = Array.from({ length: event.teamSizeMin }).map(() => ({
-      name: '', email: '', phone: '', collegeId: '', course: '', year: ''
+      name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: ''
     }))
     setNewTeam({ teamName: '', participants: initialParts })
   }
@@ -63,6 +69,24 @@ export default function TeamManager({ events }: { events: Event[] }) {
     else {
       setCreatingTeamFor(null)
     }
+    setLoading(false)
+  }
+
+  const handleUpdateTeam = async (e: React.FormEvent, teamId: string) => {
+    e.preventDefault()
+    setLoading(`editTeam-${teamId}`)
+    const res = await updateTeamDetails(teamId, { teamName: editTeamName })
+    if (res?.error) setError(res.error)
+    else setEditingTeam(null)
+    setLoading(false)
+  }
+
+  const handleUpdateParticipant = async (e: React.FormEvent, participantId: string) => {
+    e.preventDefault()
+    setLoading(`editPart-${participantId}`)
+    const res = await updateParticipantDetails(participantId, editPartData)
+    if (res?.error) setError(res.error)
+    else setEditingPart(null)
     setLoading(false)
   }
 
@@ -114,6 +138,8 @@ export default function TeamManager({ events }: { events: Event[] }) {
                         <input required placeholder="College ID" value={p.collegeId} onChange={e => { const parts = [...newTeam.participants]; parts[idx].collegeId = e.target.value; setNewTeam({...newTeam, participants: parts}) }} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Course/Stream" value={p.course} onChange={e => { const parts = [...newTeam.participants]; parts[idx].course = e.target.value; setNewTeam({...newTeam, participants: parts}) }} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Year" value={p.year} onChange={e => { const parts = [...newTeam.participants]; parts[idx].year = e.target.value; setNewTeam({...newTeam, participants: parts}) }} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
+                        <input placeholder="Parent's Name" value={p.parentsName} onChange={e => { const parts = [...newTeam.participants]; parts[idx].parentsName = e.target.value; setNewTeam({...newTeam, participants: parts}) }} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-1" />
+                        <input placeholder="Parent's Contact" value={p.parentsContactNumber} onChange={e => { const parts = [...newTeam.participants]; parts[idx].parentsContactNumber = e.target.value; setNewTeam({...newTeam, participants: parts}) }} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-2" />
                       </div>
                     </div>
                   ))}
@@ -121,7 +147,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
 
                 <div className="flex gap-2 pt-2">
                   {newTeam.participants.length < event.teamSizeMax && (
-                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: [...newTeam.participants, { name: '', email: '', phone: '', collegeId: '', course: '', year: '' }]})} className="text-[10px] bg-line/10 text-muted border border-line px-4 py-2 hover:text-foreground tracking-widest uppercase transition-colors">
+                    <button type="button" onClick={() => setNewTeam({...newTeam, participants: [...newTeam.participants, { name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' }]})} className="text-[10px] bg-line/10 text-muted border border-line px-4 py-2 hover:text-foreground tracking-widest uppercase transition-colors">
                       + Add Another Member
                     </button>
                   )}
@@ -150,7 +176,18 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   {/* Team Header */}
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <h3 className="text-foreground tracking-widest uppercase text-sm font-bold">{team.teamName}</h3>
+                      {editingTeam === team.id ? (
+                        <form onSubmit={e => handleUpdateTeam(e, team.id)} className="flex items-center gap-2 mb-1">
+                          <input required value={editTeamName} onChange={e => setEditTeamName(e.target.value)} className="bg-surface border border-line p-1 text-xs text-foreground focus:border-gold outline-none" />
+                          <button type="submit" disabled={loading === `editTeam-${team.id}`} className="text-[10px] text-gold border border-gold/30 px-2 py-1 hover:bg-gold/10">SAVE</button>
+                          <button type="button" onClick={() => setEditingTeam(null)} className="text-[10px] text-muted border border-line px-2 py-1 hover:text-foreground">CANCEL</button>
+                        </form>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-foreground tracking-widest uppercase text-sm font-bold">{team.teamName}</h3>
+                          <button onClick={() => { setEditingTeam(team.id); setEditTeamName(team.teamName) }} className="text-[10px] text-muted hover:text-gold uppercase tracking-widest">Edit</button>
+                        </div>
+                      )}
                       <div className="flex items-center gap-4 mt-1 text-[10px] tracking-widest">
                         <p className="text-muted">CODE: <span className="text-gold">{team.teamCode}</span></p>
 
@@ -173,23 +210,49 @@ export default function TeamManager({ events }: { events: Event[] }) {
                   <div className="space-y-2 border-t border-line/50 pt-4 mt-auto">
                     {team.participants.map(p => (
                       <div key={p.id} className="bg-surface/50 border border-line/50 p-3 text-xs font-mono">
-                        <div className="flex justify-between items-start mb-2">
-                          <span className="text-foreground font-bold tracking-widest uppercase">{p.name}</span>
-                          <button 
-                            onClick={() => handleRemoveParticipant(p.id, team.id)}
-                            disabled={loading === `part-${p.id}`}
-                            className="text-[10px] text-red-400/50 hover:text-red-400 uppercase tracking-widest transition-colors"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 text-[10px] text-muted tracking-wider">
-                          <p>ID: <span className="text-gold/80">{p.collegeId}</span></p>
-                          <p>PH: <span className="text-foreground/80">{p.phone}</span></p>
-                          <p className="col-span-2">EM: <span className="text-foreground/80 lowercase">{p.email}</span></p>
-                          <p>STREAM: <span className="text-foreground/80">{p.course}</span></p>
-                          <p>YEAR: <span className="text-foreground/80">{p.year}</span></p>
-                        </div>
+                        {editingPart === p.id ? (
+                          <form onSubmit={e => handleUpdateParticipant(e, p.id)} className="space-y-2">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                              <input required placeholder="Name" value={editPartData.name} onChange={e=>setEditPartData({...editPartData, name: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input required placeholder="Email" type="email" value={editPartData.email} onChange={e=>setEditPartData({...editPartData, email: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input required placeholder="Phone" value={editPartData.phone} onChange={e=>setEditPartData({...editPartData, phone: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input required placeholder="College ID" value={editPartData.collegeId} onChange={e=>setEditPartData({...editPartData, collegeId: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input required placeholder="Course" value={editPartData.course} onChange={e=>setEditPartData({...editPartData, course: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input required placeholder="Year" value={editPartData.year} onChange={e=>setEditPartData({...editPartData, year: e.target.value})} className="bg-surface border border-line p-1" />
+                              <input placeholder="Parent Name" value={editPartData.parentsName} onChange={e=>setEditPartData({...editPartData, parentsName: e.target.value})} className="bg-surface border border-line p-1 lg:col-span-1" />
+                              <input placeholder="Parent Contact" value={editPartData.parentsContactNumber} onChange={e=>setEditPartData({...editPartData, parentsContactNumber: e.target.value})} className="bg-surface border border-line p-1 lg:col-span-2" />
+                            </div>
+                            <div className="flex gap-2">
+                              <button type="submit" disabled={loading === `editPart-${p.id}`} className="text-[10px] text-gold border border-gold/30 px-3 py-1 hover:bg-gold/10">SAVE</button>
+                              <button type="button" onClick={() => setEditingPart(null)} className="text-[10px] text-muted border border-line px-3 py-1 hover:text-foreground">CANCEL</button>
+                            </div>
+                          </form>
+                        ) : (
+                          <>
+                            <div className="flex justify-between items-start mb-2">
+                              <div className="flex items-center gap-2">
+                                <span className="text-foreground font-bold tracking-widest uppercase">{p.name}</span>
+                                <button onClick={() => { setEditingPart(p.id); setEditPartData(p) }} className="text-[10px] text-muted hover:text-gold uppercase tracking-widest">Edit</button>
+                              </div>
+                              <button 
+                                onClick={() => handleRemoveParticipant(p.id, team.id)}
+                                disabled={loading === `part-${p.id}`}
+                                className="text-[10px] text-red-400/50 hover:text-red-400 uppercase tracking-widest transition-colors"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 text-[10px] text-muted tracking-wider">
+                              <p>ID: <span className="text-gold/80">{p.collegeId}</span></p>
+                              <p>PH: <span className="text-foreground/80">{p.phone}</span></p>
+                              <p className="col-span-2">EM: <span className="text-foreground/80 lowercase">{p.email}</span></p>
+                              <p>STREAM: <span className="text-foreground/80">{p.course}</span></p>
+                              <p>YEAR: <span className="text-foreground/80">{p.year}</span></p>
+                              <p>PRNT NAME: <span className="text-foreground/80">{p.parentsName}</span></p>
+                              <p>PRNT PH: <span className="text-foreground/80">{p.parentsContactNumber}</span></p>
+                            </div>
+                          </>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -204,6 +267,8 @@ export default function TeamManager({ events }: { events: Event[] }) {
                         <input required placeholder="College ID" value={newPart.collegeId} onChange={e=>setNewPart({...newPart, collegeId: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Course/Stream" value={newPart.course} onChange={e=>setNewPart({...newPart, course: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
                         <input required placeholder="Year" value={newPart.year} onChange={e=>setNewPart({...newPart, year: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none" />
+                        <input placeholder="Parent's Name" value={newPart.parentsName} onChange={e=>setNewPart({...newPart, parentsName: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-1" />
+                        <input placeholder="Parent's Contact" value={newPart.parentsContactNumber} onChange={e=>setNewPart({...newPart, parentsContactNumber: e.target.value})} className="bg-surface border border-line p-2 text-foreground focus:border-gold outline-none md:col-span-2" />
                       </div>
                       <div className="flex gap-2">
                         <button type="submit" disabled={loading === `add-${team.id}`} className="flex-1 text-[10px] bg-gold/10 text-gold border border-gold/30 hover:bg-gold hover:text-black py-2 tracking-widest uppercase transition-colors">

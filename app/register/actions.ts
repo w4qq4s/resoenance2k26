@@ -6,6 +6,8 @@ import { headers } from 'next/headers'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 import { syncAllParticipantsToSheet } from '@/lib/sheets'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
 
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
@@ -28,6 +30,8 @@ const participantSchema = z.object({
   collegeId: z.string().min(2, "College/University required"),
   course: z.string().min(2, "Course/Stream required"),
   year: z.string().min(1, "Year required"),
+  parentsName: z.string().optional(),
+  parentsContactNumber: z.string().optional(),
 })
 
 const registrationSchema = z.object({
@@ -37,7 +41,10 @@ const registrationSchema = z.object({
 })
 
 export async function submitRegistration(formData: z.infer<typeof registrationSchema>) {
-  if (registerRatelimit) {
+  const session = await getServerSession(authOptions)
+  const isVolunteerOrAdmin = session?.user?.role === 'VOLUNTEER' || session?.user?.role === 'ADMIN'
+
+  if (registerRatelimit && !isVolunteerOrAdmin) {
     const headersList = await headers()
     const ip = headersList.get('x-forwarded-for') ?? '127.0.0.1'
     const { success } = await registerRatelimit.limit(`register_${ip}`)

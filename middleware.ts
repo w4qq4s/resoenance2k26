@@ -15,10 +15,10 @@ if (redisUrl && redisToken) {
     token: redisToken,
   })
 
-  // 5 requests per minute for login
+  // 50 requests per minute for login to support fast volunteer login on-site
   loginRatelimit = new Ratelimit({
     redis,
-    limiter: Ratelimit.slidingWindow(5, '1 m'),
+    limiter: Ratelimit.slidingWindow(50, '1 m'),
   })
 }
 

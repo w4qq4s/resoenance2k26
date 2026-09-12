@@ -75,7 +75,7 @@
 - Judges’ decision is final.
 
 **Faculty Coordinator:**
-- Praveen Prakash DSouza - +91 8553213845
+- Ms. Ashwija A - 9148494037
 
 **Event Coordinators:**
 - Preemal Simona Pinto - 8147231555

@@ -70,7 +70,7 @@ const events: EventItem[] = [
       'Judges’ decision is final.',
     ],
     contact: 'Preemal Simona Pinto — 8147231555 / Sancia Dcosta — 8867434654',
-    facultyCoordinator: 'Praveen Prakash DSouza — +91 8553213845',
+    facultyCoordinator: 'Ms. Ashwija A — 9148494037',
   },
   {
     code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm',

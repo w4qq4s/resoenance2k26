@@ -78,8 +78,9 @@ const events: EventItem[] = [
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
     teamSize: '1 — 4', eligibility: 'Open to all',
     rules: [
+      'All the required materials including sticks are to be brought by the participants.',
       'Each team must construct one bridge model.',
-      'Extra popsicle sticks and wooden sticks will be provided if required.',
+      'Extra popsicle sticks will be provided if required upon request.',
       'Metallic structural materials are strictly prohibited.',
       'Evaluation is based on innovation, structural performance, creativity, material selection and presentation.',
     ],

@@ -132,7 +132,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  {(judge.role === 'JUDGE' || judge.role === 'VOLUNTEER') && (
+                  {true && (
                     <button
                       onClick={async () => {
                         setGeneratingQR(judge.id)
@@ -141,7 +141,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                           if (!res.ok) throw new Error('Failed to generate')
                           const data = await res.json()
                           if (data.url) {
-                            const eventName = judge.role === 'VOLUNTEER' ? 'Global Dashboard' : (judge.judgeAssignments[0]?.event?.name || 'All Events')
+                            const eventName = judge.role === 'VOLUNTEER' ? 'Global Dashboard' : judge.role === 'ADMIN' ? 'Admin Dashboard' : (judge.judgeAssignments[0]?.event?.name || 'All Events')
                             setQrModal({ url: data.url, judgeId: judge.id, judgeIndex: index + 1, eventName, role: judge.role })
                           }
                         } catch (e) {
@@ -231,7 +231,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
       {qrModal && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
           <div className="bg-surface border border-line p-8 max-w-sm w-full flex flex-col items-center">
-            <h3 className="text-gold text-lg tracking-widest uppercase text-center mb-6">{qrModal.role === 'VOLUNTEER' ? 'Volunteer' : 'Judge'} Login QR</h3>
+            <h3 className="text-gold text-lg tracking-widest uppercase text-center mb-6">{qrModal.role === 'VOLUNTEER' ? 'Volunteer' : qrModal.role === 'ADMIN' ? 'Admin' : 'Judge'} Login QR</h3>
             <div className="bg-white p-4 mb-6">
               <QRCodeCanvas
                 id="qr-canvas"
@@ -273,7 +273,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     pdf.text('RESOENANCE', w / 2, 40, { align: 'center' })
                     pdf.setFontSize(14)
                     pdf.setTextColor(100, 100, 100)
-                    pdf.text(`OFFICIAL ${qrModal.role === 'VOLUNTEER' ? 'VOLUNTEER' : 'JUDGE'} CREDENTIALS`, w / 2, 50, { align: 'center' })
+                    pdf.text(`OFFICIAL ${qrModal.role === 'VOLUNTEER' ? 'VOLUNTEER' : qrModal.role === 'ADMIN' ? 'ADMIN' : 'JUDGE'} CREDENTIALS`, w / 2, 50, { align: 'center' })
 
                     // Divider
                     pdf.setLineWidth(0.5)
@@ -286,7 +286,7 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     pdf.setTextColor(0, 0, 0)
                     pdf.text(`EVENT   : ${qrModal.eventName.toUpperCase()}`, 40, 72)
                     pdf.text(`STATUS  : ACTIVE`, 40, 79)
-                    pdf.text(`ROLE    : ${qrModal.role === 'VOLUNTEER' ? 'REGISTRAR' : 'ADJUDICATOR'}`, 40, 86)
+                    pdf.text(`ROLE    : ${qrModal.role === 'VOLUNTEER' ? 'REGISTRAR' : qrModal.role === 'ADMIN' ? 'ADMINISTRATOR' : 'ADJUDICATOR'}`, 40, 86)
 
                     // Telemetry (Aligned to the right margin safely)
                     pdf.setFontSize(10)
@@ -316,7 +316,10 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
                     pdf.setFont('courier', 'normal')
                     pdf.setTextColor(50, 50, 50)
                     pdf.text('1. Scan this QR code using a mobile device or tablet camera.', 40, 250)
-                    pdf.text('2. You will be securely routed to the scoring dashboard.', 40, 257)
+                    
+                    const destination = qrModal.role === 'VOLUNTEER' ? 'Registrar Terminal' : qrModal.role === 'ADMIN' ? 'Admin Dashboard' : 'scoring dashboard'
+                    pdf.text(`2. You will be securely routed to the ${destination}.`, 40, 257)
+                    
                     pdf.text('3. Do not share this pass. It contains a secure access token.', 40, 264)
                     pdf.text('4. This token will automatically expire upon event completion.', 40, 271)
 

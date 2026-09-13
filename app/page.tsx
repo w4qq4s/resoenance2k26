@@ -54,7 +54,7 @@ const events: EventItem[] = [
     facultyCoordinator: 'Aarathi Anil Kumar — 8301079845'
   },
   {
-    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm',
+    code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: 'TBA',
     subtitle: 'Presented by: SDG club',
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
     teamSize: '2 — 4', eligibility: 'Open to all',

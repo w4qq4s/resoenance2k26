@@ -54,25 +54,6 @@ const events: EventItem[] = [
     facultyCoordinator: 'Aarathi Anil Kumar — 8301079845'
   },
   {
-    code: 'EVT-07', name: 'ReelGear', category: 'CREATIVE', time: 'TBA',
-    subtitle: 'Reel Making',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    teamSize: '2', eligibility: 'Open to all',
-    rules: [
-      'Capture and creatively showcase the major events and activities of Resonance 2026.',
-      'The reel should capture the energy, atmosphere, highlights, and overall fest experience.',
-      'Maximum duration: 60 seconds.',
-      'Only original footage captured during Resonance 2026 may be used.',
-      'Creative use of cinematography, music, transitions, storytelling, and editing is encouraged.',
-      'Submission details and the submission platform/email will be announced by the organizers.',
-      'Submission deadline: 2:00 PM.',
-      'Content must be appropriate and respectful.',
-      'Judges’ decision is final.',
-    ],
-    contact: 'Preemal Simona Pinto — 8147231555 / Sancia Dcosta — 8867434654',
-    facultyCoordinator: 'Ms. Ashwija A — 9148494037',
-  },
-  {
     code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm',
     subtitle: 'Presented by: SDG club',
     description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.',
@@ -138,6 +119,25 @@ const events: EventItem[] = [
     contact: 'Ashwel Fernandes — 8147094413 / Fidha — 8138041984',
     facultyCoordinator: 'Dr. Aarathi T — 8301079845',
   },
+  {
+    code: 'EVT-07', name: 'ReelGear', category: 'CREATIVE', time: 'TBA',
+    subtitle: 'Reel Making',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    teamSize: '2', eligibility: 'Open to all',
+    rules: [
+      'Capture and creatively showcase the major events and activities of Resonance 2026.',
+      'The reel should capture the energy, atmosphere, highlights, and overall fest experience.',
+      'Maximum duration: 60 seconds.',
+      'Only original footage captured during Resonance 2026 may be used.',
+      'Creative use of cinematography, music, transitions, storytelling, and editing is encouraged.',
+      'Submission details and the submission platform/email will be announced by the organizers.',
+      'Submission deadline: 2:00 PM.',
+      'Content must be appropriate and respectful.',
+      'Judges’ decision is final.',
+    ],
+    contact: 'Preemal Simona Pinto — 8147231555 / Sancia Dcosta — 8867434654',
+    facultyCoordinator: 'Ms. Ashwija A — 9148494037',
+  }
 ]
 
 const schedule: ScheduleItem[] = [

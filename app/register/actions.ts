@@ -134,6 +134,10 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
       }
     }
 
+    if (!team) {
+      throw new Error("Failed to create team after retries");
+    }
+
     // Await the Google Sheets sync so Vercel doesn't kill the background task
     await syncAllParticipantsToSheet()
 

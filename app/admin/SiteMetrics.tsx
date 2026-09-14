@@ -1,42 +1,39 @@
-import { Redis } from '@upstash/redis'
+'use client'
+
 import { Activity, Users } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { getSiteMetrics } from '@/app/actions'
 
-export async function SiteMetrics() {
-  let activeCount = 0
-  let totalViews = 0
-  
-  const redisUrl = process.env.UPSTASH_REDIS_REST_URL
-  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+export function SiteMetrics() {
+  const [metrics, setMetrics] = useState({ activeCount: 0, totalViews: 0 })
 
-  if (redisUrl && redisToken) {
-    try {
-      const redis = new Redis({
-        url: redisUrl,
-        token: redisToken,
-      })
-      const keys = await redis.keys('viewer:*')
-      activeCount = keys.length
-      
-      const views = await redis.get('total_page_views')
-      totalViews = views ? parseInt(views as string, 10) : 0
-    } catch (error) {
-      console.error("Failed to fetch site metrics:", error)
+  useEffect(() => {
+    const fetchMetrics = async () => {
+      const data = await getSiteMetrics()
+      if (data) {
+        setMetrics(data)
+      }
     }
-  }
+
+    fetchMetrics()
+    const interval = setInterval(fetchMetrics, 5000)
+
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <div className="flex items-center gap-4">
       {/* Active Viewers Badge */}
       <div className="flex items-center gap-2 bg-zinc-900/50 border border-zinc-800 px-4 py-1.5 w-fit">
         <div className="relative flex h-2 w-2">
-          {activeCount > 0 && (
+          {metrics.activeCount > 0 && (
             <span className="animate-ping absolute inline-flex h-full w-full bg-emerald-400 opacity-75"></span>
           )}
-          <span className={`relative inline-flex h-2 w-2 ${activeCount > 0 ? 'bg-emerald-500' : 'bg-zinc-500'}`}></span>
+          <span className={`relative inline-flex h-2 w-2 ${metrics.activeCount > 0 ? 'bg-emerald-500' : 'bg-zinc-500'}`}></span>
         </div>
         <span className="text-sm font-medium text-zinc-300 flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-zinc-400" />
-          {activeCount} Active Viewer{activeCount !== 1 && 's'}
+          {metrics.activeCount} Active Viewer{metrics.activeCount !== 1 && 's'}
         </span>
       </div>
 
@@ -44,7 +41,7 @@ export async function SiteMetrics() {
       <div className="flex items-center gap-2 bg-zinc-900/50 border border-zinc-800 px-4 py-1.5 w-fit">
         <span className="text-sm font-medium text-zinc-300 flex items-center gap-1.5">
           <Users className="w-3.5 h-3.5 text-zinc-400" />
-          {totalViews.toLocaleString()} Total Views
+          {metrics.totalViews.toLocaleString()} Total Views
         </span>
       </div>
     </div>

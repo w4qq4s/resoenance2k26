@@ -96,31 +96,42 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
       return { error: `The following members are already registered in an event: ${duplicateNames}. A person can only participate in one event.` }
     }
 
-    // Generate team code e.g. EVT-01-042
-    const eventCode = event.code
-    const count = await db.team.count({ where: { eventId: event.id } })
-    const sequence = (count + 1).toString().padStart(3, '0')
-    const teamCode = `${eventCode}-${sequence}`
+    // Generate team code e.g. EVT-01-042 and create Team
+    let team;
+    let retries = 3;
 
-    // Create Team and Participants
-    let team
-    try {
-      team = await db.team.create({
-        data: {
-          eventId: event.id,
-          teamName: validatedData.teamName,
-          teamCode,
-          participants: {
-            create: validatedData.participants
+    while (retries > 0) {
+      try {
+        const count = await db.team.count({ where: { eventId: event.id } });
+        const sequence = (count + 1).toString().padStart(3, '0');
+        const teamCode = `${event.code}-${sequence}`;
+
+        team = await db.team.create({
+          data: {
+            eventId: event.id,
+            teamName: validatedData.teamName,
+            teamCode,
+            participants: {
+              create: validatedData.participants
+            }
           }
+        });
+        
+        break; // Successfully created, exit loop
+      } catch (e: any) {
+        // M-1: Race condition — two simultaneous registrations generated the same teamCode
+        if (e?.code === 'P2002' && retries > 1) {
+          retries--;
+          // Add a tiny random delay to avoid identical retry timings
+          await new Promise(res => setTimeout(res, Math.random() * 50 + 50));
+          continue;
         }
-      })
-    } catch (e: any) {
-      // M-1: Race condition — two simultaneous registrations generated the same teamCode
-      if (e?.code === 'P2002') {
-        return { error: 'Another team was registered at the same time. Please try submitting again.' }
+        
+        if (e?.code === 'P2002') {
+          return { error: 'High traffic detected. Please try submitting again.' };
+        }
+        throw e;
       }
-      throw e
     }
 
     // Await the Google Sheets sync so Vercel doesn't kill the background task

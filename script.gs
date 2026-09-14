@@ -148,7 +148,7 @@ function generateEmailContent(participantName, eventName, teamName, teamCode, we
                       <span style="font-size:11px; font-weight:700; letter-spacing:1.2px; color:#9A9A94;">VENUE</span>
                     </td>
                     <td style="padding:16px 20px; border-bottom:1px solid #EDEDE8;">
-                      <span style="font-size:14.5px; font-weight:700; color:#161616;">New Engineering Block, St Aloysius Deemed to be University</span>
+                      <span style="font-size:14.5px; font-weight:700; color:#161616;">Gate number 4, new engineering block, st aloysius deemed to be university</span>
                     </td>
                   </tr>
                   <tr>
@@ -183,8 +183,11 @@ function generateEmailContent(participantName, eventName, teamName, teamCode, we
                 <table width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td style="border-left:3px solid #F5D061; border-radius:0 8px 8px 0; padding:16px 20px; background-color:#FAF7EE;">
-                      <div style="font-size:13px; line-height:1.65; color:#5C564A;">
+                      <div style="font-size:13px; line-height:1.65; color:#5C564A; margin-bottom:8px;">
                         <strong style="color:#161616;">Keep this email safe.</strong> Your team code may be required during event check-in and other registration-related processes.
+                      </div>
+                      <div style="font-size:13px; line-height:1.65; color:#5C564A;">
+                        For assistance, contact: Suhana at +91 63616 09808
                       </div>
                     </td>
                   </tr>
@@ -248,13 +251,15 @@ Your registration for Resoenance 2026 has been successfully confirmed.
 REGISTRATION DETAILS
 ---------------------
 Event:      ${eventName}
-Venue:      New Engineering Block, St Aloysius Deemed to be University
+Venue:      Gate number 4, new engineering block, st aloysius deemed to be university
 Time:       8:45 AM
 Team:       ${teamName}
 Team Code:  ${teamCode}
 
 Keep this email safe. Your team code may be required during
 event check-in and other registration-related processes.
+
+For assistance, contact: Suhana at +91 63616 09808
 
 Explore Resoenance:
 ${website}

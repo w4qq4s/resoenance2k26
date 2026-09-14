@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { createUserAccount, assignJudgeToEvent, revokeJudgeAssignment, deleteJudge } from './actions'
 import { QRCodeCanvas } from 'qrcode.react'
 
@@ -8,11 +9,13 @@ import { QRCodeCanvas } from 'qrcode.react'
 export default function JudgeManager({ judges, events }: { judges: any[], events: any[] }) {
   const [loading, setLoading] = useState<string | boolean>(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<'ADMIN' | 'JUDGE' | 'VOLUNTEER'>('JUDGE')
   const [qrModal, setQrModal] = useState<{ url: string, judgeId: string, judgeIndex: number, eventName: string, role: string } | null>(null)
   const [generatingQR, setGeneratingQR] = useState<string | false>(false)
+  const router = useRouter()
 
   const handleCreateJudge = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -24,16 +27,23 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
       setEmail('')
       setPassword('')
       setRole('JUDGE')
+      router.refresh()
     }
     setLoading(false)
   }
 
   const handleAssign = async (userId: string, eventId: string) => {
+    setLoading(`assign-${userId}-${eventId}`)
     await assignJudgeToEvent({ userId, eventId })
+    router.refresh()
+    setLoading(false)
   }
 
   const handleRevoke = async (userId: string, eventId: string) => {
+    setLoading(`revoke-${userId}-${eventId}`)
     await revokeJudgeAssignment({ userId, eventId })
+    router.refresh()
+    setLoading(false)
   }
 
   const handleDelete = async (userId: string) => {
@@ -42,6 +52,11 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
     setLoading(userId)
     const res = await deleteJudge({ userId })
     if (res?.error) setError(res.error)
+    else {
+      setSuccess('Judge account deleted successfully.')
+      setTimeout(() => setSuccess(''), 4000)
+      router.refresh()
+    }
     setLoading(false)
   }
 
@@ -66,7 +81,18 @@ export default function JudgeManager({ judges, events }: { judges: any[], events
     <div className="space-y-12">
       <section className="bg-surface border border-line p-6 shadow-2xl">
         <h2 className="text-xl text-gold mb-6 tracking-widest uppercase">Create Account</h2>
-        {error && typeof error === 'string' && <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-3 mb-4 text-xs">{error}</div>}
+        {error && (
+          <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between">
+            <span>{error}</span>
+            <button onClick={() => setError('')} className="hover:text-red-300">✕</button>
+          </div>
+        )}
+        {success && (
+          <div className="text-green-400 bg-green-400/10 border border-green-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between shadow-lg">
+            <span>{success}</span>
+            <button onClick={() => setSuccess('')} className="hover:text-green-300">✕</button>
+          </div>
+        )}
         <form onSubmit={handleCreateJudge} className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 space-y-2 w-full">
             <label className="text-[10px] text-muted tracking-widest uppercase">Email Address</label>

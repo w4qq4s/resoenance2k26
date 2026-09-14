@@ -78,6 +78,24 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
       return { error: "Team name is already taken for this event." }
     }
 
+    // Ensure participants are not already registered in any event
+    const participantEmails = validatedData.participants.map(p => p.email)
+    const participantPhones = validatedData.participants.map(p => p.phone)
+
+    const existingParticipants = await db.participant.findMany({
+      where: {
+        OR: [
+          { email: { in: participantEmails } },
+          { phone: { in: participantPhones } }
+        ]
+      }
+    })
+
+    if (existingParticipants.length > 0) {
+      const duplicateNames = Array.from(new Set(existingParticipants.map(ep => ep.name))).join(', ')
+      return { error: `The following members are already registered in an event: ${duplicateNames}. A person can only participate in one event.` }
+    }
+
     // Generate team code e.g. EVT-01-042
     const eventCode = event.code
     const count = await db.team.count({ where: { eventId: event.id } })
@@ -107,6 +125,20 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
 
     // Await the Google Sheets sync so Vercel doesn't kill the background task
     await syncAllParticipantsToSheet()
+
+    // Trigger automated emails via Apps Script Webhook
+    if (process.env.GOOGLE_APPS_SCRIPT_URL) {
+      fetch(process.env.GOOGLE_APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          eventName: event.name,
+          teamName: validatedData.teamName,
+          teamCode: team.teamCode,
+          participants: validatedData.participants
+        })
+      }).catch(err => console.error("Failed to trigger email webhook:", err))
+    }
 
     return { success: true, teamCode: team.teamCode }
   } catch (error: any) {

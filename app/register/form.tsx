@@ -93,7 +93,8 @@ export default function RegisterForm({ events, onSuccess }: { events: any[], onS
         <h2 className="text-2xl font-display text-gold mb-4">Registration Successful</h2>
         <p className="text-muted font-mono text-sm mb-6">Your transmission has been logged. Save this team code for the event:</p>
         <div className="text-4xl font-mono text-white tracking-widest bg-background/80 py-4 border border-line">{successCode}</div>
-        <p className="text-muted font-mono text-xs mt-6">Present this code to the judges at the venue.</p>
+        <p className="text-muted font-mono text-xs mt-6 mb-2">Present this code to the judges at the venue.</p>
+        <p className="text-gold font-mono text-xs mb-2">Please check your email for the confirmation details (check your spam folder just in case!).</p>
         <button onClick={() => window.location.href = '/'} className="mt-8 text-xs font-mono text-gold hover:text-white transition-colors">
           RETURN TO MISSION CONTROL ↗
         </button>

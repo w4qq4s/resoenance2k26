@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useDeferredValue } from 'react'
+import { useRouter } from 'next/navigation'
 import { deleteTeam, removeParticipant, addParticipant, adminCreateTeam, updateTeamDetails, updateParticipantDetails } from '@/app/admin/actions'
 
 type Participant = { id: string, name: string, email: string, phone: string, collegeId: string, course: string, year: string, parentsName: string, parentsContactNumber: string }
@@ -10,8 +11,10 @@ type Event = { id: string, code: string, name: string, teamSizeMin: number, team
 export default function TeamManager({ events }: { events: Event[] }) {
   const [loading, setLoading] = useState<string | boolean>(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const deferredSearchQuery = useDeferredValue(searchQuery)
+  const router = useRouter()
   
   // State for adding a participant
   const [addingToTeam, setAddingToTeam] = useState<string | null>(null)
@@ -32,6 +35,11 @@ export default function TeamManager({ events }: { events: Event[] }) {
     setLoading(teamId)
     const res = await deleteTeam({ teamId })
     if (res?.error) setError(res.error)
+    else {
+      setSuccess('Team successfully deleted.')
+      setTimeout(() => setSuccess(''), 4000)
+      router.refresh()
+    }
     setLoading(false)
   }
 
@@ -40,6 +48,11 @@ export default function TeamManager({ events }: { events: Event[] }) {
     setLoading(`part-${participantId}`)
     const res = await removeParticipant({ participantId }) as { success?: boolean; error?: string }
     if (res?.error) setError(res.error)
+    else {
+      setSuccess('Participant successfully removed.')
+      setTimeout(() => setSuccess(''), 4000)
+      router.refresh()
+    }
     setLoading(false)
   }
 
@@ -51,6 +64,9 @@ export default function TeamManager({ events }: { events: Event[] }) {
     else {
       setAddingToTeam(null)
       setNewPart({ name: '', email: '', phone: '', collegeId: '', course: '', year: '', parentsName: '', parentsContactNumber: '' })
+      setSuccess('Participant added successfully.')
+      setTimeout(() => setSuccess(''), 4000)
+      router.refresh()
     }
     setLoading(false)
   }
@@ -70,6 +86,7 @@ export default function TeamManager({ events }: { events: Event[] }) {
     if (res?.error) setError(res.error)
     else {
       setCreatingTeamFor(null)
+      router.refresh()
     }
     setLoading(false)
   }
@@ -79,7 +96,10 @@ export default function TeamManager({ events }: { events: Event[] }) {
     setLoading(`editTeam-${teamId}`)
     const res = await updateTeamDetails(teamId, { teamName: editTeamName })
     if (res?.error) setError(res.error)
-    else setEditingTeam(null)
+    else {
+      setEditingTeam(null)
+      router.refresh()
+    }
     setLoading(false)
   }
 
@@ -88,7 +108,10 @@ export default function TeamManager({ events }: { events: Event[] }) {
     setLoading(`editPart-${participantId}`)
     const res = await updateParticipantDetails(participantId, editPartData)
     if (res?.error) setError(res.error)
-    else setEditingPart(null)
+    else {
+      setEditingPart(null)
+      router.refresh()
+    }
     setLoading(false)
   }
 
@@ -119,6 +142,12 @@ export default function TeamManager({ events }: { events: Event[] }) {
         <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between">
           <span>{error}</span>
           <button onClick={() => setError('')} className="hover:text-red-300">✕</button>
+        </div>
+      )}
+      {success && (
+        <div className="text-green-400 bg-green-400/10 border border-green-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between shadow-lg">
+          <span>{success}</span>
+          <button onClick={() => setSuccess('')} className="hover:text-green-300">✕</button>
         </div>
       )}
 

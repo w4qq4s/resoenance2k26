@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { addScoreCriterion, deleteScoreCriterion } from './actions'
 
 type Criterion = { id: string; label: string; maxScore: number }
@@ -12,8 +13,10 @@ type EventWithCriteria = {
 }
 
 export default function CriteriaManager({ events }: { events: EventWithCriteria[] }) {
+  const router = useRouter()
   const [loading, setLoading] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const [labels, setLabels] = useState<Record<string, string>>({})
   const [maxScores, setMaxScores] = useState<Record<string, number>>({})
 
@@ -33,6 +36,7 @@ export default function CriteriaManager({ events }: { events: EventWithCriteria[
     else {
       setLabels({ ...labels, [eventId]: '' })
       setMaxScores({ ...maxScores, [eventId]: 10 })
+      router.refresh()
     }
     setLoading(null)
   }
@@ -42,12 +46,28 @@ export default function CriteriaManager({ events }: { events: EventWithCriteria[
     setError('')
     const res = await deleteScoreCriterion({ criterionId }) as { success?: boolean; error?: string }
     if (res.error) setError(res.error)
+    else {
+      setSuccess('Criterion deleted successfully.')
+      setTimeout(() => setSuccess(''), 4000)
+      router.refresh()
+    }
     setLoading(null)
   }
 
   return (
     <div className="space-y-8">
-      {error && <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-3 text-xs">{error}</div>}
+      {error && (
+        <div className="text-red-400 bg-red-400/10 border border-red-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between">
+          <span>{error}</span>
+          <button onClick={() => setError('')} className="hover:text-red-300">✕</button>
+        </div>
+      )}
+      {success && (
+        <div className="text-green-400 bg-green-400/10 border border-green-400/20 p-4 mb-4 text-xs font-mono uppercase tracking-widest flex justify-between shadow-lg">
+          <span>{success}</span>
+          <button onClick={() => setSuccess('')} className="hover:text-green-300">✕</button>
+        </div>
+      )}
 
       {events.map(event => (
         <div key={event.id} className="border border-line bg-surface/80 p-6">

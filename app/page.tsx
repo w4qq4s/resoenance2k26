@@ -23,7 +23,7 @@ type ScheduleItem = { time: string; title: string; type: string }
 
 const events: EventItem[] = [
   {
-    code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA',
+    code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: '10:30 am — 2:00 pm',
     subtitle: 'Presented by: Innovation Club',
     description: 'Theme: Healthcare, Education, Campus Tech, Sustainable Tech, Open innovation. Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution.',
     teamSize: '2 — 4', eligibility: 'Open to all registered students',
@@ -141,11 +141,11 @@ const events: EventItem[] = [
 ]
 
 const schedule: ScheduleItem[] = [
-  { time: 'TBA', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
+  { time: '8:30 am', title: 'Gates open / signal acquired', type: 'ARRIVAL' },
   { time: 'TBA', title: 'Event Horizon & MindForge begin', type: 'SCIENCE / QUIZ' },
   { time: 'TBA', title: 'Cascade & KartKraft open', type: 'TECHNICAL / FABRICATION' },
   { time: 'TBA', title: 'Load Till It Folds begins', type: 'ENGINEERING' },
-  { time: 'TBA', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
+  { time: '10:30 am', title: 'SOEark TANK', type: 'ENTREPRENEURSHIP & INNOVATION' },
   { time: 'TBA', title: 'Event Horizon closes', type: 'SCIENCE' },
   { time: 'TBA', title: 'Transmission / after-dark', type: 'CLOSING' },
 ]

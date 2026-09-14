@@ -7,7 +7,7 @@ async function main() {
   console.log('Seeding events...')
 
   const events = [
-    { code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: 'TBA', description: 'Theme: Healthcare, Education, Campus Tech, Sustainable Tech, Open innovation. Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution.', teamSizeMin: 2, teamSizeMax: 4 },
+    { code: 'EVT-01', name: 'SOEark TANK', category: 'ENTREPRENEURSHIP & INNOVATION', time: '10:30am to 2:00pm', description: 'Theme: Healthcare, Education, Campus Tech, Sustainable Tech, Open innovation. Select a theme, identify a pressing real-world problem, and pitch an innovative, feasible, and impactful solution.', teamSizeMin: 2, teamSizeMax: 4 },
     { code: 'EVT-02', name: 'Cascade', category: 'TECHNICAL', time: 'TBA', description: 'The evolution of technology—from the first spark of innovation to the age of Artificial Intelligence.', teamSizeMin: 8, teamSizeMax: 10 },
     { code: 'EVT-07', name: 'ReelGear', category: 'CREATIVE', time: 'TBA', description: 'Capture and creatively showcase the major events and activities of Resonance 2026. The reel should capture the energy, atmosphere, highlights, and overall fest experience.', teamSizeMin: 2, teamSizeMax: 2 },
     { code: 'EVT-03', name: 'Load Till It Folds', category: 'ENGINEERING', time: '11am to 2.30pm', description: 'Design and construct a bridge model from non-metallic materials. Then watch it break. Evaluated on innovation, structural performance, and creativity.', teamSizeMin: 2, teamSizeMax: 4 },

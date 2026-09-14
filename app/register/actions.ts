@@ -165,16 +165,20 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
 
     // Trigger automated emails via Apps Script Webhook
     if (process.env.GOOGLE_APPS_SCRIPT_URL) {
-      fetch(process.env.GOOGLE_APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          eventName: event.name,
-          teamName: validatedData.teamName,
-          teamCode: team.teamCode,
-          participants: validatedData.participants
-        })
-      }).catch(err => console.error("Failed to trigger email webhook:", err))
+      try {
+        await fetch(process.env.GOOGLE_APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            eventName: event.name,
+            teamName: validatedData.teamName,
+            teamCode: team.teamCode,
+            participants: validatedData.participants
+          })
+        });
+      } catch (err) {
+        console.error("Failed to trigger email webhook:", err);
+      }
     }
 
     return { success: true, teamCode: team.teamCode }

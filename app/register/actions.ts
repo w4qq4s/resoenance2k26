@@ -102,8 +102,22 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
 
     while (retries > 0) {
       try {
-        const count = await db.team.count({ where: { eventId: event.id } });
-        const sequence = (count + 1).toString().padStart(3, '0');
+        // Find ALL teams for this event and extract the highest sequence number
+        const existingTeams = await db.team.findMany({
+          where: { eventId: event.id },
+          select: { teamCode: true }
+        });
+
+        let maxSeq = 0;
+        for (const t of existingTeams) {
+          const parts = t.teamCode.split('-');
+          const seq = parseInt(parts[parts.length - 1] || '0', 10);
+          if (!isNaN(seq) && seq > maxSeq) {
+            maxSeq = seq;
+          }
+        }
+
+        const sequence = (maxSeq + 1).toString().padStart(3, '0');
         const teamCode = `${event.code}-${sequence}`;
 
         team = await db.team.create({
@@ -119,16 +133,24 @@ export async function submitRegistration(formData: z.infer<typeof registrationSc
         
         break; // Successfully created, exit loop
       } catch (e: any) {
-        // M-1: Race condition — two simultaneous registrations generated the same teamCode
-        if (e?.code === 'P2002' && retries > 1) {
-          retries--;
-          // Add a tiny random delay to avoid identical retry timings
-          await new Promise(res => setTimeout(res, Math.random() * 50 + 50));
-          continue;
-        }
-        
         if (e?.code === 'P2002') {
-          return { error: 'High traffic detected. Please try submitting again.' };
+          // Identify which unique constraint was violated
+          const target = e?.meta?.target;
+          const targetStr = Array.isArray(target) ? target.join(',') : String(target || '');
+
+          // If it's the teamName constraint, no amount of retries will help
+          if (targetStr.includes('teamName') || targetStr.includes('eventId_teamName')) {
+            return { error: 'Team name is already taken for this event. Please choose a different name.' };
+          }
+
+          // If it's the teamCode constraint, retry with a fresh sequence
+          if (retries > 1) {
+            retries--;
+            await new Promise(res => setTimeout(res, Math.random() * 50 + 50));
+            continue;
+          }
+
+          return { error: 'Registration failed due to a temporary issue. Please try submitting again.' };
         }
         throw e;
       }

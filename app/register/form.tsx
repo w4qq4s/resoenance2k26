@@ -104,7 +104,12 @@ export default function RegisterForm({ events, onSuccess }: { events: any[], onS
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 font-mono text-sm relative z-10">
-      {error && <div className="border border-red-500/50 bg-red-500/10 text-red-400 p-4 rounded-sm">{error}</div>}
+      {error && (
+        <div className="border border-red-500/50 bg-red-500/10 text-red-400 p-4 rounded-sm space-y-2">
+          <p>{error}</p>
+          <p className="text-red-400/70 text-xs">If you are unable to register online, come to the event tomorrow and get yourself registered on-site.</p>
+        </div>
+      )}
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-3">
